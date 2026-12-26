@@ -1,0 +1,33 @@
+{
+  "name": "@biwork/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens and Tailwind CSS v4 theme bridge for BiWork UI library",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./theme.css": "./theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.js",
+    "*.d.ts",
+    "*.map",
+    "styles.css",
+    "tokens.css",
+    "components.css",
+    "components/*.css",
+    "theme.css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

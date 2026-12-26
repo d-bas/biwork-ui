@@ -1,0 +1,297 @@
+@layer components {
+  /*
+   * BiWork Loading — defaults to the Banter Loader (dynamic 3x3 CSS grid).
+   * Also supports a clean ring `spinner` variant, inline label, container
+   * `overlay` mode, and `fullscreen` mode.
+   */
+  .bw-loading {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: var(--bw-font-sans);
+    color: var(--bw-color-primary);
+  }
+
+  bw-loading {
+    display: inline-flex;
+  }
+
+  .bw-loading[data-inline='true'] {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .bw-loading[data-overlay='true'] {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    background-color: color-mix(in srgb, var(--bw-color-surface) 78%, transparent);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-radius: inherit;
+  }
+
+  .bw-loading[data-fullscreen='true'] {
+    position: fixed;
+    inset: 0;
+    z-index: var(--bw-z-modal);
+    display: flex;
+    background-color: var(--bw-overlay-glass);
+    backdrop-filter: blur(var(--bw-overlay-blur)) saturate(1.1);
+    -webkit-backdrop-filter: blur(var(--bw-overlay-blur)) saturate(1.1);
+  }
+
+  .bw-loading__label {
+    font-size: var(--bw-font-size-sm);
+    font-weight: var(--bw-font-weight-medium);
+    color: var(--bw-color-foreground-secondary);
+    line-height: var(--bw-line-height-tight);
+  }
+
+  /* Sizes (control loader box dimension) */
+  .bw-loading[data-size='sm'] {
+    --bw-loader-size: 28px;
+  }
+
+  .bw-loading[data-size='md'] {
+    --bw-loader-size: 40px;
+  }
+
+  .bw-loading[data-size='lg'] {
+    --bw-loader-size: 56px;
+  }
+
+  .bw-loading[data-size='xl'] {
+    --bw-loader-size: 72px;
+  }
+
+  /* ===== Banter Loader: Dynamic 3x3 Grid Box Animation ===== */
+  .bw-banter-loader {
+    --bw-bl-size: var(--bw-loader-size, 40px);
+    --bw-bl-step: calc(var(--bw-bl-size) / 3);
+    --bw-bl-box: calc(var(--bw-bl-step) * 0.78);
+    --bw-bl-gap: calc((var(--bw-bl-step) - var(--bw-bl-box)) / 2);
+    --bw-bl-duration: 4s;
+    position: relative;
+    width: var(--bw-bl-size);
+    height: var(--bw-bl-size);
+    flex-shrink: 0;
+  }
+
+  .bw-banter-loader__box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--bw-bl-box);
+    height: var(--bw-bl-box);
+    margin: var(--bw-bl-gap);
+    border-radius: max(2px, calc(var(--bw-bl-box) * 0.22));
+    background-color: currentColor;
+    will-change: transform;
+  }
+
+  .bw-banter-loader__box:nth-child(1) {
+    animation: bw-banter-1 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(2) {
+    animation: bw-banter-2 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(3) {
+    animation: bw-banter-3 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(4) {
+    animation: bw-banter-4 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(5) {
+    animation: bw-banter-5 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(6) {
+    animation: bw-banter-6 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(7) {
+    animation: bw-banter-7 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(8) {
+    animation: bw-banter-8 var(--bw-bl-duration) infinite;
+  }
+  .bw-banter-loader__box:nth-child(9) {
+    animation: bw-banter-9 var(--bw-bl-duration) infinite;
+  }
+
+  @keyframes bw-banter-1 {
+    9.09% { transform: translate(calc(var(--bw-bl-step) * -1), 0); }
+    18.18% { transform: translate(0, 0); }
+    27.27% { transform: translate(0, 0); }
+    36.36% { transform: translate(var(--bw-bl-step), 0); }
+    45.45% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    54.55% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    63.64% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    72.73% { transform: translate(var(--bw-bl-step), 0); }
+    81.82% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    90.91% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    100% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+  }
+
+  @keyframes bw-banter-2 {
+    0% { transform: translate(var(--bw-bl-step), 0); }
+    9.09% { transform: translate(var(--bw-bl-step), 0); }
+    18.18% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    27.27% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    36.36% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    45.45% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    54.55% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    63.64% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    72.73% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    81.82% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    90.91% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    100% { transform: translate(0, var(--bw-bl-step)); }
+  }
+
+  @keyframes bw-banter-3 {
+    0% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    9.09% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    18.18% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    27.27% { transform: translate(var(--bw-bl-step), 0); }
+    36.36% { transform: translate(var(--bw-bl-step), 0); }
+    45.45% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    54.55% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    63.64% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    72.73% { transform: translate(0, var(--bw-bl-step)); }
+    81.82% { transform: translate(0, 0); }
+    90.91% { transform: translate(var(--bw-bl-step), 0); }
+    100% { transform: translate(var(--bw-bl-step), 0); }
+  }
+
+  @keyframes bw-banter-4 {
+    0% { transform: translate(0, var(--bw-bl-step)); }
+    9.09% { transform: translate(0, var(--bw-bl-step)); }
+    18.18% { transform: translate(0, var(--bw-bl-step)); }
+    27.27% { transform: translate(0, var(--bw-bl-step)); }
+    36.36% { transform: translate(0, var(--bw-bl-step)); }
+    45.45% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    54.55% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    63.64% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    72.73% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    81.82% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    90.91% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    100% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+  }
+
+  @keyframes bw-banter-5 {
+    0% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    9.09% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    18.18% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    27.27% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    36.36% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    45.45% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    54.55% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    63.64% { transform: translate(var(--bw-bl-step), 0); }
+    72.73% { transform: translate(0, 0); }
+    81.82% { transform: translate(0, var(--bw-bl-step)); }
+    90.91% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    100% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+  }
+
+  @keyframes bw-banter-6 {
+    0% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    9.09% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    18.18% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    27.27% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    36.36% { transform: translate(0, var(--bw-bl-step)); }
+    45.45% { transform: translate(0, 0); }
+    54.55% { transform: translate(var(--bw-bl-step), 0); }
+    63.64% { transform: translate(var(--bw-bl-step), 0); }
+    72.73% { transform: translate(var(--bw-bl-step), 0); }
+    81.82% { transform: translate(var(--bw-bl-step), 0); }
+    90.91% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    100% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+  }
+
+  @keyframes bw-banter-7 {
+    0% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    9.09% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    18.18% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    27.27% { transform: translate(0, var(--bw-bl-step)); }
+    36.36% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    45.45% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    54.55% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    63.64% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    72.73% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    81.82% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    90.91% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+    100% { transform: translate(0, calc(var(--bw-bl-step) * 2)); }
+  }
+
+  @keyframes bw-banter-8 {
+    0% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    9.09% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    18.18% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    27.27% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    36.36% { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); }
+    45.45% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    54.55% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    63.64% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    72.73% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    81.82% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    90.91% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    100% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+  }
+
+  @keyframes bw-banter-9 {
+    0% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    9.09% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    18.18% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    27.27% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    36.36% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    45.45% { transform: translate(calc(var(--bw-bl-step) * 2), 0); }
+    54.55% { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); }
+    63.64% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+    72.73% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    81.82% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    90.91% { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); }
+    100% { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); }
+  }
+
+  /* ===== Secondary Ring Spinner Variant ===== */
+  .bw-loading__spinner {
+    width: var(--bw-loader-size, 24px);
+    height: var(--bw-loader-size, 24px);
+    border-radius: var(--bw-radius-full);
+    border: max(2px, calc(var(--bw-loader-size, 24px) * 0.08)) solid
+      color-mix(in srgb, currentColor 20%, transparent);
+    border-top-color: currentColor;
+    animation: bw-spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  .bw-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bw-banter-loader__box,
+    .bw-loading__spinner {
+      animation: none;
+    }
+    .bw-banter-loader__box:nth-child(1) { transform: translate(0, 0); opacity: 0.9; }
+    .bw-banter-loader__box:nth-child(2) { transform: translate(var(--bw-bl-step), 0); opacity: 0.6; }
+    .bw-banter-loader__box:nth-child(3) { transform: translate(calc(var(--bw-bl-step) * 2), 0); opacity: 0.35; }
+    .bw-banter-loader__box:nth-child(4) { transform: translate(0, var(--bw-bl-step)); opacity: 0.6; }
+    .bw-banter-loader__box:nth-child(5) { transform: translate(var(--bw-bl-step), var(--bw-bl-step)); opacity: 0.85; }
+    .bw-banter-loader__box:nth-child(6) { transform: translate(calc(var(--bw-bl-step) * 2), var(--bw-bl-step)); opacity: 0.5; }
+    .bw-banter-loader__box:nth-child(7) { transform: translate(0, calc(var(--bw-bl-step) * 2)); opacity: 0.35; }
+    .bw-banter-loader__box:nth-child(8) { transform: translate(var(--bw-bl-step), calc(var(--bw-bl-step) * 2)); opacity: 0.6; }
+    .bw-banter-loader__box:nth-child(9) { transform: translate(calc(var(--bw-bl-step) * 2), calc(var(--bw-bl-step) * 2)); opacity: 0.9; }
+  }
+}

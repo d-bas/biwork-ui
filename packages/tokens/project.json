@@ -1,0 +1,26 @@
+{
+  "name": "tokens",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/tokens/src",
+  "projectType": "library",
+  "tags": ["scope:tokens", "type:design-system"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/tokens"],
+      "options": {
+        "commands": [
+          "tsc -p packages/tokens/tsconfig.lib.json",
+          "node -e \"const fs=require('fs'); const out='dist/packages/tokens'; fs.mkdirSync(out,{recursive:true}); for(const f of ['tokens.css','components.css','styles.css','theme.css']) fs.copyFileSync('packages/tokens/src/'+f,out+'/'+f); fs.cpSync('packages/tokens/src/components',out+'/components',{recursive:true}); fs.copyFileSync('packages/tokens/package.json',out+'/package.json');\""
+        ],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/tokens/tsconfig.lib.json --noEmit"
+      }
+    }
+  }
+}

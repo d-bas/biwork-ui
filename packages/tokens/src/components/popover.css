@@ -1,0 +1,60 @@
+@layer components {
+  /*
+   * BiWork Popover — floating anchored panel composed on top of Overlay + Card.
+   */
+  .bw-popover-trigger {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  bw-popover {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .bw-popover {
+    display: flex;
+    flex-direction: column;
+    min-width: 11rem;
+    max-width: min(24rem, calc(100vw - 2 * var(--bw-overlay-viewport-padding)));
+    max-height: inherit;
+    min-height: 0;
+  }
+
+  .bw-popover[data-match-width='true'] {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .bw-popover > .bw-card,
+  .bw-popover > bw-card,
+  .bw-popover > bw-card > .bw-card {
+    width: 100%;
+    max-height: inherit;
+    min-height: 0;
+  }
+
+  .bw-popover > .bw-card:focus {
+    outline: none;
+  }
+
+  /* Compact spacing refinement for Popover headers & footers */
+  .bw-popover .bw-card__header {
+    padding-block: 0.6875rem;
+    font-size: var(--bw-font-size-sm);
+  }
+
+  .bw-popover .bw-card__title {
+    font-size: var(--bw-font-size-sm);
+  }
+
+  .bw-popover .bw-card__body {
+    font-size: var(--bw-font-size-sm);
+  }
+
+  .bw-popover .bw-card__footer {
+    padding-block: 0.625rem;
+    gap: 0.5rem;
+  }
+}

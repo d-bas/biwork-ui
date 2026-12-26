@@ -1,0 +1,101 @@
+/*
+ * BiWork Tailwind CSS v4 Theme Bridge
+ * Maps BiWork primitive palette scales and semantic CSS custom properties
+ * to Tailwind utility tokens. Optional — import in Tailwind-enabled apps (e.g. React).
+ */
+
+@theme inline {
+  --font-bw-sans: var(--bw-font-sans);
+
+  /* Primitive palette scales */
+  --color-bw-primary-50: var(--bw-primary-50);
+  --color-bw-primary-75: var(--bw-primary-75);
+  --color-bw-primary-100: var(--bw-primary-100);
+  --color-bw-primary-200: var(--bw-primary-200);
+  --color-bw-primary-300: var(--bw-primary-300);
+  --color-bw-primary-400: var(--bw-primary-400);
+  --color-bw-primary-500: var(--bw-primary-500);
+
+  --color-bw-success-50: var(--bw-success-50);
+  --color-bw-success-75: var(--bw-success-75);
+  --color-bw-success-100: var(--bw-success-100);
+  --color-bw-success-200: var(--bw-success-200);
+  --color-bw-success-300: var(--bw-success-300);
+  --color-bw-success-400: var(--bw-success-400);
+  --color-bw-success-500: var(--bw-success-500);
+
+  --color-bw-warning-50: var(--bw-warning-50);
+  --color-bw-warning-75: var(--bw-warning-75);
+  --color-bw-warning-100: var(--bw-warning-100);
+  --color-bw-warning-200: var(--bw-warning-200);
+  --color-bw-warning-300: var(--bw-warning-300);
+  --color-bw-warning-400: var(--bw-warning-400);
+  --color-bw-warning-500: var(--bw-warning-500);
+
+  --color-bw-error-50: var(--bw-error-50);
+  --color-bw-error-75: var(--bw-error-75);
+  --color-bw-error-100: var(--bw-error-100);
+  --color-bw-error-200: var(--bw-error-200);
+  --color-bw-error-300: var(--bw-error-300);
+  --color-bw-error-400: var(--bw-error-400);
+  --color-bw-error-500: var(--bw-error-500);
+
+  --color-bw-neutral-50: var(--bw-neutral-50);
+  --color-bw-neutral-75: var(--bw-neutral-75);
+  --color-bw-neutral-100: var(--bw-neutral-100);
+  --color-bw-neutral-200: var(--bw-neutral-200);
+  --color-bw-neutral-300: var(--bw-neutral-300);
+  --color-bw-neutral-400: var(--bw-neutral-400);
+  --color-bw-neutral-500: var(--bw-neutral-500);
+
+  /* Semantic tokens */
+  --color-bw-background: var(--bw-color-background);
+  --color-bw-surface: var(--bw-color-surface);
+  --color-bw-surface-subtle: var(--bw-color-surface-subtle);
+  --color-bw-surface-hover: var(--bw-color-surface-hover);
+
+  --color-bw-foreground: var(--bw-color-foreground);
+  --color-bw-foreground-secondary: var(--bw-color-foreground-secondary);
+  --color-bw-foreground-muted: var(--bw-color-foreground-muted);
+
+  --color-bw-border: var(--bw-color-border);
+  --color-bw-border-subtle: var(--bw-color-border-subtle);
+  --color-bw-border-hover: var(--bw-color-border-hover);
+
+  --color-bw-primary: var(--bw-color-primary);
+  --color-bw-primary-hover: var(--bw-color-primary-hover);
+  --color-bw-primary-soft: var(--bw-color-primary-soft);
+  --color-bw-primary-foreground: var(--bw-color-primary-foreground);
+
+  --color-bw-success: var(--bw-color-success);
+  --color-bw-success-hover: var(--bw-color-success-hover);
+  --color-bw-success-soft: var(--bw-color-success-soft);
+  --color-bw-success-border: var(--bw-color-success-border);
+  --color-bw-success-foreground: var(--bw-color-success-foreground);
+
+  --color-bw-warning: var(--bw-color-warning);
+  --color-bw-warning-hover: var(--bw-color-warning-hover);
+  --color-bw-warning-soft: var(--bw-color-warning-soft);
+  --color-bw-warning-border: var(--bw-color-warning-border);
+  --color-bw-warning-foreground: var(--bw-color-warning-foreground);
+
+  --color-bw-error: var(--bw-color-error);
+  --color-bw-danger: var(--bw-color-danger);
+  --color-bw-danger-hover: var(--bw-color-danger-hover);
+  --color-bw-danger-border: var(--bw-color-danger-border);
+  --color-bw-danger-soft: var(--bw-color-danger-soft);
+  --color-bw-danger-foreground: var(--bw-color-danger-foreground);
+
+  --color-bw-accent: var(--bw-color-accent);
+  --color-bw-accent-soft: var(--bw-color-accent-soft);
+
+  --radius-bw-sm: var(--bw-radius-sm);
+  --radius-bw-md: var(--bw-radius-md);
+  --radius-bw-lg: var(--bw-radius-lg);
+  --radius-bw-xl: var(--bw-radius-xl);
+
+  --shadow-bw-control: var(--bw-shadow-control);
+  --shadow-bw-card: var(--bw-shadow-card);
+  --shadow-bw-popover: var(--bw-shadow-popover);
+  --shadow-bw-dialog: var(--bw-shadow-dialog);
+}

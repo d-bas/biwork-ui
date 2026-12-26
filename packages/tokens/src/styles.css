@@ -1,0 +1,14 @@
+/*
+ * BiWork Unified Pure CSS Entry Point
+ * Shared as-is between React and Angular — zero framework duplication.
+ *
+ * Declaring Tailwind-compatible layer order ensures BiWork component styles
+ * inside `@layer components` can always be overridden by Tailwind utility
+ * classes (e.g. in React) without `!important`, while remaining harmless in
+ * apps that do not use Tailwind.
+ */
+
+@layer theme, base, components, utilities;
+
+@import './tokens.css';
+@import './components.css';

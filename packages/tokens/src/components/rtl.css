@@ -1,0 +1,85 @@
+@layer components {
+  /*
+   * BiWork Global RTL (Hebrew / Arabic) Polish
+   * Supplements CSS logical properties across components with directional
+   * icon mirroring, transform origins, and indicator flips under `:dir(rtl)`.
+   */
+
+  /* Toast countdown bar drains toward inline-start (right edge in RTL) */
+  :dir(rtl) .bw-toast__progress-bar {
+    transform-origin: right center;
+  }
+
+  /* Directional chevrons & separators mirror horizontally when collapsed */
+  :dir(rtl) .bw-breadcrumb__separator svg,
+  :dir(rtl) .bw-menu-item__submenu-icon svg {
+    transform: scaleX(-1);
+  }
+
+  :dir(rtl) .bw-grid-data__expand-btn svg {
+    transform: scaleX(-1);
+  }
+
+  :dir(rtl) .bw-grid-data__expand-btn[data-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  :dir(rtl) .bw-tree__chevron svg {
+    transform: scaleX(-1);
+  }
+
+  :dir(rtl) .bw-tree__chevron[data-expanded='true'] svg {
+    transform: rotate(90deg);
+  }
+
+  /* Accordion chevron rotates symmetrically in RTL */
+  :dir(rtl) .bw-accordion__chevron svg {
+    transform: scaleX(-1);
+  }
+
+  :dir(rtl) .bw-accordion__trigger[aria-expanded='true'] .bw-accordion__chevron svg {
+    transform: rotate(90deg);
+  }
+
+  /* Slider thumb horizontal centering aligns properly under inset-inline-start */
+  :dir(rtl) .bw-slider__thumb {
+    transform: translate(50%, -50%);
+  }
+
+  :dir(rtl) .bw-slider__mark {
+    transform: translateX(50%);
+  }
+
+  /* Charts: ensure numeric axis labels and legend remain clean in RTL */
+  :dir(rtl) .bw-chart__svg {
+    direction: ltr;
+  }
+
+  :dir(rtl) .bw-sparkline__svg {
+    direction: ltr;
+  }
+
+  :dir(rtl) .bw-widget-delta svg {
+    flex-shrink: 0;
+  }
+
+  /* TooltipBubble logical start/end arrow offsets under RTL */
+  :dir(rtl) .bw-tooltip-bubble[data-placement='top-start'] .bw-tooltip-bubble__arrow,
+  :dir(rtl) .bw-tooltip-bubble[data-placement='bottom-start'] .bw-tooltip-bubble__arrow {
+    left: auto;
+    right: 0.625rem;
+  }
+
+  :dir(rtl) .bw-tooltip-bubble[data-placement='top-end'] .bw-tooltip-bubble__arrow,
+  :dir(rtl) .bw-tooltip-bubble[data-placement='bottom-end'] .bw-tooltip-bubble__arrow {
+    right: auto;
+    left: 0.625rem;
+  }
+
+  /* Ensure CellSwitch / CellSlider / CellSelect text aligns neatly in RTL */
+  :dir(rtl) .bw-cell-switch__body,
+  :dir(rtl) .bw-cell-slider__body,
+  :dir(rtl) .bw-cell-select__body {
+    text-align: start;
+  }
+}

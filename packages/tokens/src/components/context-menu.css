@@ -1,0 +1,15 @@
+@layer components {
+  /*
+   * BiWork ContextMenu — right-click / keyboard-triggered contextual menu
+   * built on Menu (Overlay + Card + KbdGroup shortcuts + multi-level submenus).
+   */
+  bw-context-menu {
+    display: block;
+    min-width: 0;
+  }
+
+  .bw-context-menu__trigger {
+    display: block;
+    min-width: 0;
+  }
+}

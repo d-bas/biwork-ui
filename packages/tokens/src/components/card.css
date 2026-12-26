@@ -1,0 +1,315 @@
+@layer components {
+  /*
+   * BiWork Card — clean bordered surface matching the concept aesthetic.
+   * Built both as a standalone card (clickable/selectable) and as the
+   * foundational surface for Overlay primitives (dialog, popover, dropdown, menu).
+   */
+  .bw-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-width: 0;
+    font-family: var(--bw-font-sans);
+    background-color: var(--bw-color-surface);
+    color: var(--bw-color-foreground);
+    border: 1px solid var(--bw-color-border-subtle);
+    border-radius: var(--bw-radius-xl);
+    box-shadow: var(--bw-shadow-card);
+    transition:
+      background-color var(--bw-transition-fast),
+      border-color var(--bw-transition-fast),
+      box-shadow var(--bw-transition-fast),
+      transform var(--bw-transition-fast),
+      opacity var(--bw-transition-fast);
+  }
+
+  bw-card {
+    display: block;
+    min-width: 0;
+  }
+
+  /* Overlay surface variants */
+  .bw-card[data-variant='dialog'] {
+    border-color: var(--bw-color-border);
+    border-radius: var(--bw-radius-xl);
+    box-shadow: var(--bw-shadow-dialog);
+    max-height: 100%;
+  }
+
+  .bw-card[data-variant='popover'] {
+    border-color: var(--bw-color-border);
+    border-radius: var(--bw-radius-lg);
+    box-shadow: var(--bw-shadow-popover);
+  }
+
+  .bw-card[data-variant='dropdown'] {
+    border-color: var(--bw-color-border);
+    border-radius: var(--bw-radius-md);
+    box-shadow: var(--bw-shadow-popover);
+    overflow: hidden;
+  }
+
+  .bw-card[data-variant='menu'] {
+    border-color: var(--bw-color-border);
+    border-radius: var(--bw-radius-md);
+    box-shadow: var(--bw-shadow-popover);
+    padding: 0.375rem;
+  }
+
+  /* Borderless modifier */
+  .bw-card[data-bordered='false'] {
+    border-color: transparent;
+  }
+
+  /* Elevation modifiers */
+  .bw-card[data-elevation='none'] {
+    box-shadow: none;
+    border-color: var(--bw-color-border);
+  }
+
+  .bw-card[data-elevation='none'][data-bordered='false'] {
+    border-color: transparent;
+  }
+
+  .bw-card[data-elevation='md'] {
+    box-shadow: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  }
+
+  [data-theme='dark'] .bw-card[data-elevation='md'] {
+    box-shadow: 0 4px 14px -2px rgb(0 0 0 / 0.45), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  }
+
+  /* Scrollable overlay layout: pins Header & Footer, scrolls only Body */
+  .bw-card[data-scrollable='true'] {
+    max-height: inherit;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .bw-card[data-scrollable='true'] > .bw-card__body,
+  .bw-card[data-scrollable='true'] > bw-card-body,
+  .bw-card[data-scrollable='true'] > bw-card-body > .bw-card__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Overlay open/closed state hook (ready for future animation/transition choreography) */
+  .bw-card[data-state='closed'] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+    pointer-events: none;
+  }
+
+  .bw-card[data-state='open'] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Padding scale (applied via CSS custom property so Header/Body/Footer stay aligned) */
+  .bw-card[data-padding='none'] {
+    --bw-card-pad-x: 0px;
+    --bw-card-pad-y: 0px;
+  }
+
+  .bw-card[data-padding='sm'] {
+    --bw-card-pad-x: 0.875rem;
+    --bw-card-pad-y: 0.75rem;
+  }
+
+  .bw-card[data-padding='md'] {
+    --bw-card-pad-x: 1.125rem;
+    --bw-card-pad-y: 0.9375rem;
+  }
+
+  .bw-card[data-padding='lg'] {
+    --bw-card-pad-x: 1.5rem;
+    --bw-card-pad-y: 1.25rem;
+  }
+
+  /* Interactive states: clickable / selectable */
+  .bw-card[data-clickable='true'],
+  .bw-card[data-selectable='true'] {
+    cursor: pointer;
+    border-color: var(--bw-color-border);
+  }
+
+  .bw-card[data-clickable='true']:hover:not([data-disabled='true']):not([data-selected='true']),
+  .bw-card[data-selectable='true']:hover:not([data-disabled='true']):not([data-selected='true']) {
+    border-color: var(--bw-color-border-hover);
+    box-shadow: var(--bw-shadow-control-hover);
+    background-color: var(--bw-color-surface-hover);
+  }
+
+  .bw-card[data-clickable='true']:active:not([data-disabled='true']),
+  .bw-card[data-selectable='true']:active:not([data-disabled='true']) {
+    transform: translateY(0.5px);
+  }
+
+  .bw-card[data-clickable='true']:focus-visible,
+  .bw-card[data-selectable='true']:focus-visible {
+    outline: none;
+    border-color: var(--bw-color-primary);
+    box-shadow: 0 0 0 var(--bw-focus-ring-width) var(--bw-focus-ring-color);
+  }
+
+  /* Selected state (muted teal accent from concept) */
+  .bw-card[data-selected='true'] {
+    border-color: var(--bw-color-primary);
+    background-color: color-mix(in srgb, var(--bw-color-primary) 3.5%, var(--bw-color-surface));
+    box-shadow:
+      0 0 0 1px var(--bw-color-primary),
+      var(--bw-shadow-control);
+  }
+
+  .bw-card[data-selected='true']:focus-visible {
+    box-shadow:
+      0 0 0 1px var(--bw-color-primary),
+      0 0 0 calc(var(--bw-focus-ring-width) + 1px) var(--bw-focus-ring-color);
+  }
+
+  /* Disabled */
+  .bw-card[data-disabled='true'] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* ===== Header ===== */
+  bw-card-header {
+    display: block;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .bw-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+    min-width: 0;
+    padding: var(--bw-card-pad-y, 0.9375rem) var(--bw-card-pad-x, 1.125rem);
+  }
+
+  .bw-card__header[data-divider='true'] {
+    border-block-end: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-card__header-start,
+  .bw-card__header-end {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .bw-card__header-start:empty,
+  .bw-card__header-end:empty {
+    display: none;
+  }
+
+  .bw-card__header-end {
+    margin-inline-start: auto;
+  }
+
+  .bw-card__header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .bw-card__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: var(--bw-font-size-md);
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: var(--bw-line-height-tight);
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-card__subtitle {
+    margin: 0;
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-normal);
+    line-height: var(--bw-line-height-normal);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  /* Built-in close button layout hook (styled via CloseButton) */
+  .bw-card__close {
+    margin-inline-end: -0.25rem;
+  }
+
+  /* ===== Body ===== */
+  bw-card-body {
+    display: block;
+    min-width: 0;
+  }
+
+  .bw-card__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: var(--bw-card-pad-y, 0.9375rem) var(--bw-card-pad-x, 1.125rem);
+    font-size: var(--bw-font-size-sm);
+    line-height: var(--bw-line-height-normal);
+    color: var(--bw-color-foreground-secondary);
+  }
+
+  /* ===== Footer ===== */
+  bw-card-footer {
+    display: block;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .bw-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: calc(var(--bw-card-pad-y, 0.9375rem) * 0.85) var(--bw-card-pad-x, 1.125rem);
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  .bw-card__footer[data-align='start'] {
+    justify-content: flex-start;
+  }
+
+  .bw-card__footer[data-align='center'] {
+    justify-content: center;
+  }
+
+  .bw-card__footer[data-align='end'] {
+    justify-content: flex-end;
+  }
+
+  .bw-card__footer[data-align='between'] {
+    justify-content: space-between;
+  }
+
+  .bw-card__footer[data-divider='true'] {
+    border-block-start: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-card__footer[data-subtle='true'] {
+    background-color: var(--bw-color-surface-hover);
+  }
+
+  /* Compact menu / dropdown padding defaults when padding wasn't explicitly set */
+  .bw-card[data-padding='none'] .bw-card__header,
+  .bw-card[data-padding='none'] .bw-card__body,
+  .bw-card[data-padding='none'] .bw-card__footer {
+    padding: 0;
+  }
+}

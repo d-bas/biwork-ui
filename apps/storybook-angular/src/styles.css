@@ -1,0 +1,6 @@
+@import '../../../packages/tokens/src/styles.css';
+
+body {
+  background-color: var(--bw-color-background);
+  color: var(--bw-color-foreground);
+}

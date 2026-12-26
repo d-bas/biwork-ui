@@ -1,0 +1,323 @@
+@layer components {
+  /*
+   * BiWork Chart Collection — crisp, theme-aware pure SVG charts designed for
+   * both dashboard widgets (axes, gridlines, legends, hover tooltips) and
+   * compact table cells / inline KPIs.
+   */
+  bw-sparkline,
+  bw-bar-chart,
+  bw-line-chart,
+  bw-pie-chart,
+  bw-gauge-chart {
+    display: inline-flex;
+    min-width: 0;
+  }
+
+  .bw-chart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    font-family: var(--bw-font-sans);
+    color: var(--bw-color-foreground);
+    box-sizing: border-box;
+  }
+
+  .bw-chart__svg-wrap {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bw-chart__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .bw-chart__grid-line {
+    stroke: var(--bw-color-border-subtle);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .bw-chart__axis-line {
+    stroke: var(--bw-color-border);
+    stroke-width: 1;
+  }
+
+  .bw-chart__axis-label {
+    fill: var(--bw-color-foreground-muted);
+    font-size: 11px;
+    font-family: var(--bw-font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Legend */
+  .bw-chart__legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.375rem 0.875rem;
+    font-size: var(--bw-font-size-xs);
+    color: var(--bw-color-foreground-secondary);
+  }
+
+  .bw-chart__legend--vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+
+  .bw-chart__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+  }
+
+  .bw-chart__legend-dot {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .bw-chart__legend-value {
+    color: var(--bw-color-foreground);
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    margin-inline-start: 0.25rem;
+  }
+
+  /* Floating cursor-following tooltip (auto-flips at viewport edges) */
+  .bw-chart__tooltip {
+    position: absolute;
+    z-index: var(--bw-z-popover, 1050);
+    pointer-events: none;
+    padding: 0.4375rem 0.625rem;
+    border: 1px solid var(--bw-color-border);
+    border-radius: var(--bw-radius-md);
+    background-color: var(--bw-color-surface);
+    color: var(--bw-color-foreground);
+    box-shadow: var(--bw-shadow-popover);
+    font-size: var(--bw-font-size-xs);
+    line-height: 1.35;
+    white-space: nowrap;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
+    transition: opacity 90ms ease;
+  }
+
+  .bw-chart__tooltip-title {
+    font-weight: var(--bw-font-weight-semibold);
+    color: var(--bw-color-foreground);
+    margin-bottom: 0.1875rem;
+  }
+
+  .bw-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--bw-color-foreground-secondary);
+  }
+
+  .bw-chart__tooltip-val {
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--bw-color-foreground);
+  }
+
+  /* Sparkline (compact inline chart for table cells & KPI cards) */
+  .bw-sparkline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    vertical-align: middle;
+    line-height: 1;
+  }
+
+  .bw-sparkline__svg {
+    display: block;
+    overflow: visible;
+    flex-shrink: 0;
+  }
+
+  .bw-sparkline__value {
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--bw-color-foreground);
+    white-space: nowrap;
+  }
+
+  /* Bars */
+  .bw-chart__bar {
+    transition:
+      opacity var(--bw-transition-fast),
+      filter var(--bw-transition-fast);
+    cursor: pointer;
+  }
+
+  .bw-chart__bar:hover {
+    opacity: 0.85;
+  }
+
+  .bw-chart__bar[data-dimmed='true'] {
+    opacity: 0.35;
+  }
+
+  /* Lines & dots */
+  .bw-chart__line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bw-chart__dot {
+    stroke: var(--bw-color-surface);
+    stroke-width: 1.5;
+    transition: r var(--bw-transition-fast);
+    cursor: pointer;
+  }
+
+  .bw-chart__crosshair {
+    stroke: var(--bw-color-border-hover);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+    pointer-events: none;
+  }
+
+  /* Pie / Donut */
+  .bw-pie-chart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-family: var(--bw-font-sans);
+  }
+
+  .bw-pie-chart[data-legend-position='bottom'] {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .bw-pie-chart__ring {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .bw-pie-chart__slice {
+    cursor: pointer;
+    transition:
+      transform var(--bw-transition-fast),
+      opacity var(--bw-transition-fast);
+    transform-origin: center;
+  }
+
+  .bw-pie-chart__slice:hover {
+    opacity: 0.9;
+  }
+
+  .bw-pie-chart__slice[data-dimmed='true'] {
+    opacity: 0.45;
+  }
+
+  .bw-pie-chart__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    padding: 0.5rem;
+  }
+
+  .bw-pie-chart__center-value {
+    font-size: 1.125rem;
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-pie-chart__center-label {
+    font-size: 11px;
+    color: var(--bw-color-foreground-muted);
+    margin-top: 0.125rem;
+  }
+
+  /* Gauge / Radial bar */
+  .bw-gauge-chart {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--bw-font-sans);
+  }
+
+  .bw-gauge-chart__track {
+    fill: none;
+    stroke: var(--bw-color-surface-subtle);
+    stroke-linecap: round;
+  }
+
+  .bw-gauge-chart__arc {
+    fill: none;
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 320ms cubic-bezier(0.2, 0, 0, 1),
+      stroke var(--bw-transition-fast);
+  }
+
+  .bw-gauge-chart__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 14%;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .bw-gauge-chart[data-compact='true'] .bw-gauge-chart__center {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .bw-gauge-chart__value {
+    font-size: 1.125rem;
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-gauge-chart[data-compact='true'] .bw-gauge-chart__value {
+    font-size: 8px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .bw-gauge-chart__label {
+    font-size: 11px;
+    color: var(--bw-color-foreground-muted);
+    margin-top: 0.125rem;
+  }
+}

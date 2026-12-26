@@ -1,0 +1,41 @@
+@layer components {
+  /*
+   * BiWork Tooltip — interactive trigger wrapper around TooltipBubble + Overlay.
+   */
+  bw-tooltip {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .bw-tooltip__trigger {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .bw-tooltip__bubble {
+    pointer-events: none;
+    animation: bw-tooltip-in 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bw-tooltip__bubble--interactive {
+    pointer-events: auto;
+  }
+
+  .bw-tooltip__rich {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  @keyframes bw-tooltip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

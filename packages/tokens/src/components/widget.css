@@ -1,0 +1,333 @@
+@layer components {
+  /*
+   * BiWork Widget — structured dashboard container with a header frame and an
+   * inset content surface, plus KPI metrics strip, trend delta badge, and
+   * responsive dashboard grid layout. Uses BiWork light/dark semantic tokens.
+   */
+  bw-widget,
+  bw-widget-metrics,
+  bw-widget-metric,
+  bw-widget-grid {
+    display: block;
+    min-width: 0;
+  }
+
+  bw-widget-delta {
+    display: inline-flex;
+  }
+
+  .bw-widget {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.375rem;
+    border: 1px solid var(--bw-color-border);
+    border-radius: var(--bw-radius-xl);
+    background-color: var(--bw-color-surface-subtle);
+    box-shadow: var(--bw-shadow-card);
+    font-family: var(--bw-font-sans);
+    color: var(--bw-color-foreground);
+    transition:
+      border-color var(--bw-transition-fast),
+      box-shadow var(--bw-transition-fast);
+  }
+
+  .bw-widget[data-variant='flat'] {
+    padding: 0;
+    background-color: var(--bw-color-surface);
+  }
+
+  .bw-widget[data-variant='bordered'] {
+    box-shadow: none;
+  }
+
+  /* Header frame */
+  .bw-widget__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.5625rem 0.75rem 0.625rem;
+    min-width: 0;
+  }
+
+  .bw-widget[data-variant='flat'] .bw-widget__header {
+    padding: 0.875rem 1rem 0.625rem;
+    border-bottom: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-widget__header-start {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .bw-widget__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--bw-color-foreground-secondary);
+    flex-shrink: 0;
+  }
+
+  .bw-widget__icon:empty {
+    display: none;
+  }
+
+  .bw-widget__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+    min-width: 0;
+  }
+
+  .bw-widget__title {
+    margin: 0;
+    font-size: var(--bw-font-size-md);
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: var(--bw-line-height-tight);
+    color: var(--bw-color-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bw-widget__subtitle {
+    margin: 0;
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-normal);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-widget__header-end {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    font-size: var(--bw-font-size-xs);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-widget__header-end:empty {
+    display: none;
+  }
+
+  /* Inset content surface */
+  .bw-widget__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 1rem 1.125rem;
+    border-radius: calc(var(--bw-radius-xl) - 0.25rem);
+    background-color: var(--bw-color-surface);
+    border: 1px solid var(--bw-color-border-subtle);
+    box-sizing: border-box;
+  }
+
+  .bw-widget[data-padding='none'] .bw-widget__body {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .bw-widget[data-padding='sm'] .bw-widget__body {
+    padding: 0.75rem 0.875rem;
+  }
+
+  .bw-widget[data-padding='lg'] .bw-widget__body {
+    padding: 1.375rem 1.5rem;
+  }
+
+  .bw-widget[data-variant='flat'] .bw-widget__body {
+    border: 0;
+    border-radius: 0 0 var(--bw-radius-xl) var(--bw-radius-xl);
+    background-color: transparent;
+  }
+
+  .bw-widget__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.75rem 0.375rem;
+    font-size: var(--bw-font-size-xs);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-widget__footer:empty {
+    display: none;
+  }
+
+  .bw-widget__loading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* KPI Metrics strip inside a Widget */
+  .bw-widget-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bw-widget-metrics[data-dividers='true'] .bw-widget-metric:not(:first-child),
+  .bw-widget-metrics[data-dividers='true'] bw-widget-metric:not(:first-child) > .bw-widget-metric {
+    border-inline-start: 1px solid var(--bw-color-border-subtle);
+    padding-inline-start: 1.25rem;
+  }
+
+  .bw-widget-metrics[data-dividers='true'] .bw-widget-metric:not(:last-child),
+  .bw-widget-metrics[data-dividers='true'] bw-widget-metric:not(:last-child) > .bw-widget-metric {
+    padding-inline-end: 1.25rem;
+  }
+
+  .bw-widget-metric {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .bw-widget-metric__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .bw-widget-metric__label {
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-medium);
+    color: var(--bw-color-foreground-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bw-widget-metric__value-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .bw-widget-metric__value {
+    font-size: 1.5rem;
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--bw-color-foreground);
+    white-space: nowrap;
+  }
+
+  .bw-widget-metric[data-size='sm'] .bw-widget-metric__value {
+    font-size: 1.25rem;
+  }
+
+  .bw-widget-metric[data-size='lg'] .bw-widget-metric__value {
+    font-size: 1.875rem;
+  }
+
+  .bw-widget-metric__meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    font-size: var(--bw-font-size-xs);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-widget-metric__visual {
+    display: inline-flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .bw-widget-metric__visual:empty {
+    display: none;
+  }
+
+  /* Trend delta indicator */
+  .bw-widget-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1875rem;
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .bw-widget-delta[data-variant='pill'] {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--bw-radius-full);
+  }
+
+  .bw-widget-delta[data-direction='up'] {
+    color: var(--bw-color-success-hover);
+  }
+
+  .bw-widget-delta[data-direction='up'][data-variant='pill'] {
+    background-color: var(--bw-color-success-soft);
+  }
+
+  .bw-widget-delta[data-direction='down'] {
+    color: var(--bw-color-danger);
+  }
+
+  .bw-widget-delta[data-direction='down'][data-variant='pill'] {
+    background-color: var(--bw-color-danger-soft);
+  }
+
+  .bw-widget-delta[data-direction='flat'] {
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-widget-delta[data-direction='flat'][data-variant='pill'] {
+    background-color: var(--bw-color-surface-subtle);
+  }
+
+  [data-theme='dark'] .bw-widget-delta[data-direction='up'] {
+    color: var(--bw-color-success);
+  }
+
+  [data-theme='dark'] .bw-widget-delta[data-direction='down'] {
+    color: var(--bw-error-100);
+  }
+
+  /* Responsive dashboard grid */
+  .bw-widget-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--bw-wg-cols, 12), minmax(0, 1fr));
+    gap: var(--bw-wg-gap, 1rem);
+    width: 100%;
+    min-width: 0;
+  }
+
+  @media (max-width: 768px) {
+    .bw-widget-grid > *,
+    .bw-widget-grid > bw-widget {
+      grid-column: 1 / -1 !important;
+    }
+
+    .bw-widget-metrics[data-dividers='true'] .bw-widget-metric:not(:first-child),
+    .bw-widget-metrics[data-dividers='true'] bw-widget-metric:not(:first-child) > .bw-widget-metric {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+  }
+}

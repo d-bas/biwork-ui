@@ -1,0 +1,47 @@
+@layer components {
+  /*
+   * BiWork Dialog — modal surface preset composed on top of Overlay + Card.
+   */
+  .bw-dialog {
+    --bw-dialog-width: 31.25rem; /* 500px (md) */
+    width: min(var(--bw-dialog-width), calc(100vw - 2 * var(--bw-overlay-viewport-padding)));
+    max-width: 100%;
+    max-height: inherit;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .bw-dialog[data-size='sm'] {
+    --bw-dialog-width: 23.75rem; /* 380px */
+  }
+
+  .bw-dialog[data-size='md'] {
+    --bw-dialog-width: 31.25rem; /* 500px */
+  }
+
+  .bw-dialog[data-size='lg'] {
+    --bw-dialog-width: 42.5rem; /* 680px */
+  }
+
+  .bw-dialog[data-size='xl'] {
+    --bw-dialog-width: 53.75rem; /* 860px */
+  }
+
+  .bw-dialog[data-size='full'] {
+    --bw-dialog-width: calc(100vw - 2 * var(--bw-overlay-viewport-padding));
+    width: var(--bw-dialog-width);
+  }
+
+  .bw-dialog > .bw-card,
+  .bw-dialog > bw-card,
+  .bw-dialog > bw-card > .bw-card {
+    width: 100%;
+    max-height: inherit;
+    min-height: 0;
+  }
+
+  .bw-dialog > .bw-card:focus {
+    outline: none;
+  }
+}

@@ -1,0 +1,125 @@
+@layer components {
+  /*
+   * BiWork Sheet — bottom / top modal sheet sliding from the viewport edge,
+   * built on Overlay + Card with optional grab handle, size presets, and
+   * optional centered maxWidth.
+   */
+  bw-sheet {
+    display: contents;
+  }
+
+  .bw-sheet {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    max-width: 100%;
+    max-height: 90vh;
+    box-sizing: border-box;
+    min-height: 0;
+    margin-inline: auto;
+    pointer-events: auto;
+  }
+
+  .bw-sheet > .bw-card,
+  .bw-sheet > bw-card,
+  .bw-sheet > bw-card > .bw-card {
+    width: 100%;
+    max-height: inherit;
+    min-height: 0;
+  }
+
+  /* Edge-docked radius & slide animations */
+  .bw-sheet[data-side='bottom'] {
+    animation: bw-sheet-in-bottom 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bw-sheet[data-side='bottom'] .bw-card {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-start-start-radius: var(--bw-radius-xl);
+    border-start-end-radius: var(--bw-radius-xl);
+    border-block-end: 0;
+  }
+
+  .bw-sheet[data-side='top'] {
+    animation: bw-sheet-in-top 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bw-sheet[data-side='top'] .bw-card {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--bw-radius-xl);
+    border-end-end-radius: var(--bw-radius-xl);
+    border-block-start: 0;
+  }
+
+  /* Height presets */
+  .bw-sheet[data-size='sm'] .bw-card {
+    min-height: 12rem;
+    max-height: 40vh;
+  }
+
+  .bw-sheet[data-size='md'] .bw-card {
+    min-height: 18rem;
+    max-height: 60vh;
+  }
+
+  .bw-sheet[data-size='lg'] .bw-card {
+    min-height: 24rem;
+    max-height: 80vh;
+  }
+
+  .bw-sheet[data-size='full'] {
+    max-height: 100vh;
+  }
+
+  .bw-sheet[data-size='full'] .bw-card {
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  /* Grab handle indicator */
+  .bw-sheet__handle-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.625rem 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .bw-sheet[data-side='top'] .bw-sheet__handle-wrap {
+    padding-block: 0.25rem 0.625rem;
+    order: 99;
+  }
+
+  .bw-sheet__handle {
+    width: 2.5rem;
+    height: 0.25rem;
+    border-radius: var(--bw-radius-full);
+    background-color: var(--bw-color-border-hover);
+    opacity: 0.8;
+  }
+
+  @keyframes bw-sheet-in-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bw-sheet-in-top {
+    from {
+      opacity: 0;
+      transform: translateY(-28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

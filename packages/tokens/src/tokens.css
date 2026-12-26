@@ -1,0 +1,221 @@
+/*
+ * BiWork Design Tokens (CSS Custom Properties)
+ *
+ * Two-tier architecture:
+ *   1. Primitive palette scales (Primary, Success, Warning, Error, Neutral: 50–500)
+ *   2. Semantic tokens mapped to primitives for Light and Dark themes
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ===== 1. Primitive Color Palette ===== */
+
+  /* Primary (P50–P500) */
+  --bw-primary-50: #ebecff; /* rgb(235, 236, 255) */
+  --bw-primary-75: #abb1ff; /* rgb(171, 177, 255) */
+  --bw-primary-100: #8891ff; /* rgb(136, 145, 255) */
+  --bw-primary-200: #5561ff; /* rgb(85, 97, 255) */
+  --bw-primary-300: #3241ff; /* rgb(50, 65, 255) */
+  --bw-primary-400: #232eb3; /* rgb(35, 46, 179) */
+  --bw-primary-500: #1f289c; /* rgb(31, 40, 156) */
+
+  /* Success (S50–S500) */
+  --bw-success-50: #edf7ee; /* rgb(237, 247, 238) */
+  --bw-success-75: #b6deb7; /* rgb(182, 222, 183) */
+  --bw-success-100: #97d19a; /* rgb(151, 209, 154) */
+  --bw-success-200: #6abd6e; /* rgb(106, 189, 110) */
+  --bw-success-300: #4caf50; /* rgb(76, 175, 80) */
+  --bw-success-400: #357a38; /* rgb(53, 122, 56) */
+  --bw-success-500: #2e6b31; /* rgb(46, 107, 49) */
+
+  /* Warning (W50–W500) */
+  --bw-warning-50: #fff9e6; /* rgb(255, 249, 230) */
+  --bw-warning-75: #ffe699; /* rgb(255, 230, 153) */
+  --bw-warning-100: #ffdb6f; /* rgb(255, 219, 111) */
+  --bw-warning-200: #ffcc31; /* rgb(255, 204, 49) */
+  --bw-warning-300: #ffc107; /* rgb(255, 193, 7) */
+  --bw-warning-400: #b38705; /* rgb(179, 135, 5) */
+  --bw-warning-500: #9c7604; /* rgb(156, 118, 4) */
+
+  /* Error (E50–E500) */
+  --bw-error-50: #feeceb; /* rgb(254, 236, 235) */
+  --bw-error-75: #fab2ad; /* rgb(250, 178, 173) */
+  --bw-error-100: #f9928a; /* rgb(249, 146, 138) */
+  --bw-error-200: #f66358; /* rgb(246, 99, 88) */
+  --bw-error-300: #f44336; /* rgb(244, 67, 54) */
+  --bw-error-400: #ab2f26; /* rgb(171, 47, 38) */
+  --bw-error-500: #952921; /* rgb(149, 41, 33) */
+
+  /* Neutral (N50–N500) */
+  --bw-neutral-50: #eff2f3; /* rgb(239, 242, 243) */
+  --bw-neutral-75: #becacf; /* rgb(190, 202, 207) */
+  --bw-neutral-100: #a3b4bc; /* rgb(163, 180, 188) */
+  --bw-neutral-200: #7b939f; /* rgb(123, 147, 159) */
+  --bw-neutral-300: #607d8b; /* rgb(96, 125, 139) */
+  --bw-neutral-400: #435861; /* rgb(67, 88, 97) */
+  --bw-neutral-500: #3b4c55; /* rgb(59, 76, 85) */
+
+  /* ===== 2. Typography ===== */
+  --bw-font-sans:
+    'Inter', 'Heebo', 'Rubik', 'Noto Sans Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bw-font-size-xs: 0.75rem; /* 12px */
+  --bw-font-size-sm: 0.8125rem; /* 13px */
+  --bw-font-size-md: 0.875rem; /* 14px */
+  --bw-font-size-lg: 0.9375rem; /* 15px */
+  --bw-font-weight-normal: 400;
+  --bw-font-weight-medium: 500;
+  --bw-font-weight-semibold: 600;
+  --bw-line-height-tight: 1.25;
+  --bw-line-height-normal: 1.45;
+
+  /* ===== 3. Semantic Tokens (Light Theme) ===== */
+  --bw-color-background: #f6f8f9;
+  --bw-color-surface: #ffffff;
+  --bw-color-surface-subtle: var(--bw-neutral-50);
+  --bw-color-surface-hover: #f7f9fa;
+  --bw-color-surface-active: var(--bw-neutral-50);
+
+  --bw-color-foreground: var(--bw-neutral-500); /* 8.93:1 on white */
+  --bw-color-foreground-secondary: var(--bw-neutral-400); /* 7.48:1 on white */
+  --bw-color-foreground-muted: var(--bw-neutral-300);
+
+  /* Borders */
+  --bw-color-border: #d5dde0;
+  --bw-color-border-subtle: var(--bw-neutral-50);
+  --bw-color-border-hover: var(--bw-neutral-100);
+
+  /* Primary */
+  --bw-color-primary: var(--bw-primary-300); /* #3241ff (6.30:1 with white) */
+  --bw-color-primary-hover: var(--bw-primary-400); /* #232eb3 */
+  --bw-color-primary-active: var(--bw-primary-500); /* #1f289c */
+  --bw-color-primary-soft: var(--bw-primary-50); /* #ebecff */
+  --bw-color-primary-foreground: #ffffff;
+
+  /* Success */
+  --bw-color-success: var(--bw-success-300); /* #4caf50 */
+  --bw-color-success-hover: var(--bw-success-400); /* #357a38 */
+  --bw-color-success-active: var(--bw-success-500); /* #2e6b31 */
+  --bw-color-success-soft: var(--bw-success-50); /* #edf7ee */
+  --bw-color-success-border: var(--bw-success-75); /* #b6deb7 */
+  --bw-color-success-foreground: #ffffff;
+
+  /* Warning */
+  --bw-color-warning: var(--bw-warning-300); /* #ffc107 */
+  --bw-color-warning-hover: var(--bw-warning-400); /* #b38705 */
+  --bw-color-warning-active: var(--bw-warning-500); /* #9c7604 */
+  --bw-color-warning-soft: var(--bw-warning-50); /* #fff9e6 */
+  --bw-color-warning-border: var(--bw-warning-75); /* #ffe699 */
+  --bw-color-warning-foreground: var(--bw-neutral-500);
+
+  /* Error / Danger (E400 gives 6.63:1 AA/AAA contrast with white text) */
+  --bw-color-error: var(--bw-error-300); /* #f44336 */
+  --bw-color-danger: var(--bw-error-400); /* #ab2f26 */
+  --bw-color-danger-hover: var(--bw-error-500); /* #952921 */
+  --bw-color-danger-active: #7d221c;
+  --bw-color-danger-border: var(--bw-error-75); /* #fab2ad */
+  --bw-color-danger-soft: var(--bw-error-50); /* #feeceb */
+  --bw-color-danger-foreground: #ffffff;
+
+  /* Accent */
+  --bw-color-accent: var(--bw-primary-400);
+  --bw-color-accent-soft: var(--bw-primary-50);
+
+  /* Focus ring */
+  --bw-focus-ring-color: color-mix(in srgb, var(--bw-color-primary) 22%, transparent);
+  --bw-focus-ring-danger: color-mix(in srgb, var(--bw-color-danger) 20%, transparent);
+  --bw-focus-ring-width: 3px;
+
+  /* Control dimensions */
+  --bw-control-height-sm: 2rem; /* 32px */
+  --bw-control-height-md: 2.25rem; /* 36px */
+  --bw-control-height-lg: 2.625rem; /* 42px */
+
+  /* Radii */
+  --bw-radius-sm: 0.375rem; /* 6px */
+  --bw-radius-md: 0.5rem; /* 8px */
+  --bw-radius-lg: 0.625rem; /* 10px */
+  --bw-radius-xl: 0.75rem; /* 12px */
+  --bw-radius-full: 9999px;
+
+  /* Elevation */
+  --bw-shadow-control: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --bw-shadow-control-hover: 0 1px 3px 0 rgb(15 23 42 / 0.07);
+  --bw-shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --bw-shadow-popover:
+    0 10px 24px -6px rgb(15 23 42 / 0.1), 0 4px 8px -4px rgb(15 23 42 / 0.06);
+  --bw-shadow-dialog:
+    0 20px 44px -10px rgb(15 23 42 / 0.16), 0 6px 14px -6px rgb(15 23 42 / 0.08);
+
+  /* Overlay layers & backdrops */
+  --bw-z-dropdown: 1000;
+  --bw-z-popover: 1050;
+  --bw-z-modal: 1100;
+  --bw-overlay-scrim: rgb(15 23 42 / 0.36);
+  --bw-overlay-glass: rgb(255 255 255 / 0.42);
+  --bw-overlay-scrim-glass: rgb(15 23 42 / 0.28);
+  --bw-overlay-blur: 10px;
+  --bw-overlay-viewport-padding: 1rem;
+
+  /* Motion */
+  --bw-transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bw-color-background: #10161a;
+  --bw-color-surface: #172026;
+  --bw-color-surface-subtle: #1f2a31;
+  --bw-color-surface-hover: #212d35;
+  --bw-color-surface-active: #27353f;
+
+  --bw-color-foreground: var(--bw-neutral-50);
+  --bw-color-foreground-secondary: var(--bw-neutral-75);
+  --bw-color-foreground-muted: var(--bw-neutral-100);
+
+  --bw-color-border: #2c3a43;
+  --bw-color-border-subtle: #222e36;
+  --bw-color-border-hover: var(--bw-neutral-400);
+
+  --bw-color-primary: var(--bw-primary-200);
+  --bw-color-primary-hover: var(--bw-primary-100);
+  --bw-color-primary-active: var(--bw-primary-300);
+  --bw-color-primary-soft: color-mix(in srgb, var(--bw-primary-300) 20%, transparent);
+  --bw-color-primary-foreground: #ffffff;
+
+  --bw-color-success: var(--bw-success-200);
+  --bw-color-success-hover: var(--bw-success-100);
+  --bw-color-success-active: var(--bw-success-300);
+  --bw-color-success-soft: color-mix(in srgb, var(--bw-success-300) 18%, transparent);
+  --bw-color-success-border: var(--bw-success-500);
+  --bw-color-success-foreground: #0d1d0e;
+
+  --bw-color-warning: var(--bw-warning-200);
+  --bw-color-warning-hover: var(--bw-warning-100);
+  --bw-color-warning-active: var(--bw-warning-300);
+  --bw-color-warning-soft: color-mix(in srgb, var(--bw-warning-300) 18%, transparent);
+  --bw-color-warning-border: var(--bw-warning-500);
+  --bw-color-warning-foreground: #211900;
+
+  --bw-color-error: var(--bw-error-200);
+  --bw-color-danger: var(--bw-error-200);
+  --bw-color-danger-hover: var(--bw-error-100);
+  --bw-color-danger-active: var(--bw-error-300);
+  --bw-color-danger-border: var(--bw-error-500);
+  --bw-color-danger-soft: color-mix(in srgb, var(--bw-error-300) 18%, transparent);
+  --bw-color-danger-foreground: #1e0a09;
+
+  --bw-color-accent: var(--bw-primary-100);
+  --bw-color-accent-soft: color-mix(in srgb, var(--bw-primary-300) 22%, transparent);
+
+  --bw-shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --bw-shadow-control-hover: 0 1px 4px 0 rgb(0 0 0 / 0.35);
+  --bw-shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.25);
+  --bw-shadow-popover: 0 12px 28px -6px rgb(0 0 0 / 0.5), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+  --bw-shadow-dialog: 0 24px 48px -10px rgb(0 0 0 / 0.65), 0 8px 18px -6px rgb(0 0 0 / 0.45);
+  --bw-overlay-scrim: rgb(0 0 0 / 0.58);
+  --bw-overlay-glass: rgb(16 22 26 / 0.52);
+  --bw-overlay-scrim-glass: rgb(0 0 0 / 0.46);
+}

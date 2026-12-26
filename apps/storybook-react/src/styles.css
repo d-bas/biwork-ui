@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import '../../../packages/tokens/src/styles.css';
+@import '../../../packages/tokens/src/theme.css';
+
+@source '../../../packages/react/src/**/*.{ts,tsx}';
+@source './**/*.{ts,tsx,mdx}';
+
+body {
+  background-color: var(--bw-color-background);
+  color: var(--bw-color-foreground);
+}

@@ -1,0 +1,144 @@
+@layer components {
+  /*
+   * BiWork EmptyState — standalone zero-data / empty search / error placeholder
+   * reused by Table, GridData, lists, and cards.
+   */
+  bw-empty-state {
+    display: block;
+    width: 100%;
+  }
+
+  .bw-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--bw-radius-lg);
+    color: var(--bw-color-foreground);
+    font-family: var(--bw-font-sans);
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .bw-empty-state[data-size='sm'] {
+    padding: 1.5rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .bw-empty-state[data-size='lg'] {
+    padding: 3.5rem 2rem;
+    gap: 1rem;
+  }
+
+  .bw-empty-state[data-variant='subtle'] {
+    background-color: var(--bw-color-surface-subtle);
+  }
+
+  .bw-empty-state[data-variant='bordered'] {
+    background-color: var(--bw-color-surface);
+    border: 1px dashed var(--bw-color-border-hover);
+  }
+
+  .bw-empty-state__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--bw-radius-full);
+    background-color: var(--bw-color-surface-subtle);
+    color: var(--bw-color-foreground-muted);
+    flex-shrink: 0;
+  }
+
+  .bw-empty-state__icon:empty {
+    display: none;
+  }
+
+  .bw-empty-state[data-size='sm'] .bw-empty-state__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .bw-empty-state[data-size='lg'] .bw-empty-state__icon {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .bw-empty-state__icon svg,
+  .bw-empty-state__icon .bw-icon {
+    width: 50%;
+    height: 50%;
+  }
+
+  .bw-empty-state[data-tone='primary'] .bw-empty-state__icon {
+    background-color: var(--bw-color-primary-soft);
+    color: var(--bw-color-primary);
+  }
+
+  .bw-empty-state[data-tone='success'] .bw-empty-state__icon {
+    background-color: var(--bw-color-success-soft);
+    color: var(--bw-color-success-hover);
+  }
+
+  .bw-empty-state[data-tone='warning'] .bw-empty-state__icon {
+    background-color: var(--bw-color-warning-soft);
+    color: var(--bw-color-warning-hover);
+  }
+
+  .bw-empty-state[data-tone='error'] .bw-empty-state__icon {
+    background-color: var(--bw-color-danger-soft);
+    color: var(--bw-color-danger);
+  }
+
+  .bw-empty-state__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 28rem;
+  }
+
+  .bw-empty-state__title {
+    margin: 0;
+    font-size: var(--bw-font-size-md);
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: var(--bw-line-height-tight);
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-empty-state[data-size='sm'] .bw-empty-state__title {
+    font-size: var(--bw-font-size-sm);
+  }
+
+  .bw-empty-state[data-size='lg'] .bw-empty-state__title {
+    font-size: 1.0625rem;
+  }
+
+  .bw-empty-state__description {
+    margin: 0;
+    font-size: var(--bw-font-size-sm);
+    line-height: var(--bw-line-height-normal);
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-empty-state[data-size='sm'] .bw-empty-state__description {
+    font-size: var(--bw-font-size-xs);
+  }
+
+  .bw-empty-state__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .bw-empty-state__actions:empty {
+    display: none;
+  }
+}

@@ -1,0 +1,146 @@
+@layer components {
+  /*
+   * BiWork SelectField — matches InputField visual language & the concept's
+   * crisp bordered trigger with inline clear (×) and chevron (⌄) controls.
+   */
+  bw-select-field {
+    display: block;
+    min-width: 0;
+  }
+
+  .bw-select-field__control {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .bw-select-field__control[data-multiple='true'] {
+    height: auto;
+    min-height: var(--bw-control-height-md);
+    padding-block: 0.25rem;
+  }
+
+  .bw-input-field[data-size='sm'] .bw-select-field__control[data-multiple='true'] {
+    min-height: var(--bw-control-height-sm);
+    padding-block: 0.1875rem;
+  }
+
+  .bw-input-field[data-size='lg'] .bw-select-field__control[data-multiple='true'] {
+    min-height: var(--bw-control-height-lg);
+    padding-block: 0.3125rem;
+  }
+
+  .bw-select-field__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .bw-select-field__trigger--multiple {
+    height: auto;
+    min-height: 1.5rem;
+  }
+
+  .bw-select-field__control[data-open='true']:not([data-invalid='true']) {
+    border-color: var(--bw-color-primary);
+    box-shadow: 0 0 0 var(--bw-focus-ring-width) var(--bw-focus-ring-color);
+  }
+
+  .bw-select-field__trigger {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: inherit;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .bw-select-field__value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bw-select-field__placeholder {
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-select-field__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .bw-select-field__chevron svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  .bw-select-field__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bw-color-foreground-muted);
+    pointer-events: none;
+    transition: transform var(--bw-transition-fast);
+  }
+
+  .bw-select-field__control[data-open='true'] .bw-select-field__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown panel */
+  .bw-select-dropdown {
+    display: flex;
+    flex-direction: column;
+    min-width: 12rem;
+    width: 100%;
+    max-height: 22rem;
+    min-height: 0;
+  }
+
+  .bw-select-dropdown__search {
+    padding: 0.5rem;
+    border-block-end: 1px solid var(--bw-color-border-subtle);
+    flex-shrink: 0;
+  }
+
+  .bw-select-dropdown__check {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--bw-color-primary);
+  }
+
+  .bw-select-dropdown__check svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  .bw-select-dropdown__skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .bw-select-dropdown__empty {
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+    font-size: var(--bw-font-size-sm);
+    color: var(--bw-color-foreground-muted);
+  }
+}

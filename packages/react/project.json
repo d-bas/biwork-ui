@@ -1,0 +1,27 @@
+{
+  "name": "react",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/react/src",
+  "projectType": "library",
+  "tags": ["scope:react", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/react"],
+      "options": {
+        "commands": [
+          "vite build --config packages/react/vite.config.ts",
+          "tsc -p packages/react/tsconfig.lib.json --emitDeclarationOnly",
+          "node -e \"const fs=require('fs'); fs.copyFileSync('packages/react/package.json','dist/packages/react/package.json');\""
+        ],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/react/tsconfig.lib.json --noEmit"
+      }
+    }
+  }
+}

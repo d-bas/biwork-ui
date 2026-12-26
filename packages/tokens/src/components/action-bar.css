@@ -1,0 +1,144 @@
+@layer components {
+  /*
+   * BiWork ActionBar — contextual bulk-action toolbar displayed when rows
+   * or items are selected (inline under a table, sticky, or floating fixed).
+   */
+  bw-action-bar {
+    display: contents;
+  }
+
+  .bw-action-bar {
+    --bw-ab-bg: var(--bw-color-surface);
+    --bw-ab-fg: var(--bw-color-foreground);
+    --bw-ab-muted: var(--bw-color-foreground-muted);
+    --bw-ab-border: var(--bw-color-border);
+    --bw-ab-divider: var(--bw-color-border-subtle);
+    --bw-ab-shadow: var(--bw-shadow-popover);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    box-sizing: border-box;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--bw-ab-border);
+    border-radius: var(--bw-radius-lg);
+    background-color: var(--bw-ab-bg);
+    color: var(--bw-ab-fg);
+    box-shadow: var(--bw-ab-shadow);
+    font-family: var(--bw-font-sans);
+    font-size: var(--bw-font-size-sm);
+    max-width: 100%;
+    animation: bw-action-bar-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* High-contrast inverse variant */
+  .bw-action-bar[data-variant='inverse'] {
+    --bw-ab-bg: var(--bw-neutral-500);
+    --bw-ab-fg: #ffffff;
+    --bw-ab-muted: var(--bw-neutral-100);
+    --bw-ab-border: rgb(255 255 255 / 0.12);
+    --bw-ab-divider: rgb(255 255 255 / 0.16);
+  }
+
+  [data-theme='dark'] .bw-action-bar[data-variant='inverse'] {
+    --bw-ab-bg: var(--bw-neutral-50);
+    --bw-ab-fg: var(--bw-neutral-500);
+    --bw-ab-muted: var(--bw-neutral-400);
+    --bw-ab-border: rgb(0 0 0 / 0.12);
+    --bw-ab-divider: rgb(0 0 0 / 0.12);
+  }
+
+  /* Positioning modes */
+  .bw-action-bar[data-placement='inline'] {
+    width: 100%;
+  }
+
+  .bw-action-bar[data-placement='sticky'] {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 20;
+    width: 100%;
+  }
+
+  .bw-action-bar[data-placement='floating'] {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--bw-z-popover);
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    animation-name: bw-action-bar-float-in;
+  }
+
+  /* Summary (count + label) */
+  .bw-action-bar__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .bw-action-bar__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.4375rem;
+    border-radius: var(--bw-radius-full);
+    background-color: var(--bw-color-primary);
+    color: #ffffff;
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .bw-action-bar__label {
+    font-weight: var(--bw-font-weight-medium);
+    color: var(--bw-ab-fg);
+    white-space: nowrap;
+  }
+
+  .bw-action-bar__divider {
+    --bw-divider-color: var(--bw-ab-divider);
+    height: 1.375rem;
+  }
+
+  /* Actions area */
+  .bw-action-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  @keyframes bw-action-bar-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bw-action-bar-float-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+}

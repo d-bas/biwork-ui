@@ -1,0 +1,187 @@
+@layer components {
+  /*
+   * BiWork Alert — inline feedback banner for info, success, warning,
+   * error, and neutral messages. Supports soft, outline, solid, and
+   * left-accent variants, custom/default icon, title, actions, and dismiss.
+   */
+  bw-alert {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bw-alert {
+    --bw-alert-accent: var(--bw-color-primary);
+    --bw-alert-soft-bg: var(--bw-color-primary-soft);
+    --bw-alert-border: var(--bw-primary-100);
+    --bw-alert-icon: var(--bw-color-primary);
+    --bw-alert-fg: var(--bw-color-foreground);
+    --bw-alert-solid-fg: var(--bw-color-primary-foreground);
+
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6875rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.75rem 0.9375rem;
+    border-radius: var(--bw-radius-md);
+    border: 1px solid transparent;
+    font-family: var(--bw-font-sans);
+    font-size: var(--bw-font-size-sm);
+    line-height: var(--bw-line-height-normal);
+    color: var(--bw-alert-fg);
+  }
+
+  /* Tones */
+  .bw-alert[data-tone='success'] {
+    --bw-alert-accent: var(--bw-success-400);
+    --bw-alert-soft-bg: var(--bw-color-success-soft);
+    --bw-alert-border: var(--bw-color-success-border);
+    --bw-alert-icon: var(--bw-success-400);
+    --bw-alert-solid-fg: #ffffff;
+  }
+
+  .bw-alert[data-tone='warning'] {
+    --bw-alert-accent: var(--bw-color-warning);
+    --bw-alert-soft-bg: var(--bw-color-warning-soft);
+    --bw-alert-border: var(--bw-color-warning-border);
+    --bw-alert-icon: var(--bw-warning-500);
+    --bw-alert-solid-fg: var(--bw-color-warning-foreground);
+  }
+
+  .bw-alert[data-tone='error'] {
+    --bw-alert-accent: var(--bw-color-danger);
+    --bw-alert-soft-bg: var(--bw-color-danger-soft);
+    --bw-alert-border: var(--bw-color-danger-border);
+    --bw-alert-icon: var(--bw-color-danger);
+    --bw-alert-solid-fg: var(--bw-color-danger-foreground);
+  }
+
+  .bw-alert[data-tone='neutral'] {
+    --bw-alert-accent: var(--bw-neutral-400);
+    --bw-alert-soft-bg: var(--bw-color-surface-subtle);
+    --bw-alert-border: var(--bw-color-border);
+    --bw-alert-icon: var(--bw-color-foreground-secondary);
+    --bw-alert-solid-fg: #ffffff;
+  }
+
+  [data-theme='dark'] .bw-alert[data-tone='info'] {
+    --bw-alert-icon: var(--bw-primary-100);
+    --bw-alert-border: var(--bw-primary-200);
+  }
+
+  [data-theme='dark'] .bw-alert[data-tone='success'] {
+    --bw-alert-icon: var(--bw-success-200);
+  }
+
+  [data-theme='dark'] .bw-alert[data-tone='warning'] {
+    --bw-alert-icon: var(--bw-warning-200);
+  }
+
+  [data-theme='dark'] .bw-alert[data-tone='neutral'] {
+    --bw-alert-icon: var(--bw-neutral-75);
+  }
+
+  /* Variants */
+  .bw-alert[data-variant='soft'] {
+    background-color: var(--bw-alert-soft-bg);
+    border-color: transparent;
+  }
+
+  .bw-alert[data-variant='outline'] {
+    background-color: var(--bw-color-surface);
+    border-color: var(--bw-alert-border);
+  }
+
+  .bw-alert[data-variant='accent'] {
+    background-color: var(--bw-color-surface);
+    border-color: var(--bw-color-border-subtle);
+    border-inline-start: 3px solid var(--bw-alert-accent);
+  }
+
+  .bw-alert[data-variant='solid'] {
+    background-color: var(--bw-alert-accent);
+    border-color: transparent;
+    color: var(--bw-alert-solid-fg);
+    --bw-alert-icon: currentColor;
+  }
+
+  /* Compact size */
+  .bw-alert[data-size='sm'] {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+    font-size: var(--bw-font-size-xs);
+  }
+
+  /* Icon */
+  .bw-alert__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-block-start: 0.0625rem;
+    color: var(--bw-alert-icon);
+  }
+
+  .bw-alert[data-size='sm'] .bw-alert__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .bw-alert__icon svg,
+  .bw-alert__icon .bw-icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Content */
+  .bw-alert__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1875rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .bw-alert__title {
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  .bw-alert__description {
+    color: var(--bw-color-foreground-secondary);
+    line-height: var(--bw-line-height-normal);
+  }
+
+  .bw-alert[data-variant='solid'] .bw-alert__description {
+    color: inherit;
+    opacity: 0.92;
+  }
+
+  .bw-alert__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .bw-alert__actions:empty {
+    display: none;
+  }
+
+  /* Dismiss button layout hook (styled via CloseButton) */
+  .bw-alert__close {
+    --bw-close-btn-size: 1.5rem;
+    --bw-close-btn-icon-size: 0.9375rem;
+    margin: -0.1875rem -0.25rem -0.1875rem 0;
+  }
+
+  .bw-alert[data-variant='solid'] .bw-alert__close {
+    color: inherit;
+  }
+}

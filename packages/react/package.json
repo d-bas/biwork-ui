@@ -1,0 +1,30 @@
+{
+  "name": "@biwork/react",
+  "version": "0.0.0",
+  "description": "Native React UI component library for BiWork (supports Tailwind CSS overrides via @biwork/tokens)",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "**/*.js",
+    "**/*.d.ts",
+    "**/*.map"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "@biwork/core": "workspace:*",
+    "@biwork/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

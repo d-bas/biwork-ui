@@ -1,0 +1,146 @@
+@layer components {
+  /*
+   * BiWork Drawer — slide-over panel / bottom sheet built on Overlay + Card.
+   */
+  .bw-drawer {
+    --bw-drawer-size: 26.25rem; /* 420px (md) */
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+
+  /* Left / Right side drawers */
+  .bw-drawer[data-side='left'],
+  .bw-drawer[data-side='right'] {
+    width: min(var(--bw-drawer-size), 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .bw-drawer[data-side='left'][data-size='sm'],
+  .bw-drawer[data-side='right'][data-size='sm'] {
+    --bw-drawer-size: 20rem; /* 320px */
+  }
+  .bw-drawer[data-side='left'][data-size='md'],
+  .bw-drawer[data-side='right'][data-size='md'] {
+    --bw-drawer-size: 26.25rem; /* 420px */
+  }
+  .bw-drawer[data-side='left'][data-size='lg'],
+  .bw-drawer[data-side='right'][data-size='lg'] {
+    --bw-drawer-size: 35rem; /* 560px */
+  }
+  .bw-drawer[data-side='left'][data-size='xl'],
+  .bw-drawer[data-side='right'][data-size='xl'] {
+    --bw-drawer-size: 47.5rem; /* 760px */
+  }
+  .bw-drawer[data-side='left'][data-size='full'],
+  .bw-drawer[data-side='right'][data-size='full'] {
+    --bw-drawer-size: 100vw;
+  }
+
+  /* Top / Bottom sheet drawers */
+  .bw-drawer[data-side='top'],
+  .bw-drawer[data-side='bottom'] {
+    --bw-drawer-size: 22.5rem; /* 360px (md) */
+    width: 100vw;
+    max-width: 100vw;
+    height: min(var(--bw-drawer-size), 100dvh);
+    max-height: 100dvh;
+  }
+
+  .bw-drawer[data-side='top'][data-size='sm'],
+  .bw-drawer[data-side='bottom'][data-size='sm'] {
+    --bw-drawer-size: 15rem; /* 240px */
+  }
+  .bw-drawer[data-side='top'][data-size='md'],
+  .bw-drawer[data-side='bottom'][data-size='md'] {
+    --bw-drawer-size: 22.5rem; /* 360px */
+  }
+  .bw-drawer[data-side='top'][data-size='lg'],
+  .bw-drawer[data-side='bottom'][data-size='lg'] {
+    --bw-drawer-size: 31.25rem; /* 500px */
+  }
+  .bw-drawer[data-side='top'][data-size='xl'],
+  .bw-drawer[data-side='bottom'][data-size='xl'] {
+    --bw-drawer-size: 42.5rem; /* 680px */
+  }
+  .bw-drawer[data-side='top'][data-size='full'],
+  .bw-drawer[data-side='bottom'][data-size='full'] {
+    --bw-drawer-size: 100dvh;
+  }
+
+  /* Ensure inner Overlay content wrapper allows full-width top/bottom sheets */
+  .bw-overlay-positioner[data-mode='viewport'][data-edge='true'][data-position='top'] > .bw-overlay-content,
+  .bw-overlay-positioner[data-mode='viewport'][data-edge='true'][data-position='bottom'] > .bw-overlay-content {
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+
+  .bw-overlay-positioner[data-mode='viewport'][data-edge='true'][data-position='top'] > .bw-overlay-content {
+    animation-name: bw-drawer-slide-top;
+  }
+
+  .bw-overlay-positioner[data-mode='viewport'][data-edge='true'][data-position='bottom'] > .bw-overlay-content {
+    animation-name: bw-drawer-slide-bottom;
+  }
+
+  /* Fill drawer card seamlessly & remove radius on viewport-docked edges */
+  .bw-drawer > .bw-card,
+  .bw-drawer > bw-card,
+  .bw-drawer > bw-card > .bw-card {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .bw-drawer[data-side='left'] > .bw-card,
+  .bw-drawer[data-side='left'] > bw-card > .bw-card {
+    border-inline-end: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-drawer[data-side='right'] > .bw-card,
+  .bw-drawer[data-side='right'] > bw-card > .bw-card {
+    border-inline-start: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-drawer[data-side='top'] > .bw-card,
+  .bw-drawer[data-side='top'] > bw-card > .bw-card {
+    border-block-end: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-drawer[data-side='bottom'] > .bw-card,
+  .bw-drawer[data-side='bottom'] > bw-card > .bw-card {
+    border-block-start: 1px solid var(--bw-color-border-subtle);
+  }
+
+  .bw-drawer > .bw-card:focus {
+    outline: none;
+  }
+
+  @keyframes bw-drawer-slide-top {
+    from {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bw-drawer-slide-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

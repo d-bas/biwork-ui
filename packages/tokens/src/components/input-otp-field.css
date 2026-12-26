@@ -1,0 +1,134 @@
+@layer components {
+  /*
+   * BiWork InputOtpField — accessible segmented one-time-password / PIN input
+   * with auto-advance, paste distribution, masking, grouping, and separators.
+   */
+  bw-input-otp-field {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .bw-otp {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    font-family: var(--bw-font-sans);
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-otp__slots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    flex-wrap: wrap;
+  }
+
+  .bw-otp[data-variant='grouped'] .bw-otp__slots {
+    gap: 0;
+  }
+
+  .bw-otp__slot {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--bw-color-border);
+    border-radius: var(--bw-radius-md);
+    background-color: var(--bw-color-surface);
+    color: var(--bw-color-foreground);
+    font-family: var(--bw-font-sans);
+    font-size: 1rem;
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    caret-color: var(--bw-color-primary);
+    box-shadow: var(--bw-shadow-control);
+    transition:
+      border-color var(--bw-transition-fast),
+      background-color var(--bw-transition-fast),
+      box-shadow var(--bw-transition-fast);
+  }
+
+  /* Sizes */
+  .bw-otp[data-size='sm'] .bw-otp__slot {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--bw-font-size-sm);
+    border-radius: var(--bw-radius-sm);
+  }
+
+  .bw-otp[data-size='lg'] .bw-otp__slot {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.25rem;
+    border-radius: var(--bw-radius-lg);
+  }
+
+  /* Grouped (joined) variant */
+  .bw-otp[data-variant='grouped'] .bw-otp__slot {
+    border-radius: 0;
+    margin-inline-start: -1px;
+    box-shadow: none;
+    position: relative;
+  }
+
+  .bw-otp[data-variant='grouped'] .bw-otp__slot[data-group-start='true'] {
+    margin-inline-start: 0;
+    border-start-start-radius: var(--bw-radius-md);
+    border-end-start-radius: var(--bw-radius-md);
+  }
+
+  .bw-otp[data-variant='grouped'] .bw-otp__slot[data-group-end='true'] {
+    border-start-end-radius: var(--bw-radius-md);
+    border-end-end-radius: var(--bw-radius-md);
+  }
+
+  .bw-otp[data-variant='grouped'] .bw-otp__slot:focus {
+    z-index: 2;
+  }
+
+  /* States */
+  .bw-otp__slot:hover:not(:disabled):not(:focus) {
+    border-color: var(--bw-color-border-hover);
+  }
+
+  .bw-otp__slot:focus {
+    border-color: var(--bw-color-primary);
+    box-shadow: 0 0 0 var(--bw-focus-ring-width) var(--bw-focus-ring-color);
+  }
+
+  .bw-otp[data-invalid='true'] .bw-otp__slot {
+    border-color: var(--bw-color-danger);
+  }
+
+  .bw-otp[data-invalid='true'] .bw-otp__slot:focus {
+    box-shadow: 0 0 0 var(--bw-focus-ring-width) var(--bw-focus-ring-danger);
+  }
+
+  .bw-otp__slot:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: var(--bw-color-surface-subtle);
+    box-shadow: none;
+  }
+
+  .bw-otp__separator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.875rem;
+    color: var(--bw-color-foreground-muted);
+    font-weight: var(--bw-font-weight-semibold);
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .bw-otp[data-variant='grouped'] .bw-otp__separator {
+    width: 1.125rem;
+  }
+}

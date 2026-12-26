@@ -1,0 +1,30 @@
+{
+  "name": "storybook-angular",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/storybook-angular/src",
+  "projectType": "application",
+  "tags": ["scope:angular", "type:docs"],
+  "targets": {
+    "storybook": {
+      "executor": "@storybook/angular:start-storybook",
+      "options": {
+        "configDir": "apps/storybook-angular/.storybook",
+        "compodoc": false,
+        "port": 6007,
+        "styles": ["apps/storybook-angular/src/styles.css"],
+        "tsConfig": "apps/storybook-angular/.storybook/tsconfig.json"
+      }
+    },
+    "build-storybook": {
+      "executor": "@storybook/angular:build-storybook",
+      "outputs": ["{workspaceRoot}/dist/apps/storybook-angular"],
+      "options": {
+        "configDir": "apps/storybook-angular/.storybook",
+        "compodoc": false,
+        "outputDir": "dist/apps/storybook-angular",
+        "styles": ["apps/storybook-angular/src/styles.css"],
+        "tsConfig": "apps/storybook-angular/.storybook/tsconfig.json"
+      }
+    }
+  }
+}

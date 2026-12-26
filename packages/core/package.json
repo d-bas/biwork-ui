@@ -1,0 +1,22 @@
+{
+  "name": "@biwork/core",
+  "version": "0.0.0",
+  "description": "Framework-agnostic headless UI logic, types, and utilities for BiWork",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "**/*.js",
+    "**/*.d.ts",
+    "**/*.map"
+  ],
+  "sideEffects": false
+}

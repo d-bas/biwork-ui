@@ -1,0 +1,276 @@
+@layer components {
+  /*
+   * BiWork Stepper — horizontal & vertical multi-step progress indicator.
+   * Supports explicit/auto status (pending, active, completed, warning, error),
+   * numbered circles, custom icons, checkmarks on completion, and clickable steps.
+   */
+  bw-stepper {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  bw-step {
+    display: contents;
+  }
+
+  .bw-stepper {
+    --bw-step-size: 2rem; /* 32px (md) */
+    --bw-step-font-size: var(--bw-font-size-xs);
+    --bw-step-connector: var(--bw-color-border);
+    --bw-step-connector-active: var(--bw-color-primary);
+
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--bw-font-sans);
+    color: var(--bw-color-foreground);
+  }
+
+  .bw-stepper[data-orientation='horizontal'] {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .bw-stepper[data-orientation='vertical'] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Sizes */
+  .bw-stepper[data-size='sm'] {
+    --bw-step-size: 1.5rem; /* 24px */
+    --bw-step-font-size: 0.6875rem;
+  }
+
+  .bw-stepper[data-size='lg'] {
+    --bw-step-size: 2.5rem; /* 40px */
+    --bw-step-font-size: var(--bw-font-size-sm);
+  }
+
+  /* ===== Single Step ===== */
+  .bw-step {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+
+  .bw-stepper[data-orientation='horizontal'] .bw-step {
+    flex: 1 1 0%;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .bw-stepper[data-orientation='horizontal'] .bw-step:last-child {
+    flex: 0 0 auto;
+  }
+
+  .bw-stepper[data-orientation='vertical'] .bw-step {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  /* Head (indicator + vertical line) */
+  .bw-step__track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .bw-step__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    border-radius: var(--bw-radius-sm);
+    min-width: 0;
+  }
+
+  .bw-step__trigger[data-clickable='true'] {
+    cursor: pointer;
+  }
+
+  .bw-step__trigger:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .bw-step__trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--bw-focus-ring-width) var(--bw-focus-ring-color);
+  }
+
+  /* Indicator circle */
+  .bw-step__indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--bw-step-size);
+    height: var(--bw-step-size);
+    border-radius: var(--bw-radius-full);
+    border: 1.5px solid var(--bw-color-border);
+    background-color: var(--bw-color-surface);
+    color: var(--bw-color-foreground-muted);
+    font-size: var(--bw-step-font-size);
+    font-weight: var(--bw-font-weight-semibold);
+    line-height: 1;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--bw-transition-fast),
+      border-color var(--bw-transition-fast),
+      color var(--bw-transition-fast),
+      box-shadow var(--bw-transition-fast);
+  }
+
+  .bw-step__indicator svg,
+  .bw-step__indicator .bw-icon {
+    width: 56%;
+    height: 56%;
+  }
+
+  /* Status dot when showNumbers=false and no icon */
+  .bw-step__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--bw-radius-full);
+    background-color: currentColor;
+  }
+
+  .bw-stepper[data-size='sm'] .bw-step__dot {
+    width: 0.375rem;
+    height: 0.375rem;
+  }
+
+  /* Status styles */
+  .bw-step[data-status='active'] .bw-step__indicator {
+    border-color: var(--bw-color-primary);
+    background-color: var(--bw-color-primary);
+    color: var(--bw-color-primary-foreground);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--bw-color-primary) 18%, transparent);
+  }
+
+  .bw-step[data-status='completed'] .bw-step__indicator {
+    border-color: var(--bw-success-400);
+    background-color: var(--bw-color-success-soft);
+    color: var(--bw-success-400);
+  }
+
+  .bw-step[data-status='warning'] .bw-step__indicator {
+    border-color: var(--bw-color-warning);
+    background-color: var(--bw-color-warning-soft);
+    color: var(--bw-warning-500);
+  }
+
+  .bw-step[data-status='error'] .bw-step__indicator {
+    border-color: var(--bw-color-danger);
+    background-color: var(--bw-color-danger-soft);
+    color: var(--bw-color-danger);
+  }
+
+  [data-theme='dark'] .bw-step[data-status='completed'] .bw-step__indicator {
+    border-color: var(--bw-success-300);
+    color: var(--bw-success-200);
+  }
+
+  [data-theme='dark'] .bw-step[data-status='warning'] .bw-step__indicator {
+    color: var(--bw-warning-200);
+  }
+
+  /* Content */
+  .bw-step__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .bw-stepper[data-orientation='vertical'] .bw-step__content {
+    padding-block-start: calc((var(--bw-step-size) - 1.25rem) / 2);
+    padding-block-end: 1.25rem;
+  }
+
+  .bw-stepper[data-orientation='vertical'] .bw-step:last-child .bw-step__content {
+    padding-block-end: 0;
+  }
+
+  .bw-step__title {
+    font-size: var(--bw-font-size-sm);
+    font-weight: var(--bw-font-weight-medium);
+    line-height: 1.25;
+    color: var(--bw-color-foreground-secondary);
+    white-space: nowrap;
+  }
+
+  .bw-step[data-status='active'] .bw-step__title,
+  .bw-step[data-status='completed'] .bw-step__title {
+    color: var(--bw-color-foreground);
+    font-weight: var(--bw-font-weight-semibold);
+  }
+
+  .bw-step[data-status='error'] .bw-step__title {
+    color: var(--bw-color-danger);
+  }
+
+  .bw-step[data-status='warning'] .bw-step__title {
+    color: var(--bw-warning-500);
+  }
+
+  [data-theme='dark'] .bw-step[data-status='warning'] .bw-step__title {
+    color: var(--bw-warning-200);
+  }
+
+  .bw-step__description {
+    font-size: var(--bw-font-size-xs);
+    color: var(--bw-color-foreground-muted);
+    line-height: 1.35;
+  }
+
+  /* Connector lines */
+  .bw-step__connector {
+    background-color: var(--bw-step-connector);
+    transition: background-color var(--bw-transition-fast);
+    flex-shrink: 0;
+  }
+
+  .bw-step[data-status='completed'] .bw-step__connector {
+    background-color: var(--bw-success-300);
+  }
+
+  .bw-stepper[data-orientation='horizontal'] .bw-step__connector--h {
+    flex: 1 1 auto;
+    height: 1.5px;
+    min-width: 1.25rem;
+    margin-top: calc(var(--bw-step-size) / 2);
+    margin-inline-end: 0.625rem;
+  }
+
+  .bw-stepper[data-orientation='horizontal'] .bw-step:last-child .bw-step__connector--h,
+  .bw-stepper[data-orientation='vertical'] .bw-step__connector--h {
+    display: none;
+  }
+
+  .bw-stepper[data-orientation='vertical'] .bw-step__connector--v {
+    width: 1.5px;
+    flex: 1 1 auto;
+    min-height: 1rem;
+    margin-block: 0.25rem;
+  }
+
+  .bw-stepper[data-orientation='vertical'] .bw-step:last-child .bw-step__connector--v,
+  .bw-stepper[data-orientation='horizontal'] .bw-step__connector--v {
+    display: none;
+  }
+}

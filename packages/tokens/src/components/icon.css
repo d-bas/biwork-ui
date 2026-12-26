@@ -1,0 +1,138 @@
+@layer components {
+  /*
+   * BiWork Icon — universal context-aware wrapper for Tabler Icons.
+   * Default size is `auto` (1em), aligned optically for inline text.
+   * Automatically adapts sizing and vertical alignment inside Button and InputField.
+   */
+  .bw-icon,
+  bw-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: currentColor;
+    line-height: 1;
+    vertical-align: -0.125em;
+  }
+
+  bw-icon {
+    font-size: inherit;
+  }
+
+  .bw-icon {
+    width: 1em;
+    height: 1em;
+  }
+
+  .bw-icon > svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* Explicit sizes */
+  .bw-icon[data-size='xs'] {
+    width: 0.75rem; /* 12px */
+    height: 0.75rem;
+  }
+
+  .bw-icon[data-size='sm'] {
+    width: 0.875rem; /* 14px */
+    height: 0.875rem;
+  }
+
+  .bw-icon[data-size='md'] {
+    width: 1rem; /* 16px */
+    height: 1rem;
+  }
+
+  .bw-icon[data-size='lg'] {
+    width: 1.25rem; /* 20px */
+    height: 1.25rem;
+  }
+
+  .bw-icon[data-size='xl'] {
+    width: 1.5rem; /* 24px */
+    height: 1.5rem;
+  }
+
+  /* Inline text modifier (explicit optical baseline alignment) */
+  .bw-icon[data-inline='true'],
+  bw-icon[data-inline='true'] {
+    vertical-align: -0.15em;
+  }
+
+  /* Spin animation (e.g. loader-2, refresh) */
+  .bw-icon[data-spin='true'] {
+    animation: bw-icon-spin 0.9s linear infinite;
+  }
+
+  @keyframes bw-icon-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Context adaptation: inside Button */
+  .bw-button .bw-icon,
+  .bw-button bw-icon {
+    vertical-align: 0;
+  }
+
+  .bw-button[data-size='sm'] .bw-icon[data-size='auto'] {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .bw-button[data-size='md'] .bw-icon[data-size='auto'] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .bw-button[data-size='lg'] .bw-icon[data-size='auto'] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .bw-button[data-icon-only='true'][data-size='sm'] .bw-icon[data-size='auto'] {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  .bw-button[data-icon-only='true'][data-size='md'] .bw-icon[data-size='auto'] {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+
+  .bw-button[data-icon-only='true'][data-size='lg'] .bw-icon[data-size='auto'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Context adaptation: inside InputField prefix/suffix */
+  .bw-input-field__prefix .bw-icon,
+  .bw-input-field__prefix bw-icon,
+  .bw-input-field__suffix .bw-icon,
+  .bw-input-field__suffix bw-icon {
+    vertical-align: 0;
+  }
+
+  .bw-input-field[data-size='sm'] .bw-input-field__prefix .bw-icon[data-size='auto'],
+  .bw-input-field[data-size='sm'] .bw-input-field__suffix .bw-icon[data-size='auto'] {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .bw-input-field[data-size='md'] .bw-input-field__prefix .bw-icon[data-size='auto'],
+  .bw-input-field[data-size='md'] .bw-input-field__suffix .bw-icon[data-size='auto'] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .bw-input-field[data-size='lg'] .bw-input-field__prefix .bw-icon[data-size='auto'],
+  .bw-input-field[data-size='lg'] .bw-input-field__suffix .bw-icon[data-size='auto'] {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}

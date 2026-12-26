@@ -1,0 +1,26 @@
+{
+  "name": "angular",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/angular/src",
+  "projectType": "library",
+  "prefix": "bw",
+  "tags": ["scope:angular", "type:ui"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/angular"],
+      "options": {
+        "commands": [
+          "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.prod.json"
+        ],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ngc -p packages/angular/tsconfig.lib.json --noEmit"
+      }
+    }
+  }
+}

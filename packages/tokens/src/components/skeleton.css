@@ -1,0 +1,88 @@
+@layer components {
+  /*
+   * BiWork Skeleton — calm shimmer placeholders for loading UI states.
+   */
+  bw-skeleton {
+    display: block;
+  }
+
+  .bw-skeleton {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background-color: var(--bw-color-surface-subtle);
+    border-radius: var(--bw-radius-sm);
+  }
+
+  .bw-skeleton[data-variant='text'] {
+    height: 0.875rem;
+    width: 100%;
+    border-radius: var(--bw-radius-sm);
+  }
+
+  .bw-skeleton[data-variant='rect'] {
+    width: 100%;
+    height: 4rem;
+    border-radius: var(--bw-radius-md);
+  }
+
+  .bw-skeleton[data-variant='circle'] {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--bw-radius-full);
+    flex-shrink: 0;
+  }
+
+  .bw-skeleton[data-variant='button'] {
+    width: 6.5rem;
+    height: var(--bw-control-height-md);
+    border-radius: var(--bw-radius-md);
+  }
+
+  .bw-skeleton[data-animated='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.55) 50%,
+      transparent 100%
+    );
+    animation: bw-skeleton-shimmer 1.45s ease-in-out infinite;
+  }
+
+  [data-theme='dark'] .bw-skeleton[data-animated='true']::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.08) 50%,
+      transparent 100%
+    );
+  }
+
+  .bw-skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .bw-skeleton-lines > .bw-skeleton:last-child:not(:first-child) {
+    width: 72%;
+  }
+
+  @keyframes bw-skeleton-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bw-skeleton[data-animated='true']::after {
+      animation: none;
+      display: none;
+    }
+  }
+}

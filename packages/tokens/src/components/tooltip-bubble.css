@@ -1,0 +1,169 @@
+@layer components {
+  /*
+   * BiWork TooltipBubble — lightweight speech-bubble primitive with directional
+   * arrow for Tooltip, Hint, and Slider value callouts.
+   */
+  bw-tooltip-bubble {
+    display: inline-flex;
+  }
+
+  .bw-tooltip-bubble {
+    --bw-bubble-bg: var(--bw-neutral-500);
+    --bw-bubble-fg: #ffffff;
+    --bw-bubble-border: transparent;
+    --bw-bubble-shadow: var(--bw-shadow-popover);
+    --bw-bubble-arrow: 7px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: min(20rem, calc(100vw - 2 * var(--bw-overlay-viewport-padding)));
+    font-family: var(--bw-font-sans);
+    font-weight: var(--bw-font-weight-medium);
+    line-height: var(--bw-line-height-tight);
+    color: var(--bw-bubble-fg);
+    background-color: var(--bw-bubble-bg);
+    border: 1px solid var(--bw-bubble-border);
+    border-radius: var(--bw-radius-sm);
+    box-shadow: var(--bw-bubble-shadow);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Dark theme inverse contrast flip */
+  [data-theme='dark'] .bw-tooltip-bubble[data-tone='inverse'] {
+    --bw-bubble-bg: var(--bw-neutral-50);
+    --bw-bubble-fg: var(--bw-neutral-500);
+  }
+
+  /* Tones */
+  .bw-tooltip-bubble[data-tone='surface'] {
+    --bw-bubble-bg: var(--bw-color-surface);
+    --bw-bubble-fg: var(--bw-color-foreground);
+    --bw-bubble-border: var(--bw-color-border);
+  }
+
+  .bw-tooltip-bubble[data-tone='primary'] {
+    --bw-bubble-bg: var(--bw-color-primary);
+    --bw-bubble-fg: var(--bw-color-primary-foreground);
+  }
+
+  .bw-tooltip-bubble[data-tone='success'] {
+    --bw-bubble-bg: var(--bw-success-400);
+    --bw-bubble-fg: #ffffff;
+  }
+
+  .bw-tooltip-bubble[data-tone='warning'] {
+    --bw-bubble-bg: var(--bw-color-warning);
+    --bw-bubble-fg: var(--bw-color-warning-foreground);
+  }
+
+  .bw-tooltip-bubble[data-tone='error'] {
+    --bw-bubble-bg: var(--bw-color-danger);
+    --bw-bubble-fg: var(--bw-color-danger-foreground);
+  }
+
+  /* Sizes */
+  .bw-tooltip-bubble[data-size='sm'] {
+    padding: 0.1875rem 0.4375rem;
+    font-size: 0.6875rem; /* 11px — crisp for Slider value */
+    border-radius: 0.3125rem;
+    --bw-bubble-arrow: 6px;
+  }
+
+  .bw-tooltip-bubble[data-size='md'] {
+    padding: 0.375rem 0.625rem;
+    font-size: var(--bw-font-size-xs); /* 12px */
+  }
+
+  .bw-tooltip-bubble[data-size='lg'] {
+    padding: 0.5rem 0.75rem;
+    font-size: var(--bw-font-size-sm); /* 13px — rich Hint */
+    border-radius: var(--bw-radius-md);
+    line-height: var(--bw-line-height-normal);
+  }
+
+  /* Directional arrow */
+  .bw-tooltip-bubble__arrow {
+    position: absolute;
+    width: var(--bw-bubble-arrow);
+    height: var(--bw-bubble-arrow);
+    background-color: var(--bw-bubble-bg);
+    border-color: var(--bw-bubble-border);
+    border-style: solid;
+    border-width: 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  /* Top placements -> arrow at bottom pointing down */
+  .bw-tooltip-bubble[data-placement^='top'] .bw-tooltip-bubble__arrow {
+    bottom: calc(var(--bw-bubble-arrow) / -2 - 1px);
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+  }
+  .bw-tooltip-bubble[data-placement='top'] .bw-tooltip-bubble__arrow {
+    left: calc(50% - var(--bw-bubble-arrow) / 2);
+  }
+  .bw-tooltip-bubble[data-placement='top-start'] .bw-tooltip-bubble__arrow {
+    left: 0.625rem;
+  }
+  .bw-tooltip-bubble[data-placement='top-end'] .bw-tooltip-bubble__arrow {
+    right: 0.625rem;
+  }
+
+  /* Bottom placements -> arrow at top pointing up */
+  .bw-tooltip-bubble[data-placement^='bottom'] .bw-tooltip-bubble__arrow {
+    top: calc(var(--bw-bubble-arrow) / -2 - 1px);
+    border-left-width: 1px;
+    border-top-width: 1px;
+  }
+  .bw-tooltip-bubble[data-placement='bottom'] .bw-tooltip-bubble__arrow {
+    left: calc(50% - var(--bw-bubble-arrow) / 2);
+  }
+  .bw-tooltip-bubble[data-placement='bottom-start'] .bw-tooltip-bubble__arrow {
+    left: 0.625rem;
+  }
+  .bw-tooltip-bubble[data-placement='bottom-end'] .bw-tooltip-bubble__arrow {
+    right: 0.625rem;
+  }
+
+  /* Left placements -> arrow at right pointing right */
+  .bw-tooltip-bubble[data-placement^='left'] .bw-tooltip-bubble__arrow {
+    right: calc(var(--bw-bubble-arrow) / -2 - 1px);
+    border-top-width: 1px;
+    border-right-width: 1px;
+  }
+  .bw-tooltip-bubble[data-placement='left'] .bw-tooltip-bubble__arrow {
+    top: calc(50% - var(--bw-bubble-arrow) / 2);
+  }
+  .bw-tooltip-bubble[data-placement='left-start'] .bw-tooltip-bubble__arrow {
+    top: 0.5rem;
+  }
+  .bw-tooltip-bubble[data-placement='left-end'] .bw-tooltip-bubble__arrow {
+    bottom: 0.5rem;
+  }
+
+  /* Right placements -> arrow at left pointing left */
+  .bw-tooltip-bubble[data-placement^='right'] .bw-tooltip-bubble__arrow {
+    left: calc(var(--bw-bubble-arrow) / -2 - 1px);
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+  }
+  .bw-tooltip-bubble[data-placement='right'] .bw-tooltip-bubble__arrow {
+    top: calc(50% - var(--bw-bubble-arrow) / 2);
+  }
+  .bw-tooltip-bubble[data-placement='right-start'] .bw-tooltip-bubble__arrow {
+    top: 0.5rem;
+  }
+  .bw-tooltip-bubble[data-placement='right-end'] .bw-tooltip-bubble__arrow {
+    bottom: 0.5rem;
+  }
+
+  .bw-tooltip-bubble__content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+}
