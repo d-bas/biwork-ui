@@ -7,7 +7,11 @@
   "include": [
     "./**/*.ts",
     "../src/**/*.ts",
-    "../../../packages/angular/src/**/*.ts"
+    "../../../packages/angular/src/**/*.ts",
+    "../../../packages/angular/*/*.ts"
   ],
-  "exclude": ["../../../packages/angular/src/**/*.spec.ts"]
+  "exclude": [
+    "../../../packages/angular/src/**/*.spec.ts",
+    "../../../packages/angular/*/*.spec.ts"
+  ]
 }

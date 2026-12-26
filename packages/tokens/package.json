@@ -1,6 +1,6 @@
 {
   "name": "@biwork/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens and Tailwind CSS v4 theme bridge for BiWork UI library",
   "type": "module",
   "main": "./index.js",
@@ -15,6 +15,7 @@
     "./tokens.css": "./tokens.css",
     "./components.css": "./components.css",
     "./theme.css": "./theme.css",
+    "./components/*.css": "./components/*.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -25,9 +26,33 @@
     "tokens.css",
     "components.css",
     "components/*.css",
-    "theme.css"
+    "theme.css",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "*.css"
+  ],
+  "license": "MIT",
+  "author": "Dmitry Bas",
+  "homepage": "https://github.com/d-bas/biwork-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d-bas/biwork-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/d-bas/biwork-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "biwork",
+    "design-tokens",
+    "css",
+    "tailwind",
+    "rtl",
+    "hebrew",
+    "ui"
   ]
 }

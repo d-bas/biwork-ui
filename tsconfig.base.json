@@ -5,7 +5,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": false,
@@ -19,11 +23,35 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@biwork/tokens": ["./packages/tokens/src/index.ts"],
-      "@biwork/core": ["./packages/core/src/index.ts"],
-      "@biwork/react": ["./packages/react/src/index.ts"],
-      "@biwork/angular": ["./packages/angular/src/public-api.ts"]
+      "@biwork/tokens": [
+        "./packages/tokens/src/index.ts"
+      ],
+      "@biwork/core": [
+        "./packages/core/src/index.ts"
+      ],
+      "@biwork/core/utils": [
+        "./packages/core/src/utils/index.ts"
+      ],
+      "@biwork/core/*": [
+        "./packages/core/src/components/*/index.ts"
+      ],
+      "@biwork/react": [
+        "./packages/react/src/index.ts"
+      ],
+      "@biwork/react/*": [
+        "./packages/react/src/components/*/index.ts"
+      ],
+      "@biwork/angular": [
+        "./packages/angular/src/public-api.ts"
+      ],
+      "@biwork/angular/*": [
+        "./packages/angular/*/index.ts"
+      ]
     }
   },
-  "exclude": ["node_modules", "dist", "tmp"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "tmp"
+  ]
 }

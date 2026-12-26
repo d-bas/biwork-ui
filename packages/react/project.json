@@ -12,7 +12,7 @@
         "commands": [
           "vite build --config packages/react/vite.config.ts",
           "tsc -p packages/react/tsconfig.lib.json --emitDeclarationOnly",
-          "node -e \"const fs=require('fs'); fs.copyFileSync('packages/react/package.json','dist/packages/react/package.json');\""
+          "node scripts/prepare-dist.mjs react"
         ],
         "parallel": false
       }

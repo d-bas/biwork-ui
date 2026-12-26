@@ -1,6 +1,6 @@
 {
   "name": "@biwork/angular",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Native Angular UI component library for BiWork",
   "dependencies": {
     "@biwork/core": "workspace:*",
@@ -13,5 +13,32 @@
     "@angular/forms": "^21.0.0 || ^22.0.0",
     "rxjs": "^7.5.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "Dmitry Bas",
+  "homepage": "https://github.com/d-bas/biwork-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d-bas/biwork-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/d-bas/biwork-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "biwork",
+    "angular",
+    "ui",
+    "components",
+    "design-system",
+    "rtl",
+    "hebrew"
+  ],
+  "files": [
+    "**/*",
+    "README.md",
+    "LICENSE"
+  ]
 }

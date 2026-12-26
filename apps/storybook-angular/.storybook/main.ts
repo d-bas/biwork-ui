@@ -5,6 +5,7 @@ const config: StorybookConfig = {
     '../src/**/*.mdx',
     '../src/**/*.stories.ts',
     '../../../packages/angular/src/**/*.stories.ts',
+    '../../../packages/angular/*/*.stories.ts',
   ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: {

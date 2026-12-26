@@ -8,9 +8,19 @@
     "types": [],
     "paths": {
       "@biwork/tokens": ["../../dist/packages/tokens/index.d.ts"],
-      "@biwork/core": ["../../dist/packages/core/index.d.ts"]
+      "@biwork/core": ["../../dist/packages/core/index.d.ts"],
+      "@biwork/core/utils": ["../../dist/packages/core/utils/index.d.ts"],
+      "@biwork/core/*": ["../../dist/packages/core/components/*/index.d.ts"],
+      "@biwork/angular/*": ["./*/index.ts"]
     }
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "src/**/*.stories.ts"]
+  "include": ["src/**/*.ts", "*/**/*.ts"],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/**/*.stories.ts",
+    "*/**/*.spec.ts",
+    "*/**/*.test.ts",
+    "*/**/*.stories.ts"
+  ]
 }

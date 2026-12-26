@@ -1,6 +1,6 @@
 {
   "name": "@biwork/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Native React UI component library for BiWork (supports Tailwind CSS overrides via @biwork/tokens)",
   "type": "module",
   "main": "./index.js",
@@ -11,12 +11,298 @@
       "types": "./index.d.ts",
       "import": "./index.js"
     },
+    "./accordion": {
+      "types": "./components/accordion/index.d.ts",
+      "import": "./accordion/index.js"
+    },
+    "./action-bar": {
+      "types": "./components/action-bar/index.d.ts",
+      "import": "./action-bar/index.js"
+    },
+    "./agenda": {
+      "types": "./components/agenda/index.d.ts",
+      "import": "./agenda/index.js"
+    },
+    "./alert": {
+      "types": "./components/alert/index.d.ts",
+      "import": "./alert/index.js"
+    },
+    "./autocomplete-field": {
+      "types": "./components/autocomplete-field/index.d.ts",
+      "import": "./autocomplete-field/index.js"
+    },
+    "./avatar": {
+      "types": "./components/avatar/index.d.ts",
+      "import": "./avatar/index.js"
+    },
+    "./badge": {
+      "types": "./components/badge/index.d.ts",
+      "import": "./badge/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./components/breadcrumb/index.d.ts",
+      "import": "./breadcrumb/index.js"
+    },
+    "./button": {
+      "types": "./components/button/index.d.ts",
+      "import": "./button/index.js"
+    },
+    "./calendar": {
+      "types": "./components/calendar/index.d.ts",
+      "import": "./calendar/index.js"
+    },
+    "./card": {
+      "types": "./components/card/index.d.ts",
+      "import": "./card/index.js"
+    },
+    "./cell-select-field": {
+      "types": "./components/cell-select-field/index.d.ts",
+      "import": "./cell-select-field/index.js"
+    },
+    "./cell-slider-field": {
+      "types": "./components/cell-slider-field/index.d.ts",
+      "import": "./cell-slider-field/index.js"
+    },
+    "./cell-switch-field": {
+      "types": "./components/cell-switch-field/index.d.ts",
+      "import": "./cell-switch-field/index.js"
+    },
+    "./chart": {
+      "types": "./components/chart/index.d.ts",
+      "import": "./chart/index.js"
+    },
+    "./checkbox-field": {
+      "types": "./components/checkbox-field/index.d.ts",
+      "import": "./checkbox-field/index.js"
+    },
+    "./chip": {
+      "types": "./components/chip/index.d.ts",
+      "import": "./chip/index.js"
+    },
+    "./close-button": {
+      "types": "./components/close-button/index.d.ts",
+      "import": "./close-button/index.js"
+    },
+    "./color-field": {
+      "types": "./components/color-field/index.d.ts",
+      "import": "./color-field/index.js"
+    },
+    "./color-picker": {
+      "types": "./components/color-picker/index.d.ts",
+      "import": "./color-picker/index.js"
+    },
+    "./command": {
+      "types": "./components/command/index.d.ts",
+      "import": "./command/index.js"
+    },
+    "./context-menu": {
+      "types": "./components/context-menu/index.d.ts",
+      "import": "./context-menu/index.js"
+    },
+    "./date-picker": {
+      "types": "./components/date-picker/index.d.ts",
+      "import": "./date-picker/index.js"
+    },
+    "./dialog": {
+      "types": "./components/dialog/index.d.ts",
+      "import": "./dialog/index.js"
+    },
+    "./divider": {
+      "types": "./components/divider/index.d.ts",
+      "import": "./divider/index.js"
+    },
+    "./drawer": {
+      "types": "./components/drawer/index.d.ts",
+      "import": "./drawer/index.js"
+    },
+    "./elements-group": {
+      "types": "./components/elements-group/index.d.ts",
+      "import": "./elements-group/index.js"
+    },
+    "./empty-state": {
+      "types": "./components/empty-state/index.d.ts",
+      "import": "./empty-state/index.js"
+    },
+    "./file-upload": {
+      "types": "./components/file-upload/index.d.ts",
+      "import": "./file-upload/index.js"
+    },
+    "./form": {
+      "types": "./components/form/index.d.ts",
+      "import": "./form/index.js"
+    },
+    "./grid-data": {
+      "types": "./components/grid-data/index.d.ts",
+      "import": "./grid-data/index.js"
+    },
+    "./icon": {
+      "types": "./components/icon/index.d.ts",
+      "import": "./icon/index.js"
+    },
+    "./inline-select-field": {
+      "types": "./components/inline-select-field/index.d.ts",
+      "import": "./inline-select-field/index.js"
+    },
+    "./input-field": {
+      "types": "./components/input-field/index.d.ts",
+      "import": "./input-field/index.js"
+    },
+    "./input-otp-field": {
+      "types": "./components/input-otp-field/index.d.ts",
+      "import": "./input-otp-field/index.js"
+    },
+    "./json-editor": {
+      "types": "./components/json-editor/index.d.ts",
+      "import": "./json-editor/index.js"
+    },
+    "./kbd": {
+      "types": "./components/kbd/index.d.ts",
+      "import": "./kbd/index.js"
+    },
+    "./key-value": {
+      "types": "./components/key-value/index.d.ts",
+      "import": "./key-value/index.js"
+    },
+    "./list": {
+      "types": "./components/list/index.d.ts",
+      "import": "./list/index.js"
+    },
+    "./loading": {
+      "types": "./components/loading/index.d.ts",
+      "import": "./loading/index.js"
+    },
+    "./menu": {
+      "types": "./components/menu/index.d.ts",
+      "import": "./menu/index.js"
+    },
+    "./number-field": {
+      "types": "./components/number-field/index.d.ts",
+      "import": "./number-field/index.js"
+    },
+    "./number-stepper-field": {
+      "types": "./components/number-stepper-field/index.d.ts",
+      "import": "./number-stepper-field/index.js"
+    },
+    "./overlay": {
+      "types": "./components/overlay/index.d.ts",
+      "import": "./overlay/index.js"
+    },
+    "./pagination": {
+      "types": "./components/pagination/index.d.ts",
+      "import": "./pagination/index.js"
+    },
+    "./popover": {
+      "types": "./components/popover/index.d.ts",
+      "import": "./popover/index.js"
+    },
+    "./progress": {
+      "types": "./components/progress/index.d.ts",
+      "import": "./progress/index.js"
+    },
+    "./radio-group": {
+      "types": "./components/radio-group/index.d.ts",
+      "import": "./radio-group/index.js"
+    },
+    "./rich-text-editor": {
+      "types": "./components/rich-text-editor/index.d.ts",
+      "import": "./rich-text-editor/index.js"
+    },
+    "./segmented-field": {
+      "types": "./components/segmented-field/index.d.ts",
+      "import": "./segmented-field/index.js"
+    },
+    "./select-field": {
+      "types": "./components/select-field/index.d.ts",
+      "import": "./select-field/index.js"
+    },
+    "./sheet": {
+      "types": "./components/sheet/index.d.ts",
+      "import": "./sheet/index.js"
+    },
+    "./sidebar": {
+      "types": "./components/sidebar/index.d.ts",
+      "import": "./sidebar/index.js"
+    },
+    "./skeleton": {
+      "types": "./components/skeleton/index.d.ts",
+      "import": "./skeleton/index.js"
+    },
+    "./slider": {
+      "types": "./components/slider/index.d.ts",
+      "import": "./slider/index.js"
+    },
+    "./stat": {
+      "types": "./components/stat/index.d.ts",
+      "import": "./stat/index.js"
+    },
+    "./status": {
+      "types": "./components/status/index.d.ts",
+      "import": "./status/index.js"
+    },
+    "./stepper": {
+      "types": "./components/stepper/index.d.ts",
+      "import": "./stepper/index.js"
+    },
+    "./switch": {
+      "types": "./components/switch/index.d.ts",
+      "import": "./switch/index.js"
+    },
+    "./table": {
+      "types": "./components/table/index.d.ts",
+      "import": "./table/index.js"
+    },
+    "./tabs": {
+      "types": "./components/tabs/index.d.ts",
+      "import": "./tabs/index.js"
+    },
+    "./text-area-field": {
+      "types": "./components/text-area-field/index.d.ts",
+      "import": "./text-area-field/index.js"
+    },
+    "./timeline": {
+      "types": "./components/timeline/index.d.ts",
+      "import": "./timeline/index.js"
+    },
+    "./toast": {
+      "types": "./components/toast/index.d.ts",
+      "import": "./toast/index.js"
+    },
+    "./toast-manager": {
+      "types": "./components/toast-manager/index.d.ts",
+      "import": "./toast-manager/index.js"
+    },
+    "./toggle-button": {
+      "types": "./components/toggle-button/index.d.ts",
+      "import": "./toggle-button/index.js"
+    },
+    "./tooltip": {
+      "types": "./components/tooltip/index.d.ts",
+      "import": "./tooltip/index.js"
+    },
+    "./tooltip-bubble": {
+      "types": "./components/tooltip-bubble/index.d.ts",
+      "import": "./tooltip-bubble/index.js"
+    },
+    "./tree": {
+      "types": "./components/tree/index.d.ts",
+      "import": "./tree/index.js"
+    },
+    "./virtual-scroll": {
+      "types": "./components/virtual-scroll/index.d.ts",
+      "import": "./virtual-scroll/index.js"
+    },
+    "./widget": {
+      "types": "./components/widget/index.d.ts",
+      "import": "./widget/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "**/*.js",
     "**/*.d.ts",
-    "**/*.map"
+    "**/*.map",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "dependencies": {
@@ -25,6 +311,35 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@tabler/icons-react": ">=3.0.0"
+  },
+  "license": "MIT",
+  "author": "Dmitry Bas",
+  "homepage": "https://github.com/d-bas/biwork-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d-bas/biwork-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/d-bas/biwork-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "biwork",
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "rtl",
+    "hebrew",
+    "tailwind"
+  ],
+  "peerDependenciesMeta": {
+    "@tabler/icons-react": {
+      "optional": true
+    }
   }
 }

@@ -1,23 +1,23 @@
 import { type Meta, type StoryObj, moduleMetadata } from '@storybook/angular';
-import { BwAlertComponent } from '../lib/components/alert';
-import { BwAvatarComponent } from '../lib/components/avatar';
-import { BwBadgeAnchorComponent, BwBadgeComponent } from '../lib/components/badge';
-import { BwBreadcrumbComponent } from '../lib/components/breadcrumb';
-import { BwCellSelectFieldComponent } from '../lib/components/cell-select-field';
-import { BwCellSliderFieldComponent } from '../lib/components/cell-slider-field';
-import { BwCellSwitchFieldComponent } from '../lib/components/cell-switch-field';
-import { BwLineChartComponent, BwSparklineComponent } from '../lib/components/chart';
-import { BwIconComponent } from '../lib/components/icon';
-import { BwProgressComponent } from '../lib/components/progress';
-import { BwSliderComponent } from '../lib/components/slider';
-import { BwSwitchComponent } from '../lib/components/switch';
-import { BwTableComponent } from '../lib/components/table';
+import { BwAlertComponent } from '@biwork/angular/alert';
+import { BwAvatarComponent } from '@biwork/angular/avatar';
+import { BwBadgeAnchorComponent, BwBadgeComponent } from '@biwork/angular/badge';
+import { BwBreadcrumbComponent } from '@biwork/angular/breadcrumb';
+import { BwCellSelectFieldComponent } from '@biwork/angular/cell-select-field';
+import { BwCellSliderFieldComponent } from '@biwork/angular/cell-slider-field';
+import { BwCellSwitchFieldComponent } from '@biwork/angular/cell-switch-field';
+import { BwLineChartComponent, BwSparklineComponent } from '@biwork/angular/chart';
+import { BwIconComponent } from '@biwork/angular/icon';
+import { BwProgressComponent } from '@biwork/angular/progress';
+import { BwSliderComponent } from '@biwork/angular/slider';
+import { BwSwitchComponent } from '@biwork/angular/switch';
+import { BwTableComponent } from '@biwork/angular/table';
 import {
   BwWidgetComponent,
   BwWidgetDeltaComponent,
   BwWidgetMetricComponent,
   BwWidgetMetricsComponent,
-} from '../lib/components/widget';
+} from '@biwork/angular/widget';
 
 const meta: Meta = {
   title: 'Foundations/RTL (עברית)',

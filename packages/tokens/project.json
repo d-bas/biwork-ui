@@ -11,7 +11,8 @@
       "options": {
         "commands": [
           "tsc -p packages/tokens/tsconfig.lib.json",
-          "node -e \"const fs=require('fs'); const out='dist/packages/tokens'; fs.mkdirSync(out,{recursive:true}); for(const f of ['tokens.css','components.css','styles.css','theme.css']) fs.copyFileSync('packages/tokens/src/'+f,out+'/'+f); fs.cpSync('packages/tokens/src/components',out+'/components',{recursive:true}); fs.copyFileSync('packages/tokens/package.json',out+'/package.json');\""
+          "node -e \"const fs=require('fs'); const out='dist/packages/tokens'; fs.mkdirSync(out,{recursive:true}); for(const f of ['tokens.css','components.css','styles.css','theme.css']) fs.copyFileSync('packages/tokens/src/'+f,out+'/'+f); fs.cpSync('packages/tokens/src/components',out+'/components',{recursive:true});\"",
+          "node scripts/prepare-dist.mjs tokens"
         ],
         "parallel": false
       }

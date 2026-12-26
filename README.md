@@ -61,6 +61,41 @@ Dependency graph:
 
 See the complete reference in [`.agents/skills/biwork-ui-ux/references/catalog.md`](./.agents/skills/biwork-ui-ux/references/catalog.md).
 
+## Per-Component Imports (Secondary Entrypoints)
+
+All 4 packages expose tree-shakable per-component entrypoints (`v0.1.0`):
+
+```ts
+// React
+import { Button } from '@biwork/react/button';
+import { Agenda } from '@biwork/react/agenda';
+
+// Angular (ng-packagr secondary entrypoints)
+import { BwButtonComponent } from '@biwork/angular/button';
+import { BwAgendaComponent } from '@biwork/angular/agenda';
+
+// Core helpers & tokens CSS
+import { computeChartTooltipPosition } from '@biwork/core/chart';
+import { isRtlElement } from '@biwork/core/utils';
+```
+
+```css
+/* Full stylesheet or individual component CSS */
+@import '@biwork/tokens/styles.css';
+@import '@biwork/tokens/components/button.css';
+```
+
+## Publishing to npmjs.com
+
+```bash
+npm login                    # authenticate with npmjs.org (scope @biwork)
+pnpm sync:entrypoints        # regenerate exports & metadata after adding components
+pnpm build                   # build all 4 packages into dist/packages/*
+pnpm typecheck               # verify types
+pnpm publish:dry-run         # validate tarballs without publishing
+pnpm publish:all             # publish tokens -> core -> react -> angular (--access public)
+```
+
 ## Using Styles
 
 ### Angular or React (Pure CSS)

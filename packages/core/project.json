@@ -11,7 +11,7 @@
       "options": {
         "commands": [
           "tsc -p packages/core/tsconfig.lib.json",
-          "node -e \"const fs=require('fs'); const out='dist/packages/core'; fs.mkdirSync(out,{recursive:true}); fs.copyFileSync('packages/core/package.json',out+'/package.json');\""
+          "node scripts/prepare-dist.mjs core"
         ],
         "parallel": false
       }

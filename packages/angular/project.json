@@ -3,7 +3,6 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/angular/src",
   "projectType": "library",
-  "prefix": "bw",
   "tags": ["scope:angular", "type:ui"],
   "targets": {
     "build": {
@@ -11,7 +10,8 @@
       "outputs": ["{workspaceRoot}/dist/packages/angular"],
       "options": {
         "commands": [
-          "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.prod.json"
+          "ng-packagr -p packages/angular/ng-package.json -c packages/angular/tsconfig.lib.prod.json",
+          "node scripts/prepare-dist.mjs angular"
         ],
         "parallel": false
       }
@@ -19,7 +19,7 @@
     "typecheck": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "ngc -p packages/angular/tsconfig.lib.json --noEmit"
+        "command": "tsc -p packages/angular/tsconfig.lib.json --noEmit"
       }
     }
   }

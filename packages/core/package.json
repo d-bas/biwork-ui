@@ -1,6 +1,6 @@
 {
   "name": "@biwork/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-agnostic headless UI logic, types, and utilities for BiWork",
   "type": "module",
   "main": "./index.js",
@@ -11,12 +11,315 @@
       "types": "./index.d.ts",
       "import": "./index.js"
     },
+    "./utils": {
+      "types": "./utils/index.d.ts",
+      "import": "./utils/index.js"
+    },
+    "./accordion": {
+      "types": "./components/accordion/index.d.ts",
+      "import": "./components/accordion/index.js"
+    },
+    "./action-bar": {
+      "types": "./components/action-bar/index.d.ts",
+      "import": "./components/action-bar/index.js"
+    },
+    "./agenda": {
+      "types": "./components/agenda/index.d.ts",
+      "import": "./components/agenda/index.js"
+    },
+    "./alert": {
+      "types": "./components/alert/index.d.ts",
+      "import": "./components/alert/index.js"
+    },
+    "./avatar": {
+      "types": "./components/avatar/index.d.ts",
+      "import": "./components/avatar/index.js"
+    },
+    "./badge": {
+      "types": "./components/badge/index.d.ts",
+      "import": "./components/badge/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./components/breadcrumb/index.d.ts",
+      "import": "./components/breadcrumb/index.js"
+    },
+    "./button": {
+      "types": "./components/button/index.d.ts",
+      "import": "./components/button/index.js"
+    },
+    "./calendar": {
+      "types": "./components/calendar/index.d.ts",
+      "import": "./components/calendar/index.js"
+    },
+    "./card": {
+      "types": "./components/card/index.d.ts",
+      "import": "./components/card/index.js"
+    },
+    "./cell-select-field": {
+      "types": "./components/cell-select-field/index.d.ts",
+      "import": "./components/cell-select-field/index.js"
+    },
+    "./cell-slider-field": {
+      "types": "./components/cell-slider-field/index.d.ts",
+      "import": "./components/cell-slider-field/index.js"
+    },
+    "./cell-switch-field": {
+      "types": "./components/cell-switch-field/index.d.ts",
+      "import": "./components/cell-switch-field/index.js"
+    },
+    "./chart": {
+      "types": "./components/chart/index.d.ts",
+      "import": "./components/chart/index.js"
+    },
+    "./checkbox": {
+      "types": "./components/checkbox/index.d.ts",
+      "import": "./components/checkbox/index.js"
+    },
+    "./chip": {
+      "types": "./components/chip/index.d.ts",
+      "import": "./components/chip/index.js"
+    },
+    "./close-button": {
+      "types": "./components/close-button/index.d.ts",
+      "import": "./components/close-button/index.js"
+    },
+    "./color-picker": {
+      "types": "./components/color-picker/index.d.ts",
+      "import": "./components/color-picker/index.js"
+    },
+    "./command": {
+      "types": "./components/command/index.d.ts",
+      "import": "./components/command/index.js"
+    },
+    "./context-menu": {
+      "types": "./components/context-menu/index.d.ts",
+      "import": "./components/context-menu/index.js"
+    },
+    "./date-picker": {
+      "types": "./components/date-picker/index.d.ts",
+      "import": "./components/date-picker/index.js"
+    },
+    "./dialog": {
+      "types": "./components/dialog/index.d.ts",
+      "import": "./components/dialog/index.js"
+    },
+    "./divider": {
+      "types": "./components/divider/index.d.ts",
+      "import": "./components/divider/index.js"
+    },
+    "./drawer": {
+      "types": "./components/drawer/index.d.ts",
+      "import": "./components/drawer/index.js"
+    },
+    "./elements-group": {
+      "types": "./components/elements-group/index.d.ts",
+      "import": "./components/elements-group/index.js"
+    },
+    "./empty-state": {
+      "types": "./components/empty-state/index.d.ts",
+      "import": "./components/empty-state/index.js"
+    },
+    "./file-upload": {
+      "types": "./components/file-upload/index.d.ts",
+      "import": "./components/file-upload/index.js"
+    },
+    "./form": {
+      "types": "./components/form/index.d.ts",
+      "import": "./components/form/index.js"
+    },
+    "./grid-data": {
+      "types": "./components/grid-data/index.d.ts",
+      "import": "./components/grid-data/index.js"
+    },
+    "./icon": {
+      "types": "./components/icon/index.d.ts",
+      "import": "./components/icon/index.js"
+    },
+    "./inline-select-field": {
+      "types": "./components/inline-select-field/index.d.ts",
+      "import": "./components/inline-select-field/index.js"
+    },
+    "./input-field": {
+      "types": "./components/input-field/index.d.ts",
+      "import": "./components/input-field/index.js"
+    },
+    "./input-otp-field": {
+      "types": "./components/input-otp-field/index.d.ts",
+      "import": "./components/input-otp-field/index.js"
+    },
+    "./json-editor": {
+      "types": "./components/json-editor/index.d.ts",
+      "import": "./components/json-editor/index.js"
+    },
+    "./kbd": {
+      "types": "./components/kbd/index.d.ts",
+      "import": "./components/kbd/index.js"
+    },
+    "./key-value": {
+      "types": "./components/key-value/index.d.ts",
+      "import": "./components/key-value/index.js"
+    },
+    "./list": {
+      "types": "./components/list/index.d.ts",
+      "import": "./components/list/index.js"
+    },
+    "./loading": {
+      "types": "./components/loading/index.d.ts",
+      "import": "./components/loading/index.js"
+    },
+    "./menu": {
+      "types": "./components/menu/index.d.ts",
+      "import": "./components/menu/index.js"
+    },
+    "./number-field": {
+      "types": "./components/number-field/index.d.ts",
+      "import": "./components/number-field/index.js"
+    },
+    "./number-stepper-field": {
+      "types": "./components/number-stepper-field/index.d.ts",
+      "import": "./components/number-stepper-field/index.js"
+    },
+    "./overlay": {
+      "types": "./components/overlay/index.d.ts",
+      "import": "./components/overlay/index.js"
+    },
+    "./pagination": {
+      "types": "./components/pagination/index.d.ts",
+      "import": "./components/pagination/index.js"
+    },
+    "./popover": {
+      "types": "./components/popover/index.d.ts",
+      "import": "./components/popover/index.js"
+    },
+    "./progress": {
+      "types": "./components/progress/index.d.ts",
+      "import": "./components/progress/index.js"
+    },
+    "./radio-group": {
+      "types": "./components/radio-group/index.d.ts",
+      "import": "./components/radio-group/index.js"
+    },
+    "./rich-text-editor": {
+      "types": "./components/rich-text-editor/index.d.ts",
+      "import": "./components/rich-text-editor/index.js"
+    },
+    "./segmented-field": {
+      "types": "./components/segmented-field/index.d.ts",
+      "import": "./components/segmented-field/index.js"
+    },
+    "./select-field": {
+      "types": "./components/select-field/index.d.ts",
+      "import": "./components/select-field/index.js"
+    },
+    "./sheet": {
+      "types": "./components/sheet/index.d.ts",
+      "import": "./components/sheet/index.js"
+    },
+    "./sidebar": {
+      "types": "./components/sidebar/index.d.ts",
+      "import": "./components/sidebar/index.js"
+    },
+    "./skeleton": {
+      "types": "./components/skeleton/index.d.ts",
+      "import": "./components/skeleton/index.js"
+    },
+    "./slider": {
+      "types": "./components/slider/index.d.ts",
+      "import": "./components/slider/index.js"
+    },
+    "./stat": {
+      "types": "./components/stat/index.d.ts",
+      "import": "./components/stat/index.js"
+    },
+    "./status": {
+      "types": "./components/status/index.d.ts",
+      "import": "./components/status/index.js"
+    },
+    "./stepper": {
+      "types": "./components/stepper/index.d.ts",
+      "import": "./components/stepper/index.js"
+    },
+    "./switch": {
+      "types": "./components/switch/index.d.ts",
+      "import": "./components/switch/index.js"
+    },
+    "./table": {
+      "types": "./components/table/index.d.ts",
+      "import": "./components/table/index.js"
+    },
+    "./tabs": {
+      "types": "./components/tabs/index.d.ts",
+      "import": "./components/tabs/index.js"
+    },
+    "./text-area-field": {
+      "types": "./components/text-area-field/index.d.ts",
+      "import": "./components/text-area-field/index.js"
+    },
+    "./timeline": {
+      "types": "./components/timeline/index.d.ts",
+      "import": "./components/timeline/index.js"
+    },
+    "./toast": {
+      "types": "./components/toast/index.d.ts",
+      "import": "./components/toast/index.js"
+    },
+    "./toast-manager": {
+      "types": "./components/toast-manager/index.d.ts",
+      "import": "./components/toast-manager/index.js"
+    },
+    "./toggle-button": {
+      "types": "./components/toggle-button/index.d.ts",
+      "import": "./components/toggle-button/index.js"
+    },
+    "./tooltip": {
+      "types": "./components/tooltip/index.d.ts",
+      "import": "./components/tooltip/index.js"
+    },
+    "./tooltip-bubble": {
+      "types": "./components/tooltip-bubble/index.d.ts",
+      "import": "./components/tooltip-bubble/index.js"
+    },
+    "./tree": {
+      "types": "./components/tree/index.d.ts",
+      "import": "./components/tree/index.js"
+    },
+    "./virtual-scroll": {
+      "types": "./components/virtual-scroll/index.d.ts",
+      "import": "./components/virtual-scroll/index.js"
+    },
+    "./widget": {
+      "types": "./components/widget/index.d.ts",
+      "import": "./components/widget/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "**/*.js",
     "**/*.d.ts",
-    "**/*.map"
+    "**/*.map",
+    "README.md",
+    "LICENSE"
   ],
-  "sideEffects": false
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "Dmitry Bas",
+  "homepage": "https://github.com/d-bas/biwork-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d-bas/biwork-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/d-bas/biwork-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "biwork",
+    "headless",
+    "ui",
+    "components",
+    "typescript",
+    "rtl"
+  ]
 }

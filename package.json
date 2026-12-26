@@ -24,7 +24,10 @@
     "lint": "nx run-many -t lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "graph": "nx graph"
+    "graph": "nx graph",
+    "sync:entrypoints": "node scripts/sync-entrypoints.mjs",
+    "publish:dry-run": "node scripts/publish-all.mjs --dry-run",
+    "publish:all": "node scripts/publish-all.mjs"
   },
   "devDependencies": {
     "@angular-devkit/architect": "0.2203.2",
