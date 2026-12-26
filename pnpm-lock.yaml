@@ -346,6 +346,9 @@ importers:
       '@biwork/tokens':
         specifier: workspace:*
         version: link:../tokens
+      '@tabler/icons-react':
+        specifier: '>=3.0.0'
+        version: 3.62.0(react@19.3.1)
       react:
         specifier: ^19.0.0
         version: 19.3.1
