@@ -77,7 +77,7 @@ RTL-ready interfaces with **BiWork** across both **React** (`@biwork/react`) and
 1. Add pure CSS in `packages/tokens/src/components/<name>.css` (`@layer components`) and import it in `packages/tokens/src/components.css`.
 2. Add framework-agnostic types and pure helpers in `packages/core/src/components/<name>/index.ts` and export from `packages/core/src/components/index.ts`.
 3. Implement React component + `*.stories.tsx` in `packages/react/src/components/<name>/` and export from `packages/react/src/components/index.ts`.
-4. Implement Angular standalone component + `*.stories.ts` in `packages/angular/src/lib/components/<name>/` and export from `packages/angular/src/lib/components/index.ts`.
+4. Implement Angular standalone component + `*.stories.ts` + `ng-package.json` (`{ "lib": { "entryFile": "index.ts" } }`) in `packages/angular/<name>/`, import siblings via `@biwork/angular/<sibling>`, and run `pnpm sync:entrypoints`.
 5. Keep Storybook `title` under the right group (`Foundations/`, `Actions/`, `Forms/`, `Fields/`, `Layout/`, `Navigation/`, `Overlays/`, `Data Display/`, `Tables & Scheduling/`, `Feedback/`, `Charts/`).
 6. For Angular stories, use only Tabler icon names registered in `apps/storybook-angular/.storybook/register-icons.ts` (or register new ones there first).
 

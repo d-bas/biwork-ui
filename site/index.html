@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BiWork UI — Multi-Framework Design System for React &amp; Angular</title>
+    <meta
+      name="description"
+      content="BiWork UI: 80 Storybook pages of pure-CSS, theme-aware, RTL-ready (Hebrew) components for React 19 and Angular 22."
+    />
+    <style>
+      :root {
+        --bg: #f6f8f9;
+        --surface: #ffffff;
+        --surface-subtle: #eff2f3;
+        --border: #d5dde0;
+        --border-subtle: #e7ecef;
+        --fg: #3b4c55;
+        --fg-secondary: #435861;
+        --fg-muted: #607d8b;
+        --primary: #3241ff;
+        --primary-hover: #232eb3;
+        --primary-soft: #ebecff;
+        --success: #357a38;
+        --success-soft: #edf7ee;
+        --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+        --shadow-hover: 0 12px 28px -8px rgb(50 65 255 / 0.14), 0 4px 10px -4px rgb(15 23 42 / 0.06);
+        --font: 'Inter', 'Heebo', 'Rubik', 'Noto Sans Hebrew', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      [data-theme='dark'] {
+        --bg: #10161a;
+        --surface: #172026;
+        --surface-subtle: #1f2a31;
+        --border: #2c3a43;
+        --border-subtle: #222e36;
+        --fg: #eff2f3;
+        --fg-secondary: #becacf;
+        --fg-muted: #93a7b1;
+        --primary: #5561ff;
+        --primary-hover: #8891ff;
+        --primary-soft: color-mix(in srgb, #3241ff 22%, transparent);
+        --success: #6abd6e;
+        --success-soft: color-mix(in srgb, #4caf50 18%, transparent);
+        --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+        --shadow-hover: 0 14px 32px -8px rgb(0 0 0 / 0.55);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      /* Navbar */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 4rem;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        text-decoration: none;
+        color: var(--fg);
+        font-weight: 700;
+        font-size: 1.0625rem;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        background: var(--primary);
+        color: #fff;
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        height: 2rem;
+        padding: 0 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--fg);
+        font-family: var(--font);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+
+      .pill-btn:hover {
+        border-color: var(--primary);
+        background: var(--surface-subtle);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 4.5rem 0 3rem;
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.3125rem 0.75rem;
+        border-radius: 9999px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+      }
+
+      h1 {
+        margin: 0 auto;
+        max-width: 18ch;
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+
+      .hero-sub {
+        margin: 1.125rem auto 2rem;
+        max-width: 40rem;
+        font-size: 1.0625rem;
+        color: var(--fg-muted);
+      }
+
+      .cta-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 2.75rem;
+        padding: 0 1.25rem;
+        border-radius: 0.625rem;
+        font-family: var(--font);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 6px 18px -6px rgb(50 65 255 / 0.55);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--fg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      /* Stats strip */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.875rem;
+        margin: 2.5rem 0 3.5rem;
+      }
+
+      .stat {
+        padding: 1.125rem 1.25rem;
+        border-radius: 0.875rem;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        text-align: center;
+      }
+
+      .stat-val {
+        font-size: 1.75rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--fg);
+        line-height: 1.2;
+      }
+
+      .stat-lbl {
+        font-size: 0.8125rem;
+        color: var(--fg-muted);
+        margin-top: 0.25rem;
+      }
+
+      /* Framework cards */
+      .cards-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+      }
+
+      .card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-hover);
+        transform: translateY(-2px);
+      }
+
+      .card-tag {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 0.1875rem 0.5625rem;
+        border-radius: 9999px;
+        background: var(--success-soft);
+        color: var(--success);
+        font-size: 0.6875rem;
+        font-weight: 600;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.9375rem;
+        color: var(--fg-muted);
+      }
+
+      .card-link {
+        margin-top: auto;
+        padding-top: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      /* Code preview */
+      .code-section {
+        margin-bottom: 3.5rem;
+      }
+
+      .section-title {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      pre {
+        margin: 0;
+        padding: 1.125rem 1.25rem;
+        border-radius: 0.875rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--fg);
+        font-family: var(--mono);
+        font-size: 0.8125rem;
+        line-height: 1.6;
+        overflow-x: auto;
+        direction: ltr;
+        text-align: left;
+        box-shadow: var(--shadow-card);
+      }
+
+      /* Groups grid */
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 4rem;
+      }
+
+      .group-box {
+        padding: 1rem 1.125rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border-subtle);
+        background: var(--surface);
+      }
+
+      .group-box h3 {
+        margin: 0 0 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .group-box h3 span {
+        color: var(--primary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .group-box p {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--fg-muted);
+      }
+
+      footer {
+        border-top: 1px solid var(--border-subtle);
+        padding: 1.75rem 0;
+        text-align: center;
+        font-size: 0.8125rem;
+        color: var(--fg-muted);
+      }
+
+      footer a {
+        color: var(--fg-secondary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      footer a:hover {
+        color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./">
+          <span class="brand-mark">B</span>
+          <span>BiWork UI</span>
+        </a>
+        <div class="nav-actions">
+          <button id="dirToggle" class="pill-btn" type="button">RTL (עברית)</button>
+          <button id="themeToggle" class="pill-btn" type="button">Dark</button>
+          <a class="pill-btn" href="https://github.com/d-bas/biwork-ui" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="badge">v0.1.0 · MIT License · Pure CSS + Secondary Entrypoints</span>
+        <h1 data-en="One design system for React &amp; Angular" data-he="מערכת עיצוב אחת עבור React ו-Angular">
+          One design system for React &amp; Angular
+        </h1>
+        <p
+          class="hero-sub"
+          data-en="80 Storybook pages of theme-aware, accessible, RTL-ready components sharing a single pure CSS token layer — with optional Tailwind CSS v4 overrides."
+          data-he="80 עמודי Storybook של רכיבים נגישים, תומכי ערכות נושא ו-RTL מלא לשפה העברית, המבוססים על שכבת CSS טהורה אחת."
+        >
+          80 Storybook pages of theme-aware, accessible, RTL-ready components sharing a single pure
+          CSS token layer — with optional Tailwind CSS v4 overrides.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./react/" data-en="Open React Storybook" data-he="פתח Storybook של React">
+            Open React Storybook
+          </a>
+          <a class="btn btn-secondary" href="./angular/" data-en="Open Angular Storybook" data-he="פתח Storybook של Angular">
+            Open Angular Storybook
+          </a>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-val">80</div>
+          <div class="stat-lbl" data-en="Storybook Pages" data-he="עמודי Storybook">Storybook Pages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">71</div>
+          <div class="stat-lbl" data-en="Secondary Entrypoints" data-he="נקודות כניסה משניות">Secondary Entrypoints</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">70</div>
+          <div class="stat-lbl" data-en="Pure CSS Modules" data-he="מודולי CSS טהורים">Pure CSS Modules</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">2</div>
+          <div class="stat-lbl" data-en="Themes &amp; Directions" data-he="ערכות נושא וכיווני טקסט">Themes &amp; Directions</div>
+        </div>
+      </section>
+
+      <section class="cards-2">
+        <a class="card" href="./react/">
+          <span class="card-tag">@biwork/react</span>
+          <h2>React 19 Storybook</h2>
+          <p>
+            Multi-entry ESM bundles built with Vite 8, full TypeScript declarations, and optional
+            Tailwind CSS v4 overrides via <code>@biwork/tokens/theme.css</code>.
+          </p>
+          <span class="card-link">Explore React components →</span>
+        </a>
+
+        <a class="card" href="./angular/">
+          <span class="card-tag">@biwork/angular</span>
+          <h2>Angular 22 Storybook</h2>
+          <p>
+            Standalone signal-based components with <code>ControlValueAccessor</code> support,
+            packaged as 71 tree-shakable <code>ng-packagr</code> secondary entrypoints.
+          </p>
+          <span class="card-link">Explore Angular components →</span>
+        </a>
+      </section>
+
+      <section class="code-section">
+        <h2 class="section-title" data-en="Per-Component Imports" data-he="ייבוא פר-רכיב">Per-Component Imports</h2>
+        <pre><code>// Pure CSS (single entry or per component)
+@import '@biwork/tokens/styles.css';
+@import '@biwork/tokens/components/button.css';
+
+// React
+import { Button } from '@biwork/react/button';
+import { Agenda } from '@biwork/react/agenda';
+
+// Angular (ng-packagr secondary entrypoints)
+import { BwButtonComponent } from '@biwork/angular/button';
+import { BwAgendaComponent } from '@biwork/angular/agenda';</code></pre>
+      </section>
+
+      <section>
+        <h2 class="section-title" data-en="Component Groups" data-he="קבוצות רכיבים">Component Groups</h2>
+        <div class="groups">
+          <div class="group-box"><h3>Foundations <span>2</span></h3><p>Colors, RTL (עברית)</p></div>
+          <div class="group-box"><h3>Actions <span>5</span></h3><p>ActionBar, Button, CloseButton, ElementsGroup, ToggleButton</p></div>
+          <div class="group-box"><h3>Forms <span>1</span></h3><p>Form, Fieldset, FieldGroup, FieldLabel, FieldTip, FieldError</p></div>
+          <div class="group-box"><h3>Fields <span>24</span></h3><p>Autocomplete, Cell* fields, Color, Date/Time, RichText, JsonEditor, Select, Slider, Switch…</p></div>
+          <div class="group-box"><h3>Layout <span>6</span></h3><p>Accordion, Card, Divider, SideBar, Tabs, Widget</p></div>
+          <div class="group-box"><h3>Navigation <span>6</span></h3><p>Breadcrumb, Command, ContextMenu, Menu, Pagination, Stepper</p></div>
+          <div class="group-box"><h3>Overlays <span>7</span></h3><p>Dialog, Drawer, Overlay, Popover, Sheet, Tooltip, TooltipBubble</p></div>
+          <div class="group-box"><h3>Data Display <span>11</span></h3><p>Avatar, Badge, Chip, EmptyState, Icon, Kbd, KeyValue, List, Stat, Status, Tree</p></div>
+          <div class="group-box"><h3>Tables &amp; Scheduling <span>6</span></h3><p>Agenda, Calendar, GridData, Table, Timeline, VirtualScroll</p></div>
+          <div class="group-box"><h3>Feedback <span>6</span></h3><p>Alert, Loading, Progress, Skeleton, Toast, ToastManager</p></div>
+          <div class="group-box"><h3>Charts <span>5</span></h3><p>BarChart, GaugeChart, LineChart, PieChart, Sparkline</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        MIT © 2026 Dmitry Bas ·
+        <a href="https://github.com/d-bas/biwork-ui" target="_blank" rel="noreferrer">github.com/d-bas/biwork-ui</a> ·
+        <a href="./react/">React</a> ·
+        <a href="./angular/">Angular</a>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const dirBtn = document.getElementById('dirToggle');
+
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+      });
+
+      dirBtn.addEventListener('click', () => {
+        const next = root.getAttribute('dir') === 'rtl' ? 'ltr' : 'rtl';
+        root.setAttribute('dir', next);
+        root.setAttribute('lang', next === 'rtl' ? 'he' : 'en');
+        dirBtn.textContent = next === 'rtl' ? 'LTR (EN)' : 'RTL (עברית)';
+        document.querySelectorAll('[data-en][data-he]').forEach((el) => {
+          el.textContent = next === 'rtl' ? el.getAttribute('data-he') : el.getAttribute('data-en');
+        });
+      });
+    </script>
+  </body>
+</html>

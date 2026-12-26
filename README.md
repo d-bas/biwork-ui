@@ -2,8 +2,11 @@
 
 Multi-framework UI component library monorepo for **React** and **Angular**, powered by a **unified pure CSS design system** (`@biwork/tokens`), framework-agnostic headless logic (`@biwork/core`), **light/dark theming**, and full **RTL (Hebrew `עברית`)** support.
 
+[![Docs](https://img.shields.io/badge/Docs-framework.biwork.app-3241ff)](https://framework.biwork.app)
 [![Repository](https://img.shields.io/badge/GitHub-d--bas%2Fbiwork--ui-181717?logo=github)](https://github.com/d-bas/biwork-ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3241ff.svg)](./LICENSE)
+
+Live documentation & interactive Storybooks: **[framework.biwork.app](https://framework.biwork.app)** ([React](https://framework.biwork.app/react/) · [Angular](https://framework.biwork.app/angular/)).
 
 ## Highlights
 
@@ -22,16 +25,28 @@ biwork-ui/
 │   ├── storybook-react/     # Storybook 11 for @biwork/react (port 6006, Tailwind v4)
 │   └── storybook-angular/   # Storybook 11 for @biwork/angular (port 6007, pure CSS)
 ├── packages/
-│   ├── tokens/              # @biwork/tokens  — CSS custom properties, pure component CSS & Tailwind v4 bridge
+│   ├── tokens/              # @biwork/tokens  — CSS custom properties, 70 component CSS files & Tailwind v4 bridge
 │   │   └── src/
 │   │       ├── tokens.css       # Light/dark palettes, typography, radii, elevation, focus rings
-│   │       ├── components/      # Modular pure CSS files inside @layer components
+│   │       ├── components/      # Modular pure CSS files inside @layer components (./components/*.css)
 │   │       ├── components.css   # Component stylesheet barrel
 │   │       ├── styles.css       # Unified pure CSS entry point (tokens + components)
 │   │       └── theme.css        # Optional Tailwind v4 bridge (@theme inline)
-│   ├── core/                # @biwork/core    — framework-agnostic types, math, state, ARIA & data adapters
-│   ├── react/               # @biwork/react   — native React 19 components (Vite 8 + ESM + .d.ts)
-│   └── angular/             # @biwork/angular — native Angular 22 standalone components (ng-packagr, APF)
+│   ├── core/                # @biwork/core    — framework-agnostic headless core (69 subpath modules + ./utils)
+│   │   └── src/
+│   │       ├── components/      # Per-component logic, types, math, ARIA & data adapters
+│   │       └── utils/           # Shared helpers (cn, isRtlElement)
+│   ├── react/               # @biwork/react   — React 19 components (multi-entry Vite 8 ESM + .d.ts, 71 subpaths)
+│   │   └── src/components/      # One directory per component exported via @biwork/react/<name>
+│   └── angular/             # @biwork/angular — Angular 22 standalone components (ng-packagr APF)
+│       ├── <component>/         # 71 secondary entrypoints (@biwork/angular/<name>) with ng-package.json
+│       └── src/
+│           ├── public-api.ts    # Primary entrypoint (BIWORK_ANGULAR_VERSION)
+│           └── stories/         # Cross-component Storybook showcases (e.g., RTL)
+├── scripts/
+│   ├── sync-entrypoints.mjs # Regenerates package.json exports, metadata & tsconfig.base.json paths
+│   ├── prepare-dist.mjs     # Rewrites workspace:* -> semver and copies README/LICENSE into dist/
+│   └── publish-all.mjs      # Publishes tokens -> core -> react -> angular in dependency order
 └── .agents/
     └── skills/biwork-ui-ux/ # Workspace UI/UX builder skill & component catalog
 ```
@@ -63,18 +78,23 @@ See the complete reference in [`.agents/skills/biwork-ui-ux/references/catalog.m
 
 ## Per-Component Imports (Secondary Entrypoints)
 
-All 4 packages expose tree-shakable per-component entrypoints (`v0.1.0`):
+All 4 packages expose tree-shakable per-component entrypoints (`v0.1.0`), following the Angular Material secondary entrypoint convention:
+
+- **`@biwork/tokens`** — 70 component CSS subpaths (`@biwork/tokens/components/<name>.css`) + `styles.css`, `tokens.css`, `components.css`, `theme.css`
+- **`@biwork/core`** — 69 headless modules (`@biwork/core/<name>`) + `@biwork/core/utils`
+- **`@biwork/react`** — 71 multi-entry ESM bundles (`@biwork/react/<name>`) + root barrel (`@biwork/react`)
+- **`@biwork/angular`** — 71 `ng-packagr` secondary entrypoints (`@biwork/angular/<name>`) with explicit inter-entrypoint dependencies (e.g., `@biwork/angular/agenda` imports `@biwork/angular/dialog`, `@biwork/angular/avatar`, `@biwork/angular/chip`, etc.)
 
 ```ts
-// React
+// React (subpath or root barrel)
 import { Button } from '@biwork/react/button';
 import { Agenda } from '@biwork/react/agenda';
 
-// Angular (ng-packagr secondary entrypoints)
+// Angular (import directly from secondary entrypoints)
 import { BwButtonComponent } from '@biwork/angular/button';
 import { BwAgendaComponent } from '@biwork/angular/agenda';
 
-// Core helpers & tokens CSS
+// Core helpers
 import { computeChartTooltipPosition } from '@biwork/core/chart';
 import { isRtlElement } from '@biwork/core/utils';
 ```
@@ -84,6 +104,8 @@ import { isRtlElement } from '@biwork/core/utils';
 @import '@biwork/tokens/styles.css';
 @import '@biwork/tokens/components/button.css';
 ```
+
+> **Note:** In `@biwork/angular`, components live directly under `packages/angular/<component>/` as isolated `ng-packagr` secondary entrypoints (`src/public-api.ts` exports `BIWORK_ANGULAR_VERSION`). Always import Angular components from `@biwork/angular/<component>`.
 
 ## Publishing to npmjs.com
 
@@ -157,14 +179,17 @@ pnpm build-storybook:react    # Build React Storybook
 pnpm build-storybook:angular  # Build Angular Storybook
 pnpm format                   # Format code with Prettier
 pnpm graph                    # Open Nx dependency graph
+pnpm sync:entrypoints         # Sync package.json exports, metadata & tsconfig paths
+pnpm publish:dry-run          # Dry-run npm publish for all 4 built packages
+pnpm publish:all              # Publish tokens -> core -> react -> angular (--access public)
 ```
 
 > On Windows, if PowerShell blocks `.ps1` shims (`ExecutionPolicy`), invoke `pnpm.cmd` or `.\node_modules\.bin\nx.cmd`.
 
 ## Contributing
 
-Issues and pull requests are welcome at [github.com/d-bas/biwork-ui](https://github.com/d-bas/biwork-ui). When adding or updating a component, keep parity across `@biwork/tokens`, `@biwork/core`, `@biwork/react`, and `@biwork/angular`, use CSS logical properties for RTL support, and run `pnpm build`, `pnpm typecheck`, and `pnpm build-storybook`.
+Issues and pull requests are welcome at [github.com/d-bas/biwork-ui](https://github.com/d-bas/biwork-ui). When adding or updating a component, keep parity across `@biwork/tokens`, `@biwork/core`, `@biwork/react`, and `@biwork/angular`, use CSS logical properties for RTL support, add new Angular components under `packages/angular/<component>/` with an `ng-package.json`, run `pnpm sync:entrypoints`, and verify with `pnpm build`, `pnpm typecheck`, and `pnpm build-storybook`.
 
 ## License
 
-[MIT](./LICENSE) © 2026 d-bas
+[MIT](./LICENSE) © 2026 Dmitry Bas
