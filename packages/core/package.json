@@ -99,9 +99,17 @@
       "types": "./components/context-menu/index.d.ts",
       "import": "./components/context-menu/index.js"
     },
+    "./copy-button": {
+      "types": "./components/copy-button/index.d.ts",
+      "import": "./components/copy-button/index.js"
+    },
     "./date-picker": {
       "types": "./components/date-picker/index.d.ts",
       "import": "./components/date-picker/index.js"
+    },
+    "./date-range-picker": {
+      "types": "./components/date-range-picker/index.d.ts",
+      "import": "./components/date-range-picker/index.js"
     },
     "./dialog": {
       "types": "./components/dialog/index.d.ts",
@@ -147,6 +155,10 @@
       "types": "./components/icon/index.d.ts",
       "import": "./components/icon/index.js"
     },
+    "./inline-edit-text": {
+      "types": "./components/inline-edit-text/index.d.ts",
+      "import": "./components/inline-edit-text/index.js"
+    },
     "./inline-select-field": {
       "types": "./components/inline-select-field/index.d.ts",
       "import": "./components/inline-select-field/index.js"
@@ -162,6 +174,10 @@
     "./json-editor": {
       "types": "./components/json-editor/index.d.ts",
       "import": "./components/json-editor/index.js"
+    },
+    "./kanban": {
+      "types": "./components/kanban/index.d.ts",
+      "import": "./components/kanban/index.js"
     },
     "./kbd": {
       "types": "./components/kbd/index.d.ts",
@@ -211,6 +227,10 @@
       "types": "./components/progress/index.d.ts",
       "import": "./components/progress/index.js"
     },
+    "./qr-code": {
+      "types": "./components/qr-code/index.d.ts",
+      "import": "./components/qr-code/index.js"
+    },
     "./radio-group": {
       "types": "./components/radio-group/index.d.ts",
       "import": "./components/radio-group/index.js"
@@ -234,6 +254,10 @@
     "./sidebar": {
       "types": "./components/sidebar/index.d.ts",
       "import": "./components/sidebar/index.js"
+    },
+    "./signature-pad": {
+      "types": "./components/signature-pad/index.d.ts",
+      "import": "./components/signature-pad/index.js"
     },
     "./skeleton": {
       "types": "./components/skeleton/index.d.ts",

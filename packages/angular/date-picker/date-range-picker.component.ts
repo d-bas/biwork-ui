@@ -12,15 +12,18 @@ import {
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   formatPickerRange,
+  getDefaultDateRangePresets,
   getInputControlClasses,
   getInputFieldClasses,
   getInputFieldDescribedBy,
+  normalizeDateRange,
   type BiWorkSize,
   type CalendarDot,
   type CalendarLegendItem,
   type CalendarRange,
   type CalendarStatus,
   type CalendarWeekStart,
+  type DateRangePreset,
 } from '@biwork/core';
 import { BwCalendarComponent } from '@biwork/angular/calendar';
 import { BwCloseButtonComponent } from '@biwork/angular/close-button';
@@ -115,7 +118,9 @@ let nextDateRangePickerId = 0;
         layer="dropdown"
         backdrop="none"
       >
-        <div class="bw-picker__calendar-popover">
+        <div
+          [class]="hasPresets() ? 'bw-picker__calendar-popover bw-picker__calendar-popover--with-presets' : 'bw-picker__calendar-popover'"
+        >
           <bw-calendar
             mode="range"
             [rangeValue]="value()"
@@ -130,6 +135,21 @@ let nextDateRangePickerId = 0;
             [dayDots]="dayDots()"
             [legend]="legend()"
           />
+          @if (hasPresets()) {
+            <div class="bw-date-range-picker__presets" role="group" aria-label="Quick presets">
+              @for (preset of effectivePresets(); track preset.id) {
+                <button
+                  type="button"
+                  [disabled]="isDisabled()"
+                  [attr.aria-pressed]="isPresetActive(preset)"
+                  [class]="isPresetActive(preset) ? 'bw-date-range-picker__preset bw-date-range-picker__preset--active' : 'bw-date-range-picker__preset'"
+                  (click)="applyPreset(preset)"
+                >
+                  {{ preset.label }}
+                </button>
+              }
+            </div>
+          }
         </div>
       </bw-overlay>
     </div>
@@ -160,6 +180,8 @@ export class BwDateRangePickerComponent implements ControlValueAccessor {
   readonly legend = input<ReadonlyArray<CalendarLegendItem> | undefined>(undefined);
   readonly clearable = input(true);
   readonly closeOnComplete = input(true);
+  readonly presets = input<DateRangePreset[] | undefined>(undefined);
+  readonly showPresets = input(true);
   readonly size = input<BiWorkSize>('md');
   readonly invalid = input(false);
   readonly disabled = input(false);
@@ -177,6 +199,12 @@ export class BwDateRangePickerComponent implements ControlValueAccessor {
     }),
   );
   protected readonly display = computed(() => formatPickerRange(this.value()));
+  protected readonly effectivePresets = computed(
+    () => this.presets() ?? getDefaultDateRangePresets(),
+  );
+  protected readonly hasPresets = computed(
+    () => this.showPresets() && this.effectivePresets().length > 0,
+  );
 
   private onChange: (val: CalendarRange) => void = () => undefined;
   private onTouched: () => void = () => undefined;
@@ -203,13 +231,24 @@ export class BwDateRangePickerComponent implements ControlValueAccessor {
   }
 
   protected onRangePicked(next: CalendarRange): void {
-    this.value.set(next);
-    this.onChange(next);
+    const normalized = normalizeDateRange(next);
+    this.value.set(normalized);
+    this.onChange(normalized);
     this.onTouched();
-    if (this.closeOnComplete() && next.start && next.end) {
+    if (this.closeOnComplete() && normalized.start && normalized.end) {
       this.open.set(false);
       this.triggerEl()?.nativeElement.focus();
     }
+  }
+
+  protected applyPreset(preset: DateRangePreset): void {
+    this.onRangePicked(preset.getRange());
+  }
+
+  protected isPresetActive(preset: DateRangePreset): boolean {
+    const range = preset.getRange();
+    const current = this.value();
+    return current.start === range.start && current.end === range.end;
   }
 
   protected clear(event: MouseEvent): void {

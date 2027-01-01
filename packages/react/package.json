@@ -11,6 +11,10 @@
       "types": "./index.d.ts",
       "import": "./index.js"
     },
+    "./__tests__": {
+      "types": "./components/__tests__/index.d.ts",
+      "import": "./__tests__/index.js"
+    },
     "./accordion": {
       "types": "./components/accordion/index.d.ts",
       "import": "./accordion/index.js"
@@ -103,9 +107,17 @@
       "types": "./components/context-menu/index.d.ts",
       "import": "./context-menu/index.js"
     },
+    "./copy-button": {
+      "types": "./components/copy-button/index.d.ts",
+      "import": "./copy-button/index.js"
+    },
     "./date-picker": {
       "types": "./components/date-picker/index.d.ts",
       "import": "./date-picker/index.js"
+    },
+    "./date-range-picker": {
+      "types": "./components/date-range-picker/index.d.ts",
+      "import": "./date-range-picker/index.js"
     },
     "./dialog": {
       "types": "./components/dialog/index.d.ts",
@@ -151,6 +163,10 @@
       "types": "./components/icon/index.d.ts",
       "import": "./icon/index.js"
     },
+    "./inline-edit-text": {
+      "types": "./components/inline-edit-text/index.d.ts",
+      "import": "./inline-edit-text/index.js"
+    },
     "./inline-select-field": {
       "types": "./components/inline-select-field/index.d.ts",
       "import": "./inline-select-field/index.js"
@@ -166,6 +182,10 @@
     "./json-editor": {
       "types": "./components/json-editor/index.d.ts",
       "import": "./json-editor/index.js"
+    },
+    "./kanban": {
+      "types": "./components/kanban/index.d.ts",
+      "import": "./kanban/index.js"
     },
     "./kbd": {
       "types": "./components/kbd/index.d.ts",
@@ -215,6 +235,10 @@
       "types": "./components/progress/index.d.ts",
       "import": "./progress/index.js"
     },
+    "./qr-code": {
+      "types": "./components/qr-code/index.d.ts",
+      "import": "./qr-code/index.js"
+    },
     "./radio-group": {
       "types": "./components/radio-group/index.d.ts",
       "import": "./radio-group/index.js"
@@ -238,6 +262,10 @@
     "./sidebar": {
       "types": "./components/sidebar/index.d.ts",
       "import": "./sidebar/index.js"
+    },
+    "./signature-pad": {
+      "types": "./components/signature-pad/index.d.ts",
+      "import": "./signature-pad/index.js"
     },
     "./skeleton": {
       "types": "./components/skeleton/index.d.ts",

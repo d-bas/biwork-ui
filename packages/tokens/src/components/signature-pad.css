@@ -1,0 +1,45 @@
+@layer components {
+  .bw-signature-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .bw-signature-pad__frame {
+    position: relative;
+    border-radius: var(--bw-radius-md, 0.5rem);
+    border: 1px dashed var(--bw-color-border, rgba(0, 0, 0, 0.24));
+    background: var(--bw-color-surface, #ffffff);
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .bw-signature-pad__frame--error {
+    border-color: var(--bw-color-danger, #dc2626);
+  }
+
+  .bw-signature-pad__frame--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .bw-signature-pad__canvas {
+    display: block;
+    width: 100%;
+    height: 160px;
+    cursor: crosshair;
+  }
+
+  .bw-signature-pad__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .bw-signature-pad__error {
+    font-size: 0.75rem;
+    color: var(--bw-color-danger, #dc2626);
+  }
+}

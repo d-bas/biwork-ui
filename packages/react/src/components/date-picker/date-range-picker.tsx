@@ -7,11 +7,14 @@ import {
 } from 'react';
 import {
   formatPickerRange,
+  getDefaultDateRangePresets,
   getInputControlClasses,
   getInputFieldClasses,
   getInputFieldDescribedBy,
+  normalizeDateRange,
   type BiWorkSize,
   type CalendarRange,
+  type DateRangePreset,
 } from '@biwork/core';
 import { Calendar, type CalendarProps } from '../calendar/index.js';
 import { CloseButton } from '../close-button/index.js';
@@ -35,6 +38,8 @@ export interface DateRangePickerProps
   onChange?: (range: CalendarRange) => void;
   clearable?: boolean;
   closeOnComplete?: boolean;
+  presets?: DateRangePreset[];
+  showPresets?: boolean;
   size?: BiWorkSize;
   invalid?: boolean;
   disabled?: boolean;
@@ -56,6 +61,8 @@ export function DateRangePicker({
   onChange,
   clearable = true,
   closeOnComplete = true,
+  presets,
+  showPresets = true,
   size = 'md',
   invalid,
   disabled = false,
@@ -77,11 +84,14 @@ export function DateRangePicker({
   const isInvalid = Boolean(invalid || hasError);
   const ids = getInputFieldDescribedBy(inputId, { hasHelper: Boolean(helperText), hasError });
   const display = formatPickerRange(currentValue);
+  const effectivePresets = presets ?? getDefaultDateRangePresets();
+  const hasPresets = showPresets && effectivePresets.length > 0;
 
   const handleRangeChange = (next: CalendarRange) => {
-    if (!isControlled) setInternalValue(next);
-    onChange?.(next);
-    if (closeOnComplete && next.start && next.end) {
+    const normalized = normalizeDateRange(next);
+    if (!isControlled) setInternalValue(normalized);
+    onChange?.(normalized);
+    if (closeOnComplete && normalized.start && normalized.end) {
       setOpen(false);
       triggerRef.current?.focus();
     }
@@ -187,13 +197,44 @@ export function DateRangePicker({
         layer="dropdown"
         backdrop="none"
       >
-        <div className="bw-picker__calendar-popover">
+        <div
+          className={
+            hasPresets
+              ? 'bw-picker__calendar-popover bw-picker__calendar-popover--with-presets'
+              : 'bw-picker__calendar-popover'
+          }
+        >
           <Calendar
             {...calendarProps}
             mode="range"
             rangeValue={currentValue}
             onRangeChange={handleRangeChange}
           />
+          {hasPresets && (
+            <div className="bw-date-range-picker__presets" role="group" aria-label="Quick presets">
+              {effectivePresets.map((preset) => {
+                const range = preset.getRange();
+                const active =
+                  currentValue.start === range.start && currentValue.end === range.end;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    disabled={disabled}
+                    aria-pressed={active}
+                    className={
+                      active
+                        ? 'bw-date-range-picker__preset bw-date-range-picker__preset--active'
+                        : 'bw-date-range-picker__preset'
+                    }
+                    onClick={() => handleRangeChange(range)}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </Overlay>
     </div>

@@ -1,0 +1,88 @@
+@layer components {
+  .bw-kanban {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-block-end: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .bw-kanban__column {
+    flex: 0 0 18rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border-radius: var(--bw-radius-lg, 0.75rem);
+    border: 1px solid var(--bw-color-border, rgba(0, 0, 0, 0.1));
+    background: var(--bw-color-bg-subtle, rgba(0, 0, 0, 0.03));
+    min-height: 10rem;
+  }
+
+  .bw-kanban__column--over {
+    border-color: var(--bw-color-primary, #3b82f6);
+  }
+
+  .bw-kanban__column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .bw-kanban__column-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .bw-kanban__column-count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    padding-inline: 0.4375rem;
+    padding-block: 0.125rem;
+    border-radius: 9999px;
+    background: var(--bw-color-bg-hover, rgba(0, 0, 0, 0.08));
+  }
+
+  .bw-kanban__column-count--wip-exceeded {
+    color: var(--bw-color-danger, #dc2626);
+  }
+
+  .bw-kanban__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 3rem;
+  }
+
+  .bw-kanban__card {
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--bw-radius-md, 0.5rem);
+    border: 1px solid var(--bw-color-border, rgba(0, 0, 0, 0.1));
+    background: var(--bw-color-surface, #ffffff);
+    cursor: grab;
+    transition:
+      box-shadow 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .bw-kanban__card:hover {
+    border-color: var(--bw-color-border-strong, rgba(0, 0, 0, 0.22));
+  }
+
+  .bw-kanban__card:active {
+    cursor: grabbing;
+  }
+
+  .bw-kanban__empty {
+    font-size: 0.75rem;
+    opacity: 0.55;
+    text-align: center;
+    padding-block: 1rem;
+  }
+
+  .bw-kanban__column-footer {
+    margin-block-start: auto;
+  }
+}
