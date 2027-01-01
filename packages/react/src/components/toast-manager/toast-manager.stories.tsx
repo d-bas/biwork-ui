@@ -99,12 +99,12 @@ export const Default: Story = {
             + Decision required
           </Button>
 
-          <ToastManager store={store} />
+          <ToastManager size="sm" store={store} />
         </div>
 
         <p style={{ fontSize: '0.8125rem', color: 'var(--bw-color-foreground-muted)', margin: 0 }}>
-          Click the bell icon to inspect unread and unclosed messages. Timed toasts disappear
-          from the corner after 4 seconds and remain unread in the manager.
+          Click the bell icon to inspect unread and unclosed messages. Timed toasts disappear from
+          the corner after 4 seconds and remain unread in the manager.
         </p>
 
         <Toaster store={store} position="bottom-right" />

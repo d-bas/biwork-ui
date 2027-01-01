@@ -41,7 +41,7 @@ const meta: Meta<BwSideBarComponent> = {
     variant: 'surface',
     hoverMode: 'overlay',
     expandOnHover: true,
-    showToggle: true,
+    showToggle: false,
     resizable: true,
   },
   argTypes: {
@@ -183,6 +183,44 @@ export const CollapsedWithHoverExpand: Story = {
           <bw-sidebar-main style="padding: 1.5rem;">
             <p style="margin: 0; font-size: 0.875rem; color: var(--bw-color-foreground-secondary);">
               Hover over the floating icon rail on the left to expand it smoothly over this content.
+            </p>
+          </bw-sidebar-main>
+        </bw-sidebar-layout>
+      </div>
+    `,
+  }),
+};
+
+export const AccordionNested: Story = {
+  render: () => ({
+    props: { active: 'clients:all', expanded: 'clients' as string | null },
+    template: `
+      <div
+        style="height: 28rem; border: 1px solid var(--bw-color-border); border-radius: var(--bw-radius-xl); overflow: hidden; background-color: var(--bw-color-background);"
+      >
+        <bw-sidebar-layout>
+          <bw-sidebar [width]="256">
+            <bw-sidebar-content>
+              <bw-sidebar-group heading="Sections" [accordion]="true" [(expandedValue)]="expanded">
+                <bw-sidebar-item value="clients" label="Clients" [active]="active.startsWith('clients')" (itemClick)="active = 'clients:all'">
+                  <bw-icon bwSideBarIcon name="eye" />
+                  <bw-sidebar-item label="All clients" [badge]="24" [active]="active === 'clients:all'" (itemClick)="active = 'clients:all'" />
+                  <bw-sidebar-item label="VIP" [badge]="6" [active]="active === 'clients:vip'" (itemClick)="active = 'clients:vip'" />
+                </bw-sidebar-item>
+                <bw-sidebar-item value="employees" label="Employees" [active]="active.startsWith('employees')" (itemClick)="active = 'employees:all'">
+                  <bw-icon bwSideBarIcon name="copy" />
+                  <bw-sidebar-item label="All employees" [badge]="12" [active]="active === 'employees:all'" (itemClick)="active = 'employees:all'" />
+                  <bw-sidebar-item label="Instructors" [badge]="7" [active]="active === 'employees:inst'" (itemClick)="active = 'employees:inst'" />
+                </bw-sidebar-item>
+                <bw-sidebar-item value="settings" label="Settings" [active]="active === 'settings'" (itemClick)="active = 'settings'">
+                  <bw-icon bwSideBarIcon name="settings" />
+                </bw-sidebar-item>
+              </bw-sidebar-group>
+            </bw-sidebar-content>
+          </bw-sidebar>
+          <bw-sidebar-main style="padding: 1.5rem;">
+            <p style="margin: 0; font-size: 0.875rem; color: var(--bw-color-foreground-secondary);">
+              Active item: <strong>{{ active }}</strong> · Open section: <strong>{{ expanded || 'none' }}</strong>
             </p>
           </bw-sidebar-main>
         </bw-sidebar-layout>

@@ -22,6 +22,37 @@ export interface CalendarLegendItem {
   label: string;
 }
 
+export interface CalendarLabels {
+  previousMonth?: string;
+  nextMonth?: string;
+  previousYear?: string;
+  nextYear?: string;
+  previousYears?: string;
+  nextYears?: string;
+  selectMonth?: string;
+  selectYear?: string;
+  clearDate?: string;
+}
+
+export const DEFAULT_CALENDAR_LABELS: Required<CalendarLabels> = {
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  previousYear: 'Previous year',
+  nextYear: 'Next year',
+  previousYears: 'Previous years',
+  nextYears: 'Next years',
+  selectMonth: 'Select month',
+  selectYear: 'Select year',
+  clearDate: 'Clear date',
+};
+
+export function resolveCalendarLabels(labels?: CalendarLabels): Required<CalendarLabels> {
+  return {
+    ...DEFAULT_CALENDAR_LABELS,
+    ...labels,
+  };
+}
+
 export interface CalendarTimeRange {
   /** Inclusive start time in `"HH:mm"` format. */
   start: string;
@@ -99,7 +130,9 @@ export function getMonthGrid(
 export function getWeekdayLabels(weekStartsOn: CalendarWeekStart = 1, locale = 'en-US'): string[] {
   // 2024-01-07 is a Sunday
   const baseSunday = new Date(2024, 0, 7);
-  const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+  // Hebrew `short` weekday names overflow narrow day columns; use `narrow`.
+  const isHebrew = locale.toLowerCase().startsWith('he');
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: isHebrew ? 'narrow' : 'short' });
   const labels: string[] = [];
   for (let i = 0; i < 7; i += 1) {
     const d = new Date(baseSunday);

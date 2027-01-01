@@ -34,6 +34,7 @@ Groups match Storybook sidebar organization (alphabetical inside each group).
 - `JsonEditor` — Code + collapsible tree editor & viewer
 - `NumberField` — Numeric input with stepper and precision helpers
 - `NumberStepperField` — Compact increment/decrement numeric stepper
+- `PasswordField` — Password input with show/hide visibility toggle button
 - `RadioGroup` — Vertical, horizontal, and grid radio options
 - `RichTextEditor` — Simple HTML & Markdown editor + split/preview/viewer modes
 - `SegmentedField` — Segmented single-select with sliding indicator
@@ -79,6 +80,8 @@ Groups match Storybook sidebar organization (alphabetical inside each group).
 - `List` / `ListItem` / `ListStickyHeader` — Flexible list with sticky headers, nesting, dividers
 - `Stat` / `StatGroup` — Statistical KPI card with inline sparkline
 - `Status` — Compact semantic table status indicator
+- `StatusDot` — Standalone inline-centered dot with semantic tones or custom color, sizes, and optional pulse
+- `Text` — Auto-detects RTL/LTR direction from text content with bidi isolation
 - `Tree` — Hierarchical expandable tree view
 
 ## Tables & Scheduling (`Tables & Scheduling/`)

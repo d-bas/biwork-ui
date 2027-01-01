@@ -95,11 +95,13 @@ export function TableRow({ selected = false, children, ...rest }: TableRowProps)
 
 export interface TableHeadProps extends Omit<ComponentPropsWithRef<'th'>, 'align'> {
   align?: TableAlign;
+  /** Marks a narrow row-expand toggle column (no divider or gap with the next column). */
+  expand?: boolean;
 }
 
-export function TableHead({ align, children, ...rest }: TableHeadProps) {
+export function TableHead({ align, expand, children, ...rest }: TableHeadProps) {
   return (
-    <th {...rest} data-align={align}>
+    <th {...rest} data-align={align} data-expand={expand ? 'true' : undefined}>
       {children}
     </th>
   );
@@ -107,11 +109,13 @@ export function TableHead({ align, children, ...rest }: TableHeadProps) {
 
 export interface TableCellProps extends Omit<ComponentPropsWithRef<'td'>, 'align'> {
   align?: TableAlign;
+  /** Marks a narrow row-expand toggle column (no divider or gap with the next column). */
+  expand?: boolean;
 }
 
-export function TableCell({ align, children, ...rest }: TableCellProps) {
+export function TableCell({ align, expand, children, ...rest }: TableCellProps) {
   return (
-    <td {...rest} data-align={align}>
+    <td {...rest} data-align={align} data-expand={expand ? 'true' : undefined}>
       {children}
     </td>
   );

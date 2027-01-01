@@ -3,6 +3,17 @@
    * ElementsGroup — glues adjacent controls (InputField, Button, etc.)
    * into a single seamless hairline-bordered unit.
    */
+  bw-elements-group {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  bw-elements-group:has(> .bw-elements-group[data-full-width='true']) {
+    display: block;
+    width: 100%;
+  }
+
   .bw-elements-group {
     display: inline-flex;
     align-items: flex-start;
@@ -10,8 +21,12 @@
     min-width: 0;
     gap: 0;
     isolation: isolate;
-    border-radius: var(--bw-radius-md);
-    box-shadow: var(--bw-shadow-control);
+    border-radius: 0.1875rem;
+    box-shadow: 0 1px 1px rgb(15 23 42 / 0.04);
+  }
+
+  [data-theme='dark'] .bw-elements-group {
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.28);
   }
 
   .bw-elements-group[data-full-width='true'] {
@@ -33,7 +48,10 @@
   .bw-elements-group > .bw-input-control:not(:focus-within),
   .bw-elements-group > .bw-input-field > .bw-input-control:not(:focus-within),
   .bw-elements-group > bw-button > .bw-button:not(:focus-visible),
-  .bw-elements-group > bw-input-field .bw-input-control:not(:focus-within) {
+  .bw-elements-group > bw-input-field .bw-input-control:not(:focus-within),
+  .bw-elements-group > bw-select-field .bw-input-control:not(:focus-within),
+  .bw-elements-group > bw-number-field .bw-input-control:not(:focus-within),
+  .bw-elements-group > bw-date-picker .bw-input-control:not(:focus-within) {
     box-shadow: none;
   }
 
@@ -42,7 +60,8 @@
   .bw-elements-group > bw-input-field,
   .bw-elements-group > bw-select-field,
   .bw-elements-group > bw-autocomplete-field,
-  .bw-elements-group > bw-number-field {
+  .bw-elements-group > bw-number-field,
+  .bw-elements-group > bw-date-picker {
     display: flex;
     min-width: 0;
   }
@@ -50,7 +69,8 @@
   .bw-elements-group > bw-input-field > .bw-input-field,
   .bw-elements-group > bw-select-field > .bw-input-field,
   .bw-elements-group > bw-autocomplete-field > .bw-input-field,
-  .bw-elements-group > bw-number-field > .bw-input-field {
+  .bw-elements-group > bw-number-field > .bw-input-field,
+  .bw-elements-group > bw-date-picker > .bw-input-field {
     width: 100%;
   }
 
@@ -59,7 +79,8 @@
   .bw-elements-group[data-orientation='horizontal'] > bw-input-field,
   .bw-elements-group[data-orientation='horizontal'] > bw-select-field,
   .bw-elements-group[data-orientation='horizontal'] > bw-autocomplete-field,
-  .bw-elements-group[data-orientation='horizontal'] > bw-number-field {
+  .bw-elements-group[data-orientation='horizontal'] > bw-number-field,
+  .bw-elements-group[data-orientation='horizontal'] > bw-date-picker {
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -88,7 +109,9 @@
 
   /* Reset inner corners on all children */
   .bw-elements-group[data-orientation='horizontal'] > *:not(:first-child):not(:last-child),
-  .bw-elements-group[data-orientation='horizontal'] > *:not(:first-child):not(:last-child) .bw-button,
+  .bw-elements-group[data-orientation='horizontal']
+    > *:not(:first-child):not(:last-child)
+    .bw-button,
   .bw-elements-group[data-orientation='horizontal']
     > *:not(:first-child):not(:last-child)
     .bw-input-control {

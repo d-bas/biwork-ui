@@ -192,7 +192,14 @@ class GridDataDemoComponent {
       editable: true,
       editorType: 'boolean',
     },
-    { key: 'hiredAt', title: 'Hired', width: 135, filterType: 'date', editable: true, editorType: 'date' },
+    {
+      key: 'hiredAt',
+      title: 'Hired',
+      width: 135,
+      filterType: 'date',
+      editable: true,
+      editorType: 'date',
+    },
     {
       key: 'lastLogin',
       title: 'Last Login',
@@ -314,7 +321,7 @@ export const VirtualScrollAndRemote: Story = {
         [getRowKey]="getRowKey"
         [pageSize]="40"
         [virtualized]="true"
-        [rowHeight]="38"
+        [rowHeight]="28"
         [height]="320"
         [showSummary]="true"
         [showColumnEditor]="false"

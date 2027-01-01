@@ -31,6 +31,10 @@
       "types": "./components/alert/index.d.ts",
       "import": "./components/alert/index.js"
     },
+    "./app-layout": {
+      "types": "./components/app-layout/index.d.ts",
+      "import": "./components/app-layout/index.js"
+    },
     "./avatar": {
       "types": "./components/avatar/index.d.ts",
       "import": "./components/avatar/index.js"
@@ -123,6 +127,14 @@
       "types": "./components/file-upload/index.d.ts",
       "import": "./components/file-upload/index.js"
     },
+    "./filter-bar": {
+      "types": "./components/filter-bar/index.d.ts",
+      "import": "./components/filter-bar/index.js"
+    },
+    "./filter-dialog": {
+      "types": "./components/filter-dialog/index.d.ts",
+      "import": "./components/filter-dialog/index.js"
+    },
     "./form": {
       "types": "./components/form/index.d.ts",
       "import": "./components/form/index.js"
@@ -187,6 +199,10 @@
       "types": "./components/pagination/index.d.ts",
       "import": "./components/pagination/index.js"
     },
+    "./password-field": {
+      "types": "./components/password-field/index.d.ts",
+      "import": "./components/password-field/index.js"
+    },
     "./popover": {
       "types": "./components/popover/index.d.ts",
       "import": "./components/popover/index.js"
@@ -235,6 +251,10 @@
       "types": "./components/status/index.d.ts",
       "import": "./components/status/index.js"
     },
+    "./status-dot": {
+      "types": "./components/status-dot/index.d.ts",
+      "import": "./components/status-dot/index.js"
+    },
     "./stepper": {
       "types": "./components/stepper/index.d.ts",
       "import": "./components/stepper/index.js"
@@ -250,6 +270,10 @@
     "./tabs": {
       "types": "./components/tabs/index.d.ts",
       "import": "./components/tabs/index.js"
+    },
+    "./text": {
+      "types": "./components/text/index.d.ts",
+      "import": "./components/text/index.js"
     },
     "./text-area-field": {
       "types": "./components/text-area-field/index.d.ts",

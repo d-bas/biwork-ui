@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   computed,
+  effect,
   forwardRef,
   input,
   model,
@@ -12,11 +13,15 @@ import {
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   formatPickerDateTime,
+  getDatePickerValidationMessage,
   getInputControlClasses,
   getInputFieldClasses,
   getInputFieldDescribedBy,
+  parsePickerInput,
+  resolveCalendarLabels,
   type BiWorkSize,
   type CalendarDot,
+  type CalendarLabels,
   type CalendarLegendItem,
   type CalendarStatus,
   type CalendarTimeRange,
@@ -63,46 +68,57 @@ let nextDatePickerId = 0;
         [attr.data-invalid]="isInvalid() ? 'true' : null"
         [attr.data-disabled]="isDisabled() ? 'true' : null"
         [attr.data-open]="open() ? 'true' : null"
-        (click)="toggleOpen()"
+        (click)="onControlClick()"
       >
-        <button
-          #triggerEl
+        <input
+          #inputEl
           [id]="ids().inputId"
-          type="button"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          spellcheck="false"
+          [attr.inputmode]="showTime() ? 'text' : 'numeric'"
+          [readOnly]="readOnly()"
+          [disabled]="isDisabled()"
+          [value]="draft()"
+          [placeholder]="placeholder() || (showTime() ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD')"
           [attr.aria-expanded]="open()"
           aria-haspopup="dialog"
+          aria-autocomplete="none"
           [attr.aria-invalid]="isInvalid() ? 'true' : null"
           [attr.aria-describedby]="ids().describedBy || null"
-          [disabled]="isDisabled()"
-          class="bw-select-field__trigger"
-        >
-          <span
-            class="bw-select-field__value"
-            [class.bw-select-field__placeholder]="!display()"
-          >
-            {{ display() || placeholder() || (showTime() ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD') }}
-          </span>
-        </button>
+          class="bw-picker__input"
+          (blur)="onInputBlur()"
+          (input)="onInputChange($event)"
+          (keydown)="onInputKeyDown($event)"
+        />
 
         <span class="bw-select-field__actions">
-          @if (clearable() && value() && !isDisabled()) {
+          @if (clearable() && (value() || draft()) && !isDisabled()) {
             <bw-close-button
               size="sm"
-              label="Clear date"
+              [label]="resolvedLabels().clearDate"
               (clicked)="clear($event)"
             />
           }
-          <span class="bw-picker__trigger-icon" aria-hidden="true">
+          <button
+            type="button"
+            tabindex="-1"
+            [disabled]="isDisabled()"
+            [attr.aria-label]="resolvedLabels().selectMonth"
+            class="bw-picker__toggle-btn"
+            (click)="toggleOpen($event)"
+          >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="4" y="5" width="16" height="16" rx="2" />
               <path d="M16 3v4M8 3v4M4 11h16" stroke-linecap="round" />
             </svg>
-          </span>
+          </button>
         </span>
       </div>
 
-      @if (error()) {
-        <p [id]="ids().errorId" class="bw-input-field__error" role="alert">{{ error() }}</p>
+      @if (effectiveError()) {
+        <p [id]="ids().errorId" class="bw-input-field__error" role="alert">{{ effectiveError() }}</p>
       } @else if (helperText()) {
         <p [id]="ids().helperId" class="bw-input-field__helper">{{ helperText() }}</p>
       }
@@ -134,6 +150,7 @@ let nextDatePickerId = 0;
             [timeStep]="timeStep()"
             [timeOptions]="timeOptions()"
             [disabledTimeRanges]="disabledTimeRanges()"
+            [labels]="labels()"
           />
         </div>
       </bw-overlay>
@@ -142,7 +159,7 @@ let nextDatePickerId = 0;
 })
 export class BwDatePickerComponent implements ControlValueAccessor {
   private readonly fallbackId = `bw-date-picker-${++nextDatePickerId}`;
-  private readonly triggerEl = viewChild<ElementRef<HTMLButtonElement>>('triggerEl');
+  private readonly inputEl = viewChild<ElementRef<HTMLInputElement>>('inputEl');
   private readonly cvaDisabled = signal(false);
 
   readonly id = input<string | undefined>(undefined);
@@ -152,6 +169,7 @@ export class BwDatePickerComponent implements ControlValueAccessor {
   readonly required = input(false);
   readonly helperText = input<string | undefined>(undefined);
   readonly error = input<string | undefined>(undefined);
+  readonly invalidDateMessage = input<string | undefined>(undefined);
   readonly placeholder = input<string | undefined>(undefined);
   readonly value = model<string | null>(null);
   readonly time = model<string | null>('09:00');
@@ -159,6 +177,7 @@ export class BwDatePickerComponent implements ControlValueAccessor {
   readonly timeStep = input(30);
   readonly timeOptions = input<ReadonlyArray<string> | undefined>(undefined);
   readonly disabledTimeRanges = input<ReadonlyArray<CalendarTimeRange> | undefined>(undefined);
+  readonly labels = input<CalendarLabels | undefined>(undefined);
   readonly initialMonth = input<string | Date | undefined>(undefined);
   readonly weekStartsOn = input<CalendarWeekStart>(1);
   readonly locale = input('en-US');
@@ -170,20 +189,27 @@ export class BwDatePickerComponent implements ControlValueAccessor {
   readonly legend = input<ReadonlyArray<CalendarLegendItem> | undefined>(undefined);
   readonly clearable = input(true);
   readonly closeOnSelect = input<boolean | undefined>(undefined);
+  readonly readOnly = input(false);
   readonly size = input<BiWorkSize>('md');
   readonly invalid = input(false);
   readonly disabled = input(false);
   readonly fullWidth = input(true);
 
   protected readonly open = signal(false);
+  protected readonly draft = signal('');
+  protected readonly validationError = signal<string | null>(null);
+  private prevDisplay: string | null = null;
+
+  protected readonly resolvedLabels = computed(() => resolveCalendarLabels(this.labels()));
   protected readonly isDisabled = computed(() => this.disabled() || this.cvaDisabled());
-  protected readonly isInvalid = computed(() => this.invalid() || Boolean(this.error()));
+  protected readonly effectiveError = computed(() => this.error() ?? this.validationError());
+  protected readonly isInvalid = computed(() => this.invalid() || Boolean(this.effectiveError()));
   protected readonly fieldClass = computed(() => getInputFieldClasses());
   protected readonly controlClass = computed(() => getInputControlClasses('bw-select-field__control'));
   protected readonly ids = computed(() =>
     getInputFieldDescribedBy(this.id() ?? this.fallbackId, {
       hasHelper: Boolean(this.helperText()),
-      hasError: Boolean(this.error()),
+      hasError: Boolean(this.effectiveError()),
     }),
   );
   protected readonly display = computed(() =>
@@ -192,6 +218,17 @@ export class BwDatePickerComponent implements ControlValueAccessor {
 
   private onChange: (val: string | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
+
+  constructor() {
+    effect(() => {
+      const next = this.display();
+      if (next !== this.prevDisplay) {
+        this.prevDisplay = next;
+        this.draft.set(next);
+        this.validationError.set(null);
+      }
+    });
+  }
 
   writeValue(val: string | null | undefined): void {
     this.value.set(val ?? null);
@@ -209,27 +246,112 @@ export class BwDatePickerComponent implements ControlValueAccessor {
     this.cvaDisabled.set(isDisabled);
   }
 
-  protected toggleOpen(): void {
+  protected onControlClick(): void {
+    if (this.isDisabled()) return;
+    if (this.readOnly()) {
+      this.open.set(!this.open());
+    } else {
+      this.inputEl()?.nativeElement.focus();
+    }
+  }
+
+  protected toggleOpen(event: MouseEvent): void {
+    event.stopPropagation();
     if (this.isDisabled()) return;
     this.open.set(!this.open());
   }
 
+  protected onInputChange(event: Event): void {
+    const next = (event.target as HTMLInputElement).value;
+    this.draft.set(next);
+    if (this.validationError()) {
+      const check = parsePickerInput(next, {
+        showTime: this.showTime(),
+        minDate: this.minDate(),
+        maxDate: this.maxDate(),
+        disabledDates: this.disabledDates(),
+      });
+      if (check.valid) {
+        this.validationError.set(null);
+      }
+    }
+  }
+
+  protected onInputBlur(): void {
+    if (!this.readOnly() && !this.isDisabled()) {
+      this.commitDraft(this.draft());
+    }
+    this.onTouched();
+  }
+
+  protected onInputKeyDown(event: KeyboardEvent): void {
+    if (this.isDisabled()) return;
+    if (event.key === 'Enter') {
+      if (!this.readOnly()) {
+        if (this.commitDraft(this.draft())) {
+          this.open.set(false);
+        }
+      } else {
+        this.open.set(!this.open());
+      }
+    } else if (event.key === 'Escape') {
+      this.open.set(false);
+      this.draft.set(this.display());
+      this.validationError.set(null);
+    } else if (event.key === 'ArrowDown' && !this.open()) {
+      event.preventDefault();
+      this.open.set(true);
+    }
+  }
+
+  private commitDraft(raw: string): boolean {
+    const result = parsePickerInput(raw, {
+      showTime: this.showTime(),
+      minDate: this.minDate(),
+      maxDate: this.maxDate(),
+      disabledDates: this.disabledDates(),
+    });
+
+    if (!result.valid) {
+      this.validationError.set(
+        this.invalidDateMessage() ??
+          getDatePickerValidationMessage(result.reason ?? 'invalid_format', this.showTime()),
+      );
+      return false;
+    }
+
+    this.validationError.set(null);
+    if (result.date !== this.value()) {
+      this.value.set(result.date);
+      this.onChange(result.date);
+    }
+    if (this.showTime() && result.time && result.time !== this.time()) {
+      this.time.set(result.time);
+    }
+    this.draft.set(formatPickerDateTime(result.date, result.time ?? this.time(), this.showTime()));
+    return true;
+  }
+
   protected onDatePicked(iso: string | null): void {
+    this.validationError.set(null);
     this.value.set(iso);
     this.onChange(iso);
     this.onTouched();
+    this.draft.set(formatPickerDateTime(iso, this.time(), this.showTime()));
     const shouldClose = this.closeOnSelect() ?? !this.showTime();
     if (shouldClose) {
       this.open.set(false);
-      this.triggerEl()?.nativeElement.focus();
+      this.inputEl()?.nativeElement.focus();
     }
   }
 
   protected clear(event: MouseEvent): void {
     event.stopPropagation();
     if (this.isDisabled()) return;
+    this.validationError.set(null);
+    this.draft.set('');
     this.value.set(null);
     this.onChange(null);
-    this.triggerEl()?.nativeElement.focus();
+    this.inputEl()?.nativeElement.focus();
   }
 }

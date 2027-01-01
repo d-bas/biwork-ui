@@ -235,22 +235,54 @@ export function computeOverlayPosition(
   };
 }
 
-// ===== Shared overlay stack (so Escape closes only the topmost overlay) =====
-const overlayStack: string[] = [];
+// ===== Shared overlay stack (Escape + dynamic stacking above parent overlays) =====
+const DEFAULT_LAYER_Z_INDEX: Record<OverlayLayer, number> = {
+  dropdown: 1000,
+  popover: 1050,
+  modal: 1100,
+};
 
-export function pushOverlay(id: string): void {
-  const existing = overlayStack.indexOf(id);
+function getOverlayBaseZIndex(layer: OverlayLayer): number {
+  const fallback = DEFAULT_LAYER_Z_INDEX[layer];
+  if (typeof document === 'undefined' || typeof getComputedStyle === 'undefined') {
+    return fallback;
+  }
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue(`--bw-z-${layer}`)
+    .trim();
+  const parsed = Number.parseInt(raw, 10);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+interface OverlayStackEntry {
+  id: string;
+  zIndex: number;
+}
+
+const overlayStack: OverlayStackEntry[] = [];
+
+export function pushOverlay(id: string, layer: OverlayLayer = 'popover'): number {
+  const existing = overlayStack.findIndex((entry) => entry.id === id);
   if (existing !== -1) overlayStack.splice(existing, 1);
-  overlayStack.push(id);
+
+  const baseZ = getOverlayBaseZIndex(layer);
+  const maxActiveZ = overlayStack.reduce(
+    (max, entry) => Math.max(max, entry.zIndex),
+    -Infinity,
+  );
+  const zIndex = Number.isFinite(maxActiveZ) ? Math.max(baseZ, maxActiveZ + 1) : baseZ;
+
+  overlayStack.push({ id, zIndex });
+  return zIndex;
 }
 
 export function removeOverlay(id: string): void {
-  const index = overlayStack.indexOf(id);
+  const index = overlayStack.findIndex((entry) => entry.id === id);
   if (index !== -1) overlayStack.splice(index, 1);
 }
 
 export function isTopOverlay(id: string): boolean {
-  return overlayStack.length > 0 && overlayStack[overlayStack.length - 1] === id;
+  return overlayStack.length > 0 && overlayStack[overlayStack.length - 1].id === id;
 }
 
 // ===== Ref-counted body scroll lock (safe for nested/stacked overlays) =====

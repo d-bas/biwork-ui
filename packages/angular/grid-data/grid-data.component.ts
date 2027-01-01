@@ -83,7 +83,12 @@ export interface GridCellEditEvent<T> {
 
           <div class="bw-grid-data__toolbar-end">
             @if (showColumnEditor()) {
-              <bw-popover placement="bottom-end" padding="sm" width="16.5rem" ariaLabel="Edit columns">
+              <bw-popover
+                placement="bottom-end"
+                padding="sm"
+                width="16.5rem"
+                ariaLabel="Edit columns"
+              >
                 <bw-button bwPopoverTrigger variant="secondary" size="sm">
                   Columns ({{ visibleColumns().length }}/{{ columns().length }})
                 </bw-button>
@@ -123,7 +128,9 @@ export interface GridCellEditEvent<T> {
                     }
                   </div>
                   <div class="bw-grid-data__popover-footer">
-                    <bw-button variant="ghost" size="sm" (clicked)="resetColumns()">Reset</bw-button>
+                    <bw-button variant="ghost" size="sm" (clicked)="resetColumns()"
+                      >Reset</bw-button
+                    >
                   </div>
                 </div>
               </bw-popover>
@@ -138,12 +145,24 @@ export interface GridCellEditEvent<T> {
         <div class="bw-grid-data__filter-bar" role="region" aria-label="Active filters">
           <span class="bw-grid-data__filter-bar-label">Filters:</span>
           @if (search().trim()) {
-            <bw-chip size="sm" color="primary" variant="soft" [removable]="true" (removed)="search.set('')">
+            <bw-chip
+              size="sm"
+              color="primary"
+              variant="soft"
+              [removable]="true"
+              (removed)="search.set('')"
+            >
               Search: {{ search().trim() }}
             </bw-chip>
           }
           @for (f of filters(); track f.key) {
-            <bw-chip size="sm" color="primary" variant="soft" [removable]="true" (removed)="setColumnFilter(f.key, null)">
+            <bw-chip
+              size="sm"
+              color="primary"
+              variant="soft"
+              [removable]="true"
+              (removed)="setColumnFilter(f.key, null)"
+            >
               {{ formatChip(f) }}
             </bw-chip>
           }
@@ -227,16 +246,43 @@ export interface GridCellEditEvent<T> {
                           aria-hidden="true"
                         >
                           @if (getSortDirection(col.key) === 'asc') {
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                              <path d="m6 15 6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.4"
+                            >
+                              <path
+                                d="m6 15 6-6 6 6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
                             </svg>
                           } @else if (getSortDirection(col.key) === 'desc') {
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-                              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.4"
+                            >
+                              <path
+                                d="m6 9 6 6 6-6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
                             </svg>
                           } @else {
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                            >
+                              <path
+                                d="m8 9 4-4 4 4M8 15l4 4 4-4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
                             </svg>
                           }
                         </span>
@@ -267,20 +313,31 @@ export interface GridCellEditEvent<T> {
           <tbody>
             @if (virtualWin().paddingTop > 0) {
               <tr class="bw-grid-data__spacer" aria-hidden="true">
-                <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualWin().paddingTop"></td>
+                <td
+                  [attr.colspan]="totalColSpan()"
+                  [style.height.px]="virtualWin().paddingTop"
+                ></td>
               </tr>
             }
 
             @if (renderedRows().length === 0 && !isLoading()) {
               <tr>
-                <td [attr.colspan]="totalColSpan()" style="height: auto; padding: 0; white-space: normal;">
+                <td
+                  [attr.colspan]="totalColSpan()"
+                  style="height: auto; padding: 0; white-space: normal;"
+                >
                   <bw-empty-state
                     size="md"
                     [title]="emptyTitle()"
                     [description]="emptyDescription()"
                   >
                     @if (hasActiveFilters()) {
-                      <bw-button bwEmptyActions variant="secondary" size="sm" (clicked)="clearAllFilters()">
+                      <bw-button
+                        bwEmptyActions
+                        variant="secondary"
+                        size="sm"
+                        (clicked)="clearAllFilters()"
+                      >
                         Clear filters
                       </bw-button>
                     }
@@ -305,7 +362,12 @@ export interface GridCellEditEvent<T> {
                           [attr.aria-label]="isExpanded(item.key) ? 'Collapse row' : 'Expand row'"
                           (click)="toggleExpand(item.key)"
                         >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                          >
                             <path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
                           </svg>
                         </button>
@@ -334,7 +396,9 @@ export interface GridCellEditEvent<T> {
                       [attr.data-align]="col.align || null"
                       [attr.data-sticky]="getStickySide(col.key)"
                       [attr.data-sticky-edge]="getStickyEdge(col.key)"
-                      [class.bw-grid-data__cell-editable]="canEdit(col) && !isEditing(item.key, col.key)"
+                      [class.bw-grid-data__cell-editable]="
+                        canEdit(col) && !isEditing(item.key, col.key)
+                      "
                       [style.inset-inline-start]="getStickyLeft(col.key)"
                       [style.inset-inline-end]="getStickyRight(col.key)"
                       (dblclick)="beginEdit(item.row, item.key, col)"
@@ -353,7 +417,10 @@ export interface GridCellEditEvent<T> {
                               <option value="true">Yes</option>
                               <option value="false">No</option>
                             } @else {
-                              @for (opt of (col.editorOptions ?? col.filterOptions ?? []); track opt.value) {
+                              @for (
+                                opt of col.editorOptions ?? col.filterOptions ?? [];
+                                track opt.value
+                              ) {
                                 <option [value]="opt.value">{{ opt.label }}</option>
                               }
                             }
@@ -361,7 +428,13 @@ export interface GridCellEditEvent<T> {
                         } @else {
                           <input
                             class="bw-grid-data__editor-input"
-                            [type]="col.editorType === 'number' ? 'number' : col.editorType === 'date' ? 'date' : 'text'"
+                            [type]="
+                              col.editorType === 'number'
+                                ? 'number'
+                                : col.editorType === 'date'
+                                  ? 'date'
+                                  : 'text'
+                            "
                             [value]="editingCell()?.draft ?? ''"
                             (input)="updateEditDraft($event)"
                             (blur)="commitEdit(item.row, col)"
@@ -373,7 +446,11 @@ export interface GridCellEditEvent<T> {
                         <ng-container
                           *ngTemplateOutlet="
                             cellTemplate()!;
-                            context: { $implicit: getRawValue(item.row, col), row: item.row, column: col }
+                            context: {
+                              $implicit: getRawValue(item.row, col),
+                              row: item.row,
+                              column: col,
+                            }
                           "
                         />
                       } @else {
@@ -397,7 +474,10 @@ export interface GridCellEditEvent<T> {
 
             @if (virtualWin().paddingBottom > 0) {
               <tr class="bw-grid-data__spacer" aria-hidden="true">
-                <td [attr.colspan]="totalColSpan()" [style.height.px]="virtualWin().paddingBottom"></td>
+                <td
+                  [attr.colspan]="totalColSpan()"
+                  [style.height.px]="virtualWin().paddingBottom"
+                ></td>
               </tr>
             }
           </tbody>
@@ -490,7 +570,7 @@ export class BwGridDataComponent<T> {
   readonly multiSort = input(true);
   readonly editable = input(false);
   readonly virtualized = input(false);
-  readonly rowHeight = input(42);
+  readonly rowHeight = input(28);
   readonly height = input<number | string>(420);
   readonly overscan = input(5);
   readonly hasMore = input(false);
@@ -562,8 +642,7 @@ export class BwGridDataComponent<T> {
   );
 
   protected readonly totalColSpan = computed(
-    () =>
-      this.visibleColumns().length + (this.selectable() ? 1 : 0) + (this.expandable() ? 1 : 0),
+    () => this.visibleColumns().length + (this.selectable() ? 1 : 0) + (this.expandable() ? 1 : 0),
   );
 
   protected readonly virtualWin = computed(() => {
@@ -642,9 +721,7 @@ export class BwGridDataComponent<T> {
       this.columnOrder.update((prev) => {
         const existing = prev.filter((k) => cols.some((c) => c.key === k));
         const added = cols.filter((c) => !existing.includes(c.key)).map((c) => c.key);
-        return added.length > 0 || existing.length !== prev.length
-          ? [...existing, ...added]
-          : prev;
+        return added.length > 0 || existing.length !== prev.length ? [...existing, ...added] : prev;
       });
       if (this.hiddenCols().size === 0 && cols.some((c) => c.hidden)) {
         this.hiddenCols.set(new Set(cols.filter((c) => c.hidden).map((c) => c.key)));
@@ -664,7 +741,10 @@ export class BwGridDataComponent<T> {
       this.remoteError.set(null);
       this.remotePage.set(1);
 
-      ds({ page: 1, pageSize, offset: 0, limit: pageSize, sort, filters, search }, controller.signal)
+      ds(
+        { page: 1, pageSize, offset: 0, limit: pageSize, sort, filters, search },
+        controller.signal,
+      )
         .then((res) => {
           if (controller.signal.aborted) return;
           this.remoteRows.set([...res.rows]);
@@ -774,9 +854,7 @@ export class BwGridDataComponent<T> {
   }
 
   protected toggleSelectRow(key: string | number, checked: boolean): void {
-    this.selectedKeys.update((prev) =>
-      checked ? [...prev, key] : prev.filter((k) => k !== key),
-    );
+    this.selectedKeys.update((prev) => (checked ? [...prev, key] : prev.filter((k) => k !== key)));
   }
 
   protected clearSelection(): void {
@@ -884,7 +962,13 @@ export class BwGridDataComponent<T> {
 
   protected resetColumns(): void {
     this.columnOrder.set(this.columns().map((c) => c.key));
-    this.hiddenCols.set(new Set(this.columns().filter((c) => c.hidden).map((c) => c.key)));
+    this.hiddenCols.set(
+      new Set(
+        this.columns()
+          .filter((c) => c.hidden)
+          .map((c) => c.key),
+      ),
+    );
     this.colWidths.set({});
   }
 

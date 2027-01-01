@@ -10,8 +10,10 @@ import {
   getYearRange,
   isSemanticCalendarColor,
   parseISODate,
+  resolveCalendarLabels,
   toISODate,
   type CalendarDot,
+  type CalendarLabels,
   type CalendarLegendItem,
   type CalendarMode,
   type CalendarRange,
@@ -32,7 +34,7 @@ import {
           <button
             type="button"
             class="bw-calendar__nav-btn"
-            [attr.aria-label]="view() === 'years' ? 'Previous years' : view() === 'months' ? 'Previous year' : 'Previous month'"
+            [attr.aria-label]="view() === 'years' ? resolvedLabels().previousYears : view() === 'months' ? resolvedLabels().previousYear : resolvedLabels().previousMonth"
             (click)="handleNav(-1)"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -62,7 +64,7 @@ import {
           <button
             type="button"
             class="bw-calendar__nav-btn"
-            [attr.aria-label]="view() === 'years' ? 'Next years' : view() === 'months' ? 'Next year' : 'Next month'"
+            [attr.aria-label]="view() === 'years' ? resolvedLabels().nextYears : view() === 'months' ? resolvedLabels().nextYear : resolvedLabels().nextMonth"
             (click)="handleNav(1)"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -72,7 +74,7 @@ import {
         </div>
 
         @if (view() === 'months') {
-          <div class="bw-calendar__picker-grid" role="grid" aria-label="Select month">
+          <div class="bw-calendar__picker-grid" role="grid" [attr.aria-label]="resolvedLabels().selectMonth">
             @for (label of monthLabels(); track $index) {
               <button
                 type="button"
@@ -85,7 +87,7 @@ import {
             }
           </div>
         } @else if (view() === 'years') {
-          <div class="bw-calendar__picker-grid" role="grid" aria-label="Select year">
+          <div class="bw-calendar__picker-grid" role="grid" [attr.aria-label]="resolvedLabels().selectYear">
             @for (y of yearRange(); track y) {
               <button
                 type="button"
@@ -99,7 +101,7 @@ import {
           </div>
         } @else {
           <div class="bw-calendar__weekdays" aria-hidden="true">
-            @for (wd of weekdays(); track wd) {
+            @for (wd of weekdays(); track $index) {
               <span class="bw-calendar__weekday">{{ wd }}</span>
             }
           </div>
@@ -201,8 +203,11 @@ export class BwCalendarComponent {
   readonly timeStep = input(30);
   readonly timeOptions = input<ReadonlyArray<string> | undefined>(undefined);
   readonly disabledTimeRanges = input<ReadonlyArray<CalendarTimeRange> | undefined>(undefined);
+  readonly labels = input<CalendarLabels | undefined>(undefined);
   readonly timeLabel = input('Time');
   readonly className = input('');
+
+  protected readonly resolvedLabels = computed(() => resolveCalendarLabels(this.labels()));
 
   private readonly initialParsed = computed(() => {
     const init = this.initialMonth();

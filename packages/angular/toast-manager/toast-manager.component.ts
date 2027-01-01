@@ -12,6 +12,7 @@ import {
   formatToastTime,
   getToastManagerClasses,
   toastStore as defaultToastStore,
+  type BiWorkSize,
   type ToastRecord,
   type ToastStore,
 } from '@biwork/core';
@@ -42,10 +43,12 @@ import { BwToastComponent } from '@biwork/angular/toast';
           color="error"
           position="top-right"
         >
-          <button
-            type="button"
+          <bw-button
+            variant="secondary"
+            [size]="size()"
+            [iconOnly]="true"
             class="bw-toast-manager__trigger"
-            [attr.aria-label]="title() + ' (' + unreadCount() + ' unread)'"
+            [ariaLabel]="title() + ' (' + unreadCount() + ' unread)'"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path
@@ -55,7 +58,7 @@ import { BwToastComponent } from '@biwork/angular/toast';
               />
               <path d="M9 17v1a3 3 0 0 0 6 0v-1" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </button>
+          </bw-button>
         </bw-badge-anchor>
 
         <div class="bw-toast-manager__panel">
@@ -123,6 +126,7 @@ export class BwToastManagerComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly store = input<ToastStore>(defaultToastStore);
+  readonly size = input<BiWorkSize>('md');
   readonly title = input('Notifications');
   readonly emptyText = input('You are all caught up.');
   readonly className = input('');
@@ -130,12 +134,8 @@ export class BwToastManagerComponent {
   protected readonly rootClass = computed(() => getToastManagerClasses(this.className()));
   protected readonly open = signal(false);
   protected readonly items = signal<ToastRecord[]>([]);
-  protected readonly unreadCount = computed(
-    () => this.items().filter((t) => !t.read).length,
-  );
-  protected readonly hasDismissible = computed(() =>
-    this.items().some((t) => !t.requireAction),
-  );
+  protected readonly unreadCount = computed(() => this.items().filter((t) => !t.read).length);
+  protected readonly hasDismissible = computed(() => this.items().some((t) => !t.requireAction));
 
   constructor() {
     let unsub: (() => void) | null = null;

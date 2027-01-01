@@ -36,7 +36,13 @@ let nextOverlayId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (open()) {
-      <div #rootEl class="bw-overlay-root" [attr.data-layer]="effectiveLayer()" data-open="true">
+      <div
+        #rootEl
+        class="bw-overlay-root"
+        [attr.data-layer]="effectiveLayer()"
+        [style.z-index]="stackZIndex()"
+        data-open="true"
+      >
         @if (shouldRenderBackdrop()) {
           <div
             class="bw-overlay-backdrop"
@@ -112,6 +118,7 @@ export class BwOverlayComponent {
   protected readonly resolvedPlacement = signal<OverlayPlacement>('bottom-start');
   protected readonly matchedWidth = signal<number | null>(null);
   protected readonly positionReady = signal(false);
+  protected readonly stackZIndex = signal<number | null>(null);
 
   protected readonly isAnchored = computed(() => this.anchor() != null);
   protected readonly effectiveBackdrop = computed<OverlayBackdrop>(
@@ -127,7 +134,7 @@ export class BwOverlayComponent {
     () => this.lockScroll() ?? (!this.isAnchored() && this.effectiveBackdrop() !== 'none'),
   );
   protected readonly shouldRenderBackdrop = computed(
-    () => this.effectiveBackdrop() !== 'none' || this.closeOnBackdropClick(),
+    () => this.effectiveBackdrop() !== 'none',
   );
   protected readonly contentClass = computed(() => cn('bw-overlay-content', this.extraClass()));
   protected readonly anchoredTransform = computed(
@@ -139,6 +146,7 @@ export class BwOverlayComponent {
   private portaledRoot: HTMLElement | null = null;
   private resizeObserver: ResizeObserver | null = null;
   private keydownHandler: ((event: KeyboardEvent) => void) | null = null;
+  private outsidePointerHandler: ((event: PointerEvent) => void) | null = null;
   private repositionHandler: (() => void) | null = null;
 
   constructor() {
@@ -256,7 +264,7 @@ export class BwOverlayComponent {
     if (!this.keydownHandler) {
       this.triggerEl =
         document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      pushOverlay(this.overlayId);
+      this.stackZIndex.set(pushOverlay(this.overlayId, this.effectiveLayer()));
 
       this.keydownHandler = (event: KeyboardEvent) => {
         if (event.key === 'Escape' && this.closeOnEscape() && isTopOverlay(this.overlayId)) {
@@ -265,6 +273,32 @@ export class BwOverlayComponent {
         }
       };
       document.addEventListener('keydown', this.keydownHandler);
+    }
+
+    if (this.effectiveBackdrop() === 'none' && this.closeOnBackdropClick()) {
+      if (!this.outsidePointerHandler) {
+        this.outsidePointerHandler = (event: PointerEvent) => {
+          if (!this.closeOnBackdropClick() || !isTopOverlay(this.overlayId)) return;
+          const target = event.target;
+          if (!(target instanceof Node)) return;
+          if (this.contentEl()?.nativeElement.contains(target)) return;
+
+          const resolvedAnchor = this.resolveAnchor();
+          if (
+            resolvedAnchor &&
+            !isVirtualAnchorPoint(resolvedAnchor) &&
+            resolvedAnchor.contains(target)
+          ) {
+            return;
+          }
+
+          this.close();
+        };
+        document.addEventListener('pointerdown', this.outsidePointerHandler, true);
+      }
+    } else if (this.outsidePointerHandler) {
+      document.removeEventListener('pointerdown', this.outsidePointerHandler, true);
+      this.outsidePointerHandler = null;
     }
 
     if (this.shouldLockScroll() && !this.releaseScrollLock) {
@@ -309,10 +343,16 @@ export class BwOverlayComponent {
   private teardown(): void {
     this.detachPositionObservers();
 
+    if (this.outsidePointerHandler && typeof document !== 'undefined') {
+      document.removeEventListener('pointerdown', this.outsidePointerHandler, true);
+      this.outsidePointerHandler = null;
+    }
+
     if (this.keydownHandler && typeof document !== 'undefined') {
       document.removeEventListener('keydown', this.keydownHandler);
       this.keydownHandler = null;
       removeOverlay(this.overlayId);
+      this.stackZIndex.set(null);
     }
 
     if (this.releaseScrollLock) {

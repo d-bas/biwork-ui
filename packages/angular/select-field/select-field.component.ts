@@ -20,8 +20,10 @@ import {
   getInputControlClasses,
   getInputFieldClasses,
   getInputFieldDescribedBy,
+  resolveSelectLabels,
   type BiWorkSize,
   type ChipColor,
+  type SelectLabels,
   type SelectOption,
   type SelectRow,
   type SelectSearchMode,
@@ -85,6 +87,7 @@ let nextSelectId = 0;
         [attr.data-open]="open() ? 'true' : null"
         [attr.data-multiple]="multiple() ? 'true' : null"
         (click)="toggleOpen()"
+        (focusout)="onFocusLeave($event)"
       >
         <span class="bw-input-field__prefix"><ng-content select="[bwPrefix]" /></span>
 
@@ -112,7 +115,7 @@ let nextSelectId = 0;
                     shape="rounded"
                     [disabled]="isDisabled()"
                     [removable]="!isDisabled()"
-                    [removeLabel]="'Remove ' + opt.label"
+                    [removeLabel]="formatRemoveLabel(opt.label)"
                     (removed)="removeChip(opt.value)"
                   >
                     {{ opt.label }}
@@ -131,7 +134,7 @@ let nextSelectId = 0;
               </div>
             } @else {
               <span class="bw-select-field__value bw-select-field__placeholder">
-                {{ placeholder() }}
+                {{ resolvedPlaceholder() }}
               </span>
             }
           </div>
@@ -153,7 +156,7 @@ let nextSelectId = 0;
               class="bw-select-field__value"
               [class.bw-select-field__placeholder]="!selectedOption()"
             >
-              {{ selectedOption()?.label ?? placeholder() }}
+              {{ selectedOption()?.label ?? resolvedPlaceholder() }}
             </span>
           </button>
         }
@@ -162,7 +165,7 @@ let nextSelectId = 0;
           @if (clearable() && hasSelection() && !isDisabled()) {
             <bw-close-button
               size="sm"
-              label="Clear selection"
+              [label]="resolvedLabels().clearSelection"
               (clicked)="clearValue($event)"
             />
           }
@@ -188,14 +191,22 @@ let nextSelectId = 0;
         [matchAnchorWidth]="true"
         layer="dropdown"
         backdrop="none"
+        [restoreFocus]="false"
+        (closed)="onOverlayClosed()"
       >
-        <div class="bw-select-dropdown" (keydown)="onKeyDown($event)">
+        <div
+          #dropdownEl
+          class="bw-select-dropdown"
+          (keydown)="onKeyDown($event)"
+          (focusout)="onFocusLeave($event)"
+          (pointerdown)="onDropdownPointerDown()"
+        >
           <bw-card variant="dropdown" padding="none">
             @if (searchable()) {
               <div class="bw-select-dropdown__search">
                 <bw-input-field
                   size="sm"
-                  [placeholder]="searchPlaceholder()"
+                  [placeholder]="resolvedSearchPlaceholder()"
                   [value]="query()"
                   (valueChange)="onQueryChange($event)"
                 />
@@ -213,7 +224,7 @@ let nextSelectId = 0;
                 [height]="listHeight()"
                 [hasMore]="hasMore()"
                 [loading]="loadingMore()"
-                [emptyText]="emptyText()"
+                [emptyText]="resolvedEmptyText()"
                 [trackByFn]="trackRow"
                 (loadMore)="loadMore.emit()"
               >
@@ -254,7 +265,9 @@ let nextSelectId = 0;
 export class BwSelectFieldComponent<T = string> implements ControlValueAccessor {
   private readonly destroyRef = inject(DestroyRef);
   private readonly fallbackId = `bw-select-${++nextSelectId}`;
+  private readonly controlEl = viewChild<ElementRef<HTMLElement>>('controlEl');
   private readonly triggerEl = viewChild<ElementRef<HTMLElement>>('triggerEl');
+  private readonly dropdownEl = viewChild<ElementRef<HTMLElement>>('dropdownEl');
   private readonly cvaDisabled = signal(false);
 
   readonly id = input<string | undefined>(undefined);
@@ -264,7 +277,7 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
   readonly required = input(false);
   readonly helperText = input<string | undefined>(undefined);
   readonly error = input<string | undefined>(undefined);
-  readonly placeholder = input('Select an option...');
+  readonly placeholder = input<string | undefined>(undefined);
   readonly options = input<ReadonlyArray<SelectOption<T>>>([]);
   readonly value = model<T | null>(null);
   readonly multiple = input(false);
@@ -275,14 +288,15 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
   readonly clearable = input(true);
   readonly searchable = input(false);
   readonly searchMode = input<SelectSearchMode>('client');
-  readonly searchPlaceholder = input('Search...');
+  readonly searchPlaceholder = input<string | undefined>(undefined);
   readonly searchDebounce = input(250);
   readonly loading = input(false);
   readonly hasMore = input(false);
   readonly loadingMore = input(false);
   readonly itemHeight = input(34);
   readonly maxListHeight = input(240);
-  readonly emptyText = input('No options found');
+  readonly emptyText = input<string | undefined>(undefined);
+  readonly labels = input<SelectLabels | undefined>(undefined);
   readonly size = input<BiWorkSize>('md');
   readonly invalid = input(false);
   readonly disabled = input(false);
@@ -294,6 +308,20 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
   readonly selectionsChange = output<SelectOption<T>[]>();
 
   protected readonly open = signal(false);
+  protected readonly resolvedLabels = computed(() => resolveSelectLabels(this.labels()));
+  protected readonly resolvedPlaceholder = computed(
+    () => this.placeholder() ?? this.resolvedLabels().placeholder,
+  );
+  protected readonly resolvedSearchPlaceholder = computed(
+    () => this.searchPlaceholder() ?? this.resolvedLabels().searchPlaceholder,
+  );
+  protected readonly resolvedEmptyText = computed(
+    () => this.emptyText() ?? this.resolvedLabels().emptyText,
+  );
+
+  protected formatRemoveLabel(label: string): string {
+    return this.resolvedLabels().removeOption.replace('{label}', label);
+  }
   protected readonly query = signal('');
   protected readonly highlightedIndex = signal(-1);
 
@@ -339,6 +367,8 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
   protected readonly trackRow = (row: SelectRow<T>) => row.key;
 
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
+  private blurCloseTimer: ReturnType<typeof setTimeout> | null = null;
+  private pointerInDropdown = false;
   private onChange: (value: T | T[] | null) => void = () => undefined;
   private onTouched: () => void = () => undefined;
 
@@ -347,12 +377,69 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
       if (!this.open()) {
         this.highlightedIndex.set(-1);
         if (this.query()) this.query.set('');
+        if (this.blurCloseTimer) {
+          clearTimeout(this.blurCloseTimer);
+          this.blurCloseTimer = null;
+        }
       }
     });
 
     this.destroyRef.onDestroy(() => {
       if (this.searchTimer) clearTimeout(this.searchTimer);
+      if (this.blurCloseTimer) clearTimeout(this.blurCloseTimer);
     });
+  }
+
+  private isInsideSelect(target: EventTarget | null): boolean {
+    if (!(target instanceof Node)) return false;
+    return Boolean(
+      this.controlEl()?.nativeElement.contains(target) ||
+        this.dropdownEl()?.nativeElement.contains(target),
+    );
+  }
+
+  protected onDropdownPointerDown(): void {
+    this.pointerInDropdown = true;
+    const reset = () => {
+      this.pointerInDropdown = false;
+      window.removeEventListener('pointerup', reset);
+      window.removeEventListener('pointercancel', reset);
+    };
+    window.addEventListener('pointerup', reset, { once: true });
+    window.addEventListener('pointercancel', reset, { once: true });
+  }
+
+  protected onFocusLeave(event: FocusEvent): void {
+    if (!this.open()) return;
+    if (this.blurCloseTimer) {
+      clearTimeout(this.blurCloseTimer);
+      this.blurCloseTimer = null;
+    }
+
+    const next = event.relatedTarget;
+    if (next && this.isInsideSelect(next)) return;
+    if (next instanceof Node) {
+      this.open.set(false);
+      this.onTouched();
+      return;
+    }
+
+    if (this.pointerInDropdown) return;
+    this.blurCloseTimer = setTimeout(() => {
+      this.blurCloseTimer = null;
+      if (this.pointerInDropdown) return;
+      if (this.isInsideSelect(document.activeElement)) return;
+      this.open.set(false);
+      this.onTouched();
+    }, 0);
+  }
+
+  protected onOverlayClosed(): void {
+    this.onTouched();
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && this.isInsideSelect(active)) {
+      active.blur();
+    }
   }
 
   writeValue(value: T | T[] | null | undefined): void {
@@ -487,6 +574,11 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
         event.preventDefault();
         this.selectRow(list[idx]);
       }
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      this.open.set(false);
+      this.triggerEl()?.nativeElement.focus();
     } else if (
       event.key === 'Backspace' &&
       this.multiple() &&

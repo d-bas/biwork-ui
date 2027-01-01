@@ -1,0 +1,36 @@
+@layer components {
+  /*
+   * BiWork Text — auto-detects RTL/LTR writing direction from content
+   * and isolates bidi ordering so embedded Hebrew/Arabic/Latin strings
+   * render cleanly inside any surrounding layout.
+   */
+  bw-text {
+    display: contents;
+  }
+
+  .bw-text {
+    unicode-bidi: isolate;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .bw-text[data-block='true'] {
+    display: block;
+    text-align: start;
+  }
+
+  .bw-text[data-truncate='true'] {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bw-text[dir='rtl'] {
+    direction: rtl;
+  }
+
+  .bw-text[dir='ltr'] {
+    direction: ltr;
+  }
+}

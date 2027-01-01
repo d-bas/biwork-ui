@@ -12,3 +12,12 @@
 
 @import './tokens.css';
 @import './components.css';
+
+@layer base {
+  body {
+    font-family: var(--bw-font-sans);
+    font-size: var(--bw-font-size-sm);
+    line-height: var(--bw-line-height-normal);
+    color: var(--bw-color-foreground);
+  }
+}

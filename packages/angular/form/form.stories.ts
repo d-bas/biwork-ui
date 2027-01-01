@@ -115,11 +115,7 @@ export const FullFormBuilder: Story = {
             </bw-field-group>
           </bw-fieldset>
 
-          <bw-fieldset
-            variant="subtle"
-            legend="Validation Rules"
-            description="Example multi-error summary rendered via FieldError."
-          >
+          <bw-fieldset variant="subtle" legend="Validation Rules">
             <bw-field-group>
               <bw-switch label="Require authentication" description="Applicants must sign in before viewing." />
               <bw-field-error [errors]="validationErrors" />

@@ -33,7 +33,7 @@ const meta = {
     variant: 'surface',
     hoverMode: 'overlay',
     expandOnHover: true,
-    showToggle: true,
+    showToggle: false,
     resizable: true,
   },
   argTypes: {
@@ -62,11 +62,7 @@ export const FullFeatured: Story = {
         }}
       >
         <SideBarLayout>
-          <SideBar
-            {...args}
-            collapsed={collapsed}
-            onCollapsedChange={setCollapsed}
-          >
+          <SideBar {...args} collapsed={collapsed} onCollapsedChange={setCollapsed}>
             <SideBarHeader>
               <div
                 style={{
@@ -145,11 +141,7 @@ export const FullFeatured: Story = {
                   active={active === 'integrations'}
                   onClick={() => setActive('integrations')}
                 />
-                <SideBarItem
-                  label="New Flow"
-                  icon={<Icon icon={IconPlus} />}
-                  disabled
-                />
+                <SideBarItem label="New Flow" icon={<Icon icon={IconPlus} />} disabled />
               </SideBarGroup>
             </SideBarContent>
 
@@ -170,7 +162,15 @@ export const FullFeatured: Story = {
               >
                 <Avatar name="Alex Morgan" size="sm" status="online" />
                 <div className="bw-sidebar__hide-collapsed" style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.8125rem', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div
+                    style={{
+                      fontSize: '0.8125rem',
+                      fontWeight: 500,
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
                     Alex Morgan
                   </div>
                   <div style={{ fontSize: '0.6875rem', color: 'var(--bw-color-foreground-muted)' }}>
@@ -182,10 +182,14 @@ export const FullFeatured: Story = {
           </SideBar>
 
           <SideBarMain style={{ padding: '1.5rem' }}>
-            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.125rem' }}>
-              Active route: {active}
-            </h3>
-            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--bw-color-foreground-secondary)' }}>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.125rem' }}>Active route: {active}</h3>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.875rem',
+                color: 'var(--bw-color-foreground-secondary)',
+              }}
+            >
               Collapse the sidebar using the edge button or header toggle. With{' '}
               <code>expandOnHover</code> enabled, moving your cursor over the collapsed icon rail
               smoothly expands it in <strong>{args.hoverMode}</strong> mode. Drag the inner border
@@ -243,11 +247,115 @@ export const CollapsedWithHoverExpand: Story = {
           </SideBarFooter>
         </SideBar>
         <SideBarMain style={{ padding: '1.5rem' }}>
-          <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--bw-color-foreground-secondary)' }}>
+          <p
+            style={{
+              margin: 0,
+              fontSize: '0.875rem',
+              color: 'var(--bw-color-foreground-secondary)',
+            }}
+          >
             Hover over the floating icon rail on the left to expand it smoothly over this content.
           </p>
         </SideBarMain>
       </SideBarLayout>
     </div>
   ),
+};
+
+export const AccordionNested: Story = {
+  render: () => {
+    const [active, setActive] = useState('clients:all');
+    const [expanded, setExpanded] = useState<string | null>('clients');
+
+    return (
+      <div
+        style={{
+          height: '28rem',
+          border: '1px solid var(--bw-color-border)',
+          borderRadius: 'var(--bw-radius-xl)',
+          overflow: 'hidden',
+          backgroundColor: 'var(--bw-color-background)',
+        }}
+      >
+        <SideBarLayout>
+          <SideBar width={256}>
+            <SideBarContent>
+              <SideBarGroup
+                heading="Sections"
+                accordion
+                expandedValue={expanded}
+                onExpandedValueChange={setExpanded}
+              >
+                <SideBarItem
+                  value="clients"
+                  label="Clients"
+                  icon={<Icon icon={IconEye} />}
+                  active={active.startsWith('clients')}
+                  onClick={() => setActive('clients:all')}
+                >
+                  <SideBarItem
+                    label="All clients"
+                    badge={24}
+                    active={active === 'clients:all'}
+                    onClick={() => setActive('clients:all')}
+                  />
+                  <SideBarItem
+                    label="VIP"
+                    badge={6}
+                    active={active === 'clients:vip'}
+                    onClick={() => setActive('clients:vip')}
+                  />
+                  <SideBarItem
+                    label="Corporate"
+                    badge={8}
+                    active={active === 'clients:corp'}
+                    onClick={() => setActive('clients:corp')}
+                  />
+                </SideBarItem>
+                <SideBarItem
+                  value="employees"
+                  label="Employees"
+                  icon={<Icon icon={IconCopy} />}
+                  active={active.startsWith('employees')}
+                  onClick={() => setActive('employees:all')}
+                >
+                  <SideBarItem
+                    label="All employees"
+                    badge={12}
+                    active={active === 'employees:all'}
+                    onClick={() => setActive('employees:all')}
+                  />
+                  <SideBarItem
+                    label="Instructors"
+                    badge={7}
+                    active={active === 'employees:inst'}
+                    onClick={() => setActive('employees:inst')}
+                  />
+                </SideBarItem>
+                <SideBarItem
+                  value="settings"
+                  label="Settings"
+                  icon={<Icon icon={IconSettings} />}
+                  active={active === 'settings'}
+                  onClick={() => setActive('settings')}
+                />
+              </SideBarGroup>
+            </SideBarContent>
+          </SideBar>
+          <SideBarMain style={{ padding: '1.5rem' }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: '0.875rem',
+                color: 'var(--bw-color-foreground-secondary)',
+              }}
+            >
+              Active item: <strong>{active}</strong> · Open section:{' '}
+              <strong>{expanded ?? 'none'}</strong>
+            </p>
+          </SideBarMain>
+        </SideBarLayout>
+      </div>
+    );
+  },
 };

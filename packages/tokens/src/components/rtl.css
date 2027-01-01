@@ -12,7 +12,8 @@
 
   /* Directional chevrons & separators mirror horizontally when collapsed */
   :dir(rtl) .bw-breadcrumb__separator svg,
-  :dir(rtl) .bw-menu-item__submenu-icon svg {
+  :dir(rtl) .bw-menu-item__submenu-icon svg,
+  :dir(rtl) .bw-calendar__nav-btn svg {
     transform: scaleX(-1);
   }
 
@@ -38,6 +39,19 @@
   }
 
   :dir(rtl) .bw-accordion__trigger[aria-expanded='true'] .bw-accordion__chevron svg {
+    transform: rotate(90deg);
+  }
+
+  /* SideBar nested/group chevron rotates symmetrically in RTL */
+  :dir(rtl) .bw-sidebar__chevron svg {
+    transform: scaleX(-1);
+  }
+
+  :dir(rtl) .bw-sidebar__chevron[data-open='true'] {
+    transform: none;
+  }
+
+  :dir(rtl) .bw-sidebar__chevron[data-open='true'] svg {
     transform: rotate(90deg);
   }
 

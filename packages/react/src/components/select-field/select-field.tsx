@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -15,7 +16,9 @@ import {
   getInputControlClasses,
   getInputFieldClasses,
   getInputFieldDescribedBy,
+  resolveSelectLabels,
   type BiWorkSize,
+  type SelectLabels,
   type SelectOption,
   type SelectRow,
   type SelectSearchMode,
@@ -85,6 +88,8 @@ export interface SelectFieldProps<T = string> {
   maxListHeight?: number;
   /** Text shown when no options match. */
   emptyText?: string;
+  /** Optional localized strings for placeholder, search, empty state, and aria labels. */
+  labels?: SelectLabels;
   size?: BiWorkSize;
   invalid?: boolean;
   disabled?: boolean;
@@ -101,7 +106,7 @@ export function SelectField<T = string>({
   required = false,
   helperText,
   error,
-  placeholder = 'Select an option...',
+  placeholder,
   options,
   value,
   defaultValue = null,
@@ -116,7 +121,7 @@ export function SelectField<T = string>({
   clearable = true,
   searchable = false,
   searchMode = 'client',
-  searchPlaceholder = 'Search...',
+  searchPlaceholder,
   searchDebounce = 250,
   onSearch,
   loading = false,
@@ -125,7 +130,8 @@ export function SelectField<T = string>({
   onLoadMore,
   itemHeight = 34,
   maxListHeight = 240,
-  emptyText = 'No options found',
+  emptyText,
+  labels,
   size = 'md',
   invalid,
   disabled = false,
@@ -133,10 +139,17 @@ export function SelectField<T = string>({
   prefix,
   className,
 }: SelectFieldProps<T>) {
+  const resolvedLabels = resolveSelectLabels(labels);
+  const resolvedPlaceholder = placeholder ?? resolvedLabels.placeholder;
+  const resolvedSearchPlaceholder = searchPlaceholder ?? resolvedLabels.searchPlaceholder;
+  const resolvedEmptyText = emptyText ?? resolvedLabels.emptyText;
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const controlRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const pointerInDropdownRef = useRef(false);
+  const blurCloseTimerRef = useRef<number | null>(null);
   const [internalValue, setInternalValue] = useState<T | null>(defaultValue);
   const [internalValues, setInternalValues] = useState<T[]>(() => [...defaultValues]);
   const [open, setOpen] = useState(false);
@@ -204,8 +217,66 @@ export function SelectField<T = string>({
     if (!open) {
       setHighlightedIndex(-1);
       if (query) setQuery('');
+      if (blurCloseTimerRef.current !== null) {
+        window.clearTimeout(blurCloseTimerRef.current);
+        blurCloseTimerRef.current = null;
+      }
     }
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (blurCloseTimerRef.current !== null) {
+        window.clearTimeout(blurCloseTimerRef.current);
+      }
+    };
+  }, []);
+
+  const isInsideSelect = (target: EventTarget | null): boolean => {
+    if (!(target instanceof Node)) return false;
+    return Boolean(controlRef.current?.contains(target) || dropdownRef.current?.contains(target));
+  };
+
+  const handleDropdownPointerDown = () => {
+    pointerInDropdownRef.current = true;
+    const reset = () => {
+      pointerInDropdownRef.current = false;
+      window.removeEventListener('pointerup', reset);
+      window.removeEventListener('pointercancel', reset);
+    };
+    window.addEventListener('pointerup', reset, { once: true });
+    window.addEventListener('pointercancel', reset, { once: true });
+  };
+
+  const handleFocusLeave = (event: FocusEvent<HTMLElement>) => {
+    if (!open) return;
+    if (blurCloseTimerRef.current !== null) {
+      window.clearTimeout(blurCloseTimerRef.current);
+      blurCloseTimerRef.current = null;
+    }
+
+    const next = event.relatedTarget;
+    if (next && isInsideSelect(next)) return;
+    if (next instanceof Node) {
+      setOpen(false);
+      return;
+    }
+
+    if (pointerInDropdownRef.current) return;
+    blurCloseTimerRef.current = window.setTimeout(() => {
+      blurCloseTimerRef.current = null;
+      if (pointerInDropdownRef.current) return;
+      if (isInsideSelect(document.activeElement)) return;
+      setOpen(false);
+    }, 0);
+  };
+
+  const handleOverlayOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (!nextOpen && document.activeElement instanceof HTMLElement && isInsideSelect(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  };
 
   const commitValue = (nextOption: SelectOption<T> | null) => {
     const nextValue = nextOption ? nextOption.value : null;
@@ -298,6 +369,12 @@ export function SelectField<T = string>({
         event.preventDefault();
         handleSelectRow(rows[highlightedIndex]);
       }
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      event.nativeEvent.stopPropagation();
+      setOpen(false);
+      triggerRef.current?.focus();
     } else if (event.key === 'Backspace' && multiple && currentValues.length > 0 && event.target === triggerRef.current) {
       event.preventDefault();
       commitValues(currentValues.slice(0, -1));
@@ -334,6 +411,7 @@ export function SelectField<T = string>({
         data-open={open ? 'true' : undefined}
         data-multiple={multiple ? 'true' : undefined}
         onClick={handleToggle}
+        onBlur={handleFocusLeave}
       >
         {prefix != null && prefix !== false && (
           <span className="bw-input-field__prefix">{prefix}</span>
@@ -366,7 +444,7 @@ export function SelectField<T = string>({
                     onRemove={
                       disabled ? undefined : () => handleRemoveChip(opt.value)
                     }
-                    removeLabel={`Remove ${opt.label}`}
+                    removeLabel={resolvedLabels.removeOption.replace('{label}', opt.label)}
                   >
                     {opt.label}
                   </Chip>
@@ -384,7 +462,7 @@ export function SelectField<T = string>({
               </div>
             ) : (
               <span className="bw-select-field__value bw-select-field__placeholder">
-                {placeholder}
+                {resolvedPlaceholder}
               </span>
             )}
           </div>
@@ -409,7 +487,7 @@ export function SelectField<T = string>({
                   : 'bw-select-field__value bw-select-field__placeholder'
               }
             >
-              {selectedOption ? selectedOption.label : placeholder}
+              {selectedOption ? selectedOption.label : resolvedPlaceholder}
             </span>
           </button>
         )}
@@ -418,7 +496,7 @@ export function SelectField<T = string>({
           {clearable && hasSelection && !disabled && (
             <CloseButton
               size="sm"
-              label="Clear selection"
+              label={resolvedLabels.clearSelection}
               onClick={handleClear}
             />
           )}
@@ -445,21 +523,28 @@ export function SelectField<T = string>({
 
       <Overlay
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={handleOverlayOpenChange}
         anchor={controlRef}
         placement="bottom-start"
         offset={4}
         matchAnchorWidth
         layer="dropdown"
         backdrop="none"
+        restoreFocus={false}
       >
-        <div className="bw-select-dropdown" onKeyDown={handleKeyDown}>
+        <div
+          ref={dropdownRef}
+          className="bw-select-dropdown"
+          onKeyDown={handleKeyDown}
+          onBlur={handleFocusLeave}
+          onPointerDown={handleDropdownPointerDown}
+        >
           <Card variant="dropdown" padding="none">
             {searchable && (
               <div className="bw-select-dropdown__search">
                 <InputField
                   size="sm"
-                  placeholder={searchPlaceholder}
+                  placeholder={resolvedSearchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   autoFocus
@@ -480,7 +565,7 @@ export function SelectField<T = string>({
                 loading={loadingMore}
                 onLoadMore={onLoadMore}
                 getItemKey={(row) => row.key}
-                emptyContent={<div className="bw-select-dropdown__empty">{emptyText}</div>}
+                emptyContent={<div className="bw-select-dropdown__empty">{resolvedEmptyText}</div>}
                 renderItem={(row, index) => {
                   if (row.kind === 'group') {
                     return <ListStickyHeader fill>{row.label}</ListStickyHeader>;

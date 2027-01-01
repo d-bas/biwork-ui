@@ -3,6 +3,7 @@ import {
   formatToastTime,
   getToastManagerClasses,
   toastStore as defaultToastStore,
+  type BiWorkSize,
   type ToastStore,
 } from '@biwork/core';
 import { Badge, BadgeAnchor } from '../badge/index.js';
@@ -26,6 +27,7 @@ function BellIcon() {
 
 export interface ToastManagerProps {
   store?: ToastStore;
+  size?: BiWorkSize;
   title?: string;
   emptyText?: string;
   className?: string;
@@ -33,6 +35,7 @@ export interface ToastManagerProps {
 
 export function ToastManager({
   store = defaultToastStore,
+  size = 'md',
   title = 'Notifications',
   emptyText = 'You are all caught up.',
   className,
@@ -51,13 +54,15 @@ export function ToastManager({
         width="25rem"
         trigger={
           <BadgeAnchor content={unreadCount} color="error" position="top-right">
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size={size}
+              iconOnly
               className="bw-toast-manager__trigger"
               aria-label={`${title} (${unreadCount} unread)`}
             >
               <BellIcon />
-            </button>
+            </Button>
           </BadgeAnchor>
         }
       >

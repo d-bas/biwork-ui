@@ -88,7 +88,7 @@ export const Default: Story = {
             <bw-button size="sm" variant="primary" (click)="addTimed()">+ Timed toast (4s)</bw-button>
             <bw-button size="sm" variant="secondary" (click)="addPersistent()">+ Persistent ack</bw-button>
             <bw-button size="sm" variant="danger-outline" (click)="addDecision()">+ Decision required</bw-button>
-            <bw-toast-manager [store]="store" />
+            <bw-toast-manager size="sm" [store]="store" />
           </div>
 
           <p style="font-size: 0.8125rem; color: var(--bw-color-foreground-muted); margin: 0;">

@@ -27,6 +27,10 @@
       "types": "./components/alert/index.d.ts",
       "import": "./alert/index.js"
     },
+    "./app-layout": {
+      "types": "./components/app-layout/index.d.ts",
+      "import": "./app-layout/index.js"
+    },
     "./autocomplete-field": {
       "types": "./components/autocomplete-field/index.d.ts",
       "import": "./autocomplete-field/index.js"
@@ -127,6 +131,14 @@
       "types": "./components/file-upload/index.d.ts",
       "import": "./file-upload/index.js"
     },
+    "./filter-bar": {
+      "types": "./components/filter-bar/index.d.ts",
+      "import": "./filter-bar/index.js"
+    },
+    "./filter-dialog": {
+      "types": "./components/filter-dialog/index.d.ts",
+      "import": "./filter-dialog/index.js"
+    },
     "./form": {
       "types": "./components/form/index.d.ts",
       "import": "./form/index.js"
@@ -191,6 +203,10 @@
       "types": "./components/pagination/index.d.ts",
       "import": "./pagination/index.js"
     },
+    "./password-field": {
+      "types": "./components/password-field/index.d.ts",
+      "import": "./password-field/index.js"
+    },
     "./popover": {
       "types": "./components/popover/index.d.ts",
       "import": "./popover/index.js"
@@ -239,6 +255,10 @@
       "types": "./components/status/index.d.ts",
       "import": "./status/index.js"
     },
+    "./status-dot": {
+      "types": "./components/status-dot/index.d.ts",
+      "import": "./status-dot/index.js"
+    },
     "./stepper": {
       "types": "./components/stepper/index.d.ts",
       "import": "./stepper/index.js"
@@ -254,6 +274,10 @@
     "./tabs": {
       "types": "./components/tabs/index.d.ts",
       "import": "./tabs/index.js"
+    },
+    "./text": {
+      "types": "./components/text/index.d.ts",
+      "import": "./text/index.js"
     },
     "./text-area-field": {
       "types": "./components/text-area-field/index.d.ts",

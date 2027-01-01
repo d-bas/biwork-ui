@@ -8,14 +8,7 @@ import { InputField } from '../input-field/index.js';
 import { SelectField } from '../select-field/index.js';
 import { Switch } from '../switch/index.js';
 import { TextAreaField } from '../text-area-field/index.js';
-import {
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  Fieldset,
-  FieldTip,
-  Form,
-} from './form.js';
+import { FieldError, FieldGroup, FieldLabel, Fieldset, FieldTip, Form } from './form.js';
 
 const meta = {
   title: 'Forms/Form',
@@ -55,7 +48,11 @@ export const FullFormBuilder: Story = {
             }
           >
             <FieldGroup>
-              <FieldLabel htmlFor="quiz-name" required tooltip="Shown to applicants at the top of the form.">
+              <FieldLabel
+                htmlFor="quiz-name"
+                required
+                tooltip="Shown to applicants at the top of the form."
+              >
                 Eligibility Quiz Name
               </FieldLabel>
               <InputField id="quiz-name" placeholder="HCPF Eligibility Quiz" />
@@ -101,13 +98,12 @@ export const FullFormBuilder: Story = {
             </FieldGroup>
           </Fieldset>
 
-          <Fieldset
-            variant="subtle"
-            legend="Validation Rules"
-            description="Example multi-error summary rendered via FieldError."
-          >
+          <Fieldset variant="subtle" legend="Validation Rules">
             <FieldGroup>
-              <Switch label="Require authentication" description="Applicants must sign in before viewing." />
+              <Switch
+                label="Require authentication"
+                description="Applicants must sign in before viewing."
+              />
               <FieldError
                 errors={[
                   'At least one question block is required before publishing.',

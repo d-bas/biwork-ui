@@ -1,5 +1,29 @@
 export type SelectSearchMode = 'client' | 'remote';
 
+export interface SelectLabels {
+  placeholder?: string;
+  searchPlaceholder?: string;
+  emptyText?: string;
+  clearSelection?: string;
+  /** Accessible remove label for selected chips; supports `{label}` placeholder. */
+  removeOption?: string;
+}
+
+export const DEFAULT_SELECT_LABELS: Required<SelectLabels> = {
+  placeholder: 'Select an option...',
+  searchPlaceholder: 'Search...',
+  emptyText: 'No options found',
+  clearSelection: 'Clear selection',
+  removeOption: 'Remove {label}',
+};
+
+export function resolveSelectLabels(labels?: SelectLabels): Required<SelectLabels> {
+  return {
+    ...DEFAULT_SELECT_LABELS,
+    ...labels,
+  };
+}
+
 export interface SelectOption<T = string> {
   value: T;
   label: string;

@@ -11,6 +11,104 @@
     min-width: 0;
   }
 
+  .bw-picker__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--bw-color-foreground);
+    font: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: start;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bw-picker__input::placeholder {
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-picker__input:disabled {
+    cursor: not-allowed;
+    color: var(--bw-color-foreground-muted);
+  }
+
+  .bw-picker__toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 1.125rem; /* 18px inside 24px inner height -> 3px equal inset */
+    height: 1.125rem;
+    padding: 0;
+    border: 1px solid var(--bw-color-border);
+    border-radius: 0.125rem;
+    background-color: var(--bw-color-surface-subtle);
+    color: var(--bw-color-foreground-secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: none;
+    transition:
+      color var(--bw-transition-fast),
+      background-color var(--bw-transition-fast),
+      border-color var(--bw-transition-fast);
+  }
+
+  .bw-input-field[data-size='sm'] .bw-picker__toggle-btn {
+    width: 1rem; /* 16px inside 20px inner height -> 2px equal inset */
+    height: 1rem;
+  }
+
+  .bw-input-field[data-size='lg'] .bw-picker__toggle-btn {
+    width: 1.25rem; /* 20px inside 28px inner height -> 4px equal inset */
+    height: 1.25rem;
+    border-radius: 0.1875rem;
+  }
+
+  .bw-picker__toggle-btn:hover:not(:disabled) {
+    color: var(--bw-color-foreground);
+    background-color: var(--bw-color-surface-active);
+    border-color: var(--bw-color-border-hover);
+  }
+
+  .bw-picker__toggle-btn:active:not(:disabled) {
+    background-color: var(--bw-color-surface-active);
+    box-shadow: inset 0 1px 1px rgb(15 23 42 / 0.12);
+  }
+
+  [data-theme='dark'] .bw-picker__toggle-btn:active:not(:disabled) {
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+
+  .bw-picker__toggle-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bw-focus-ring-color);
+  }
+
+  .bw-picker__toggle-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .bw-picker__toggle-btn svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .bw-input-field[data-size='sm'] .bw-picker__toggle-btn svg {
+    width: 0.6875rem;
+    height: 0.6875rem;
+  }
+
+  .bw-input-field[data-size='lg'] .bw-picker__toggle-btn svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
   .bw-picker__trigger-icon {
     display: inline-flex;
     align-items: center;
@@ -21,8 +119,8 @@
   }
 
   .bw-picker__trigger-icon svg {
-    width: 1rem;
-    height: 1rem;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 
   .bw-picker__calendar-popover {

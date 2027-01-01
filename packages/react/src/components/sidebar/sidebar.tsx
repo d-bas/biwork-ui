@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -251,26 +252,26 @@ export function SideBar({
           data-icon-only={isIconOnly ? 'true' : undefined}
         >
           {children}
-        </aside>
 
-        {showToggle && (
-          <button
-            type="button"
-            className="bw-sidebar__edge-toggle"
-            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            onClick={toggleCollapsed}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              style={{ transform: chevronRotate }}
+          {showToggle && (
+            <button
+              type="button"
+              className="bw-sidebar__edge-toggle"
+              aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={toggleCollapsed}
             >
-              <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        )}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                style={{ transform: chevronRotate }}
+              >
+                <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          )}
+        </aside>
 
         {resizable && !isCollapsed && (
           <div
@@ -353,10 +354,26 @@ export function SideBarToggle({
 }
 
 /* ===== Group ===== */
+interface SideBarGroupContextValue {
+  accordion: boolean;
+  expandedValue: string | null;
+  setItemExpanded: (key: string, nextOpen: boolean) => void;
+}
+
+const SideBarGroupContext = createContext<SideBarGroupContextValue | null>(null);
+const SideBarNestedContext = createContext<boolean>(false);
+
 export interface SideBarGroupProps extends ComponentPropsWithRef<'div'> {
   heading?: ReactNode;
   collapsible?: boolean;
   defaultOpen?: boolean;
+  /** When `true`, opening one expandable item closes any other open item in this group. */
+  accordion?: boolean;
+  /** Controlled expanded item `value` when `accordion` is enabled. */
+  expandedValue?: string | null;
+  /** Uncontrolled initial expanded item `value` when `accordion` is enabled. */
+  defaultExpandedValue?: string | null;
+  onExpandedValueChange?: (value: string | null) => void;
   children?: ReactNode;
 }
 
@@ -364,54 +381,80 @@ export function SideBarGroup({
   heading,
   collapsible = false,
   defaultOpen = true,
+  accordion = false,
+  expandedValue,
+  defaultExpandedValue = null,
+  onExpandedValueChange,
   className,
   children,
   ...rest
 }: SideBarGroupProps) {
   const ctx = useContext(SideBarContext);
   const [open, setOpen] = useState(defaultOpen);
+  const [internalExpanded, setInternalExpanded] = useState<string | null>(defaultExpandedValue);
+  const isExpandedControlled = expandedValue !== undefined;
+  const activeExpanded = isExpandedControlled ? expandedValue : internalExpanded;
+
+  const setItemExpanded = useCallback(
+    (key: string, nextOpen: boolean) => {
+      const next = nextOpen ? key : activeExpanded === key ? null : activeExpanded;
+      if (!isExpandedControlled) setInternalExpanded(next);
+      onExpandedValueChange?.(next);
+    },
+    [activeExpanded, isExpandedControlled, onExpandedValueChange],
+  );
+
+  const groupCtx = useMemo<SideBarGroupContextValue>(
+    () => ({ accordion, expandedValue: activeExpanded, setItemExpanded }),
+    [accordion, activeExpanded, setItemExpanded],
+  );
+
   const isIconOnly = ctx?.isIconOnly ?? false;
   const effectiveOpen = isIconOnly || !collapsible ? true : open;
 
   return (
-    <div {...rest} className={`bw-sidebar__group ${className ?? ''}`.trim()}>
-      {heading != null && heading !== false &&
-        (isIconOnly ? (
-          <Divider decorative className="bw-sidebar__divider" />
-        ) : collapsible ? (
-          <button
-            type="button"
-            className="bw-sidebar__group-heading"
-            data-collapsible="true"
-            aria-expanded={open}
-            onClick={() => setOpen((p) => !p)}
-          >
-            <span>{heading}</span>
-            <span className="bw-sidebar__chevron" data-open={open ? 'true' : 'false'} aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </button>
-        ) : (
-          <div className="bw-sidebar__group-heading">{heading}</div>
-        ))}
+    <SideBarGroupContext.Provider value={groupCtx}>
+      <div {...rest} className={`bw-sidebar__group ${className ?? ''}`.trim()}>
+        {heading != null && heading !== false &&
+          (isIconOnly ? (
+            <Divider decorative className="bw-sidebar__divider" />
+          ) : collapsible ? (
+            <button
+              type="button"
+              className="bw-sidebar__group-heading"
+              data-collapsible="true"
+              aria-expanded={open}
+              onClick={() => setOpen((p) => !p)}
+            >
+              <span>{heading}</span>
+              <span className="bw-sidebar__chevron" data-open={open ? 'true' : 'false'} aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </button>
+          ) : (
+            <div className="bw-sidebar__group-heading">{heading}</div>
+          ))}
 
-      {collapsible && !isIconOnly ? (
-        <div className="bw-sidebar__collapse" data-open={effectiveOpen ? 'true' : 'false'}>
-          <div className="bw-sidebar__collapse-inner">
-            <div className="bw-sidebar__group-list">{children}</div>
+        {collapsible && !isIconOnly ? (
+          <div className="bw-sidebar__collapse" data-open={effectiveOpen ? 'true' : 'false'}>
+            <div className="bw-sidebar__collapse-inner">
+              <div className="bw-sidebar__group-list">{children}</div>
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="bw-sidebar__group-list">{children}</div>
-      )}
-    </div>
+        ) : (
+          <div className="bw-sidebar__group-list">{children}</div>
+        )}
+      </div>
+    </SideBarGroupContext.Provider>
   );
 }
 
 /* ===== Item ===== */
 export interface SideBarItemProps {
+  /** Optional identifier used by `SideBarGroup` when `accordion` mode is enabled. */
+  value?: string;
   label: string;
   icon?: ReactNode;
   badge?: number | string;
@@ -420,13 +463,19 @@ export interface SideBarItemProps {
   disabled?: boolean;
   href?: string;
   onClick?: (event: MouseEvent<HTMLElement>) => void;
-  /** Optional nested navigation items (accordion when expanded). */
+  /** Optional nested navigation items (expandable section). */
   children?: ReactNode;
+  /** Controlled expanded state for nested items. */
+  expanded?: boolean;
   defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  /** Whether clicking the item toggles its nested children (default `true`). */
+  expandOnClick?: boolean;
   className?: string;
 }
 
 export function SideBarItem({
+  value,
   label,
   icon,
   badge,
@@ -436,21 +485,46 @@ export function SideBarItem({
   href,
   onClick,
   children,
+  expanded,
   defaultExpanded = false,
+  onExpandedChange,
+  expandOnClick = true,
   className,
 }: SideBarItemProps) {
+  const autoId = useId();
+  const itemKey = value ?? autoId;
   const ctx = useContext(SideBarContext);
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const groupCtx = useContext(SideBarGroupContext);
+  const isNested = useContext(SideBarNestedContext);
+  const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+
+  const usesGroupAccordion = !isNested && Boolean(groupCtx?.accordion);
+  const isControlled = expanded !== undefined;
+  const isExpanded = isControlled
+    ? expanded
+    : usesGroupAccordion
+      ? groupCtx?.expandedValue === itemKey
+      : internalExpanded;
+
   const isIconOnly = ctx?.isIconOnly ?? false;
   const hasChildren = children != null && children !== false;
+
+  const setExpandedState = (next: boolean) => {
+    if (usesGroupAccordion) {
+      groupCtx?.setItemExpanded(itemKey, next);
+    } else if (!isControlled) {
+      setInternalExpanded(next);
+    }
+    onExpandedChange?.(next);
+  };
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     if (disabled) {
       event.preventDefault();
       return;
     }
-    if (hasChildren && !isIconOnly) {
-      setExpanded((p) => !p);
+    if (hasChildren && !isIconOnly && expandOnClick) {
+      setExpandedState(!isExpanded);
     }
     onClick?.(event);
   };
@@ -470,7 +544,7 @@ export function SideBarItem({
           {hasChildren && (
             <span
               className="bw-sidebar__chevron"
-              data-open={expanded ? 'true' : 'false'}
+              data-open={isExpanded ? 'true' : 'false'}
               aria-hidden="true"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -493,6 +567,7 @@ export function SideBarItem({
       href={href}
       className={classes}
       aria-current={active ? 'page' : undefined}
+      aria-expanded={hasChildren && !isIconOnly ? isExpanded : undefined}
       aria-label={isIconOnly ? label : undefined}
       data-active={active ? 'true' : undefined}
       onClick={handleClick}
@@ -505,7 +580,7 @@ export function SideBarItem({
       className={classes}
       disabled={disabled}
       aria-current={active ? 'page' : undefined}
-      aria-expanded={hasChildren && !isIconOnly ? expanded : undefined}
+      aria-expanded={hasChildren && !isIconOnly ? isExpanded : undefined}
       aria-label={isIconOnly ? label : undefined}
       data-active={active ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
@@ -527,11 +602,13 @@ export function SideBarItem({
     <div className="bw-sidebar__item-wrap">
       {wrapped}
       {hasChildren && !isIconOnly && (
-        <div className="bw-sidebar__collapse" data-open={expanded ? 'true' : 'false'}>
-          <div className="bw-sidebar__collapse-inner">
-            <div className="bw-sidebar__nested">{children}</div>
+        <SideBarNestedContext.Provider value={true}>
+          <div className="bw-sidebar__collapse" data-open={isExpanded ? 'true' : 'false'}>
+            <div className="bw-sidebar__collapse-inner">
+              <div className="bw-sidebar__nested">{children}</div>
+            </div>
           </div>
-        </div>
+        </SideBarNestedContext.Provider>
       )}
     </div>
   );

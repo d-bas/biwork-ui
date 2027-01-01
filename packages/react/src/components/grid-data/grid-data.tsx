@@ -115,7 +115,7 @@ export function GridData<T>({
   multiSort = true,
   onCellEdit,
   virtualized = false,
-  rowHeight = 42,
+  rowHeight = 28,
   height = 420,
   overscan = 5,
   hasMore = false,
@@ -302,7 +302,10 @@ export function GridData<T>({
       startIndex: v.startIndex,
       endIndex: v.endIndex,
       paddingTop: v.offsetTop,
-      paddingBottom: Math.max(0, v.totalHeight - v.offsetTop - (v.endIndex - v.startIndex) * rowHeight),
+      paddingBottom: Math.max(
+        0,
+        v.totalHeight - v.offsetTop - (v.endIndex - v.startIndex) * rowHeight,
+      ),
     };
   }, [virtualized, processedRows.length, rowHeight, numericHeight, scrollTop, overscan]);
 
@@ -416,8 +419,7 @@ export function GridData<T>({
     setColWidths({});
   };
 
-  const totalColSpan =
-    visibleColumns.length + (selectable ? 1 : 0) + (expandable ? 1 : 0);
+  const totalColSpan = visibleColumns.length + (selectable ? 1 : 0) + (expandable ? 1 : 0);
 
   const getStickyStyle = (key: string): CSSProperties | undefined => {
     const info = stickyOffsets[key];
@@ -516,12 +518,7 @@ export function GridData<T>({
         <div className="bw-grid-data__filter-bar" role="region" aria-label="Active filters">
           <span className="bw-grid-data__filter-bar-label">Filters:</span>
           {search.trim() && (
-            <Chip
-              size="sm"
-              color="primary"
-              variant="soft"
-              onRemove={() => setSearch('')}
-            >
+            <Chip size="sm" color="primary" variant="soft" onRemove={() => setSearch('')}>
               Search: {search.trim()}
             </Chip>
           )}
@@ -547,10 +544,7 @@ export function GridData<T>({
 
       {/* Bulk selection ActionBar */}
       {selectable && currentSelected.length > 0 && (
-        <ActionBar
-          selectedCount={currentSelected.length}
-          onClear={() => updateSelected([])}
-        >
+        <ActionBar selectedCount={currentSelected.length} onClear={() => updateSelected([])}>
           {selectionActions?.(currentSelected, selectedRows)}
         </ActionBar>
       )}
@@ -649,16 +643,43 @@ export function GridData<T>({
                             aria-hidden="true"
                           >
                             {sortEntry?.direction === 'asc' ? (
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                                <path d="m6 15 6-6 6 6" strokeLinecap="round" strokeLinejoin="round" />
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.4"
+                              >
+                                <path
+                                  d="m6 15 6-6 6 6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
                               </svg>
                             ) : sortEntry?.direction === 'desc' ? (
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                                <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.4"
+                              >
+                                <path
+                                  d="m6 9 6 6 6-6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
                               </svg>
                             ) : (
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <path d="m8 9 4-4 4 4M8 15l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                              >
+                                <path
+                                  d="m8 9 4-4 4 4M8 15l4 4 4-4"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
                               </svg>
                             )}
                           </span>
@@ -696,7 +717,10 @@ export function GridData<T>({
 
             {renderedRows.length === 0 && !isLoading ? (
               <tr>
-                <td colSpan={totalColSpan} style={{ height: 'auto', padding: 0, whiteSpace: 'normal' }}>
+                <td
+                  colSpan={totalColSpan}
+                  style={{ height: 'auto', padding: 0, whiteSpace: 'normal' }}
+                >
                   {emptyState ?? (
                     <EmptyState
                       size="md"
@@ -744,8 +768,17 @@ export function GridData<T>({
                                 )
                               }
                             >
-                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                                <path d="m9 6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                              >
+                                <path
+                                  d="m9 6 6 6-6 6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
                               </svg>
                             </button>
                           </div>
@@ -797,15 +830,24 @@ export function GridData<T>({
                             data-align={col.align}
                             data-sticky={stickyInfo?.side}
                             data-sticky-edge={stickyInfo?.isEdge ? stickyInfo.side : undefined}
-                            className={canEdit && !isEditing ? 'bw-grid-data__cell-editable' : undefined}
+                            className={
+                              canEdit && !isEditing ? 'bw-grid-data__cell-editable' : undefined
+                            }
                             style={getStickyStyle(col.key)}
-                            title={!isEditing && typeof displayText === 'string' ? displayText : undefined}
+                            title={
+                              !isEditing && typeof displayText === 'string'
+                                ? displayText
+                                : undefined
+                            }
                             onDoubleClick={() => {
                               if (!canEdit) return;
                               setEditingCell({
                                 rowKey,
                                 colKey: col.key,
-                                draft: rawValue === null || rawValue === undefined ? '' : String(rawValue),
+                                draft:
+                                  rawValue === null || rawValue === undefined
+                                    ? ''
+                                    : String(rawValue),
                               });
                             }}
                           >
@@ -925,7 +967,7 @@ export function GridData<T>({
                       data-sticky-edge={stickyInfo?.isEdge ? stickyInfo.side : undefined}
                       style={getStickyStyle(col.key)}
                     >
-                      {label && val ? `${label}: ${val}` : label ?? val}
+                      {label && val ? `${label}: ${val}` : (label ?? val)}
                     </td>
                   );
                 })}

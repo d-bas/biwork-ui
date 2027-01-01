@@ -101,26 +101,26 @@ export class BwSideBarMainComponent {}
     >
       <aside class="bw-sidebar" [attr.data-icon-only]="isIconOnly() ? 'true' : null">
         <ng-content />
-      </aside>
 
-      @if (showToggle()) {
-        <button
-          type="button"
-          class="bw-sidebar__edge-toggle"
-          [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
-          (click)="toggleCollapsed()"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            [style.transform]="chevronTransform()"
+        @if (showToggle()) {
+          <button
+            type="button"
+            class="bw-sidebar__edge-toggle"
+            [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+            (click)="toggleCollapsed()"
           >
-            <path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-      }
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              [style.transform]="chevronTransform()"
+            >
+              <path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        }
+      </aside>
 
       @if (resizable() && !collapsed()) {
         <div
@@ -310,11 +310,28 @@ export class BwSideBarToggleComponent {
 export class BwSideBarDividerComponent {}
 
 /* ===== Group ===== */
+export interface BwSideBarGroupContext {
+  accordion: Signal<boolean>;
+  expandedValue: Signal<string | null>;
+  setItemExpanded: (key: string, nextOpen: boolean) => void;
+}
+
+export const BW_SIDEBAR_GROUP = new InjectionToken<BwSideBarGroupContext>('BW_SIDEBAR_GROUP');
+const BW_SIDEBAR_NESTED = new InjectionToken<boolean>('BW_SIDEBAR_NESTED');
+
+let sidebarItemUid = 0;
+
 @Component({
   selector: 'bw-sidebar-group',
   standalone: true,
   imports: [BwDividerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: BW_SIDEBAR_GROUP,
+      useExisting: forwardRef(() => BwSideBarGroupComponent),
+    },
+  ],
   template: `
     <div class="bw-sidebar__group">
       @if (heading()) {
@@ -356,14 +373,21 @@ export class BwSideBarDividerComponent {}
     </div>
   `,
 })
-export class BwSideBarGroupComponent {
+export class BwSideBarGroupComponent implements BwSideBarGroupContext {
   private readonly sidebar = inject(BW_SIDEBAR, { optional: true });
 
   readonly heading = input<string | undefined>(undefined);
   readonly collapsible = input(false);
   readonly open = model(true);
+  readonly accordion = input(false);
+  readonly expandedValue = model<string | null>(null);
 
   protected readonly isIconOnly = computed(() => this.sidebar?.isIconOnly() ?? false);
+
+  setItemExpanded(key: string, nextOpen: boolean): void {
+    const current = this.expandedValue();
+    this.expandedValue.set(nextOpen ? key : current === key ? null : current);
+  }
 }
 
 /* ===== Item ===== */
@@ -372,6 +396,7 @@ export class BwSideBarGroupComponent {
   standalone: true,
   imports: [BwTooltipComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: BW_SIDEBAR_NESTED, useValue: true }],
   template: `
     <div class="bw-sidebar__item-wrap">
       <bw-tooltip
@@ -384,7 +409,7 @@ export class BwSideBarGroupComponent {
           class="bw-sidebar__item"
           [disabled]="disabled()"
           [attr.aria-current]="active() ? 'page' : null"
-          [attr.aria-expanded]="hasChildren() && !isIconOnly() ? (expanded() ? 'true' : 'false') : null"
+          [attr.aria-expanded]="hasChildren() && !isIconOnly() ? (isExpanded() ? 'true' : 'false') : null"
           [attr.aria-label]="isIconOnly() ? label() : null"
           [attr.data-active]="active() ? 'true' : null"
           [attr.data-disabled]="disabled() ? 'true' : null"
@@ -403,7 +428,7 @@ export class BwSideBarGroupComponent {
               @if (hasChildren()) {
                 <span
                   class="bw-sidebar__chevron"
-                  [attr.data-open]="expanded() ? 'true' : 'false'"
+                  [attr.data-open]="isExpanded() ? 'true' : 'false'"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -419,7 +444,7 @@ export class BwSideBarGroupComponent {
       </bw-tooltip>
 
       @if (hasChildren() && !isIconOnly()) {
-        <div class="bw-sidebar__collapse" [attr.data-open]="expanded() ? 'true' : 'false'">
+        <div class="bw-sidebar__collapse" [attr.data-open]="isExpanded() ? 'true' : 'false'">
           <div class="bw-sidebar__collapse-inner">
             <div class="bw-sidebar__nested">
               <ng-content />
@@ -432,16 +457,30 @@ export class BwSideBarGroupComponent {
 })
 export class BwSideBarItemComponent {
   private readonly sidebar = inject(BW_SIDEBAR, { optional: true });
+  private readonly group = inject(BW_SIDEBAR_GROUP, { optional: true });
+  private readonly isNested = inject(BW_SIDEBAR_NESTED, { optional: true, skipSelf: true }) ?? false;
   private readonly children = contentChildren(BwSideBarItemComponent);
+  private readonly autoId = `bw-sb-item-${++sidebarItemUid}`;
 
+  readonly value = input<string | undefined>(undefined);
   readonly label = input.required<string>();
   readonly badge = input<number | string | undefined>(undefined);
   readonly active = input(false);
   readonly disabled = input(false);
   readonly expanded = model(false);
+  readonly expandOnClick = input(true);
 
   readonly itemClick = output<MouseEvent>();
 
+  protected readonly itemKey = computed(() => this.value() ?? this.autoId);
+  protected readonly usesGroupAccordion = computed(
+    () => !this.isNested && Boolean(this.group?.accordion()),
+  );
+  protected readonly isExpanded = computed(() =>
+    this.usesGroupAccordion()
+      ? this.group?.expandedValue() === this.itemKey()
+      : this.expanded(),
+  );
   protected readonly isIconOnly = computed(() => this.sidebar?.isIconOnly() ?? false);
   protected readonly hasChildren = computed(() => this.children().length > 0);
   protected readonly tooltipPlacement = computed<OverlayPlacement>(() =>
@@ -453,8 +492,13 @@ export class BwSideBarItemComponent {
       event.preventDefault();
       return;
     }
-    if (this.hasChildren() && !this.isIconOnly()) {
-      this.expanded.set(!this.expanded());
+    if (this.hasChildren() && !this.isIconOnly() && this.expandOnClick()) {
+      const next = !this.isExpanded();
+      if (this.usesGroupAccordion()) {
+        this.group?.setItemExpanded(this.itemKey(), next);
+      } else {
+        this.expanded.set(next);
+      }
     }
     this.itemClick.emit(event);
   }

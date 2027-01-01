@@ -10,8 +10,10 @@ import {
   getYearRange,
   isSemanticCalendarColor,
   parseISODate,
+  resolveCalendarLabels,
   toISODate,
   type CalendarDot,
+  type CalendarLabels,
   type CalendarLegendItem,
   type CalendarMode,
   type CalendarRange,
@@ -62,6 +64,8 @@ export interface CalendarProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
   timeOptions?: ReadonlyArray<string>;
   /** Blocked time intervals (`{ start: "12:00", end: "13:30" }`). */
   disabledTimeRanges?: ReadonlyArray<CalendarTimeRange>;
+  /** Optional localized accessible labels for navigation buttons and pickers. */
+  labels?: CalendarLabels;
   timeLabel?: string;
 }
 
@@ -90,10 +94,12 @@ export function Calendar({
   timeStep = 30,
   timeOptions,
   disabledTimeRanges,
+  labels,
   timeLabel = 'Time',
   className,
   ...rest
 }: CalendarProps) {
+  const resolvedLabels = useMemo(() => resolveCalendarLabels(labels), [labels]);
   const initialDate = useMemo(() => {
     if (initialMonth) return parseISODate(toISODate(initialMonth));
     if (value) return parseISODate(value);
@@ -213,7 +219,13 @@ export function Calendar({
           <button
             type="button"
             className="bw-calendar__nav-btn"
-            aria-label={view === 'years' ? 'Previous years' : view === 'months' ? 'Previous year' : 'Previous month'}
+            aria-label={
+              view === 'years'
+                ? resolvedLabels.previousYears
+                : view === 'months'
+                  ? resolvedLabels.previousYear
+                  : resolvedLabels.previousMonth
+            }
             onClick={() => handleNav(-1)}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -243,7 +255,13 @@ export function Calendar({
           <button
             type="button"
             className="bw-calendar__nav-btn"
-            aria-label={view === 'years' ? 'Next years' : view === 'months' ? 'Next year' : 'Next month'}
+            aria-label={
+              view === 'years'
+                ? resolvedLabels.nextYears
+                : view === 'months'
+                  ? resolvedLabels.nextYear
+                  : resolvedLabels.nextMonth
+            }
             onClick={() => handleNav(1)}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -253,10 +271,10 @@ export function Calendar({
         </div>
 
         {view === 'months' ? (
-          <div className="bw-calendar__picker-grid" role="grid" aria-label="Select month">
+          <div className="bw-calendar__picker-grid" role="grid" aria-label={resolvedLabels.selectMonth}>
             {monthLabels.map((label, idx) => (
               <button
-                key={label}
+                key={`${label}-${idx}`}
                 type="button"
                 className="bw-calendar__picker-item"
                 data-selected={idx === viewMonth ? 'true' : undefined}
@@ -270,7 +288,7 @@ export function Calendar({
             ))}
           </div>
         ) : view === 'years' ? (
-          <div className="bw-calendar__picker-grid" role="grid" aria-label="Select year">
+          <div className="bw-calendar__picker-grid" role="grid" aria-label={resolvedLabels.selectYear}>
             {yearRange.map((y) => (
               <button
                 key={y}
@@ -289,8 +307,8 @@ export function Calendar({
         ) : (
           <>
             <div className="bw-calendar__weekdays" aria-hidden="true">
-              {weekdays.map((wd) => (
-                <span key={wd} className="bw-calendar__weekday">
+              {weekdays.map((wd, idx) => (
+                <span key={`${wd}-${idx}`} className="bw-calendar__weekday">
                   {wd}
                 </span>
               ))}

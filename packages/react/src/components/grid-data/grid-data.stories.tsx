@@ -3,14 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { GridDataSource } from '@biwork/core';
 import { Button } from '../button/index.js';
 import { Status } from '../status/index.js';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '../table/index.js';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../table/index.js';
 import { GridData, type GridColumn } from './grid-data.js';
 
 interface EmployeeRow {
@@ -334,7 +327,7 @@ export const VirtualScrollAndRemote: Story = {
         getRowKey={(r) => r.id}
         pageSize={40}
         virtualized
-        rowHeight={38}
+        rowHeight={28}
         height={320}
         showSummary
         showColumnEditor={false}

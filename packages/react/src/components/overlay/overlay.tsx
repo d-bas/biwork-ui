@@ -121,6 +121,13 @@ export function Overlay({
     width?: number;
     ready: boolean;
   }>({ top: 0, left: 0, placement, ready: !isAnchored });
+  const [stackZIndex, setStackZIndex] = useState<number | undefined>(undefined);
+  const onOpenChangeRef = useRef(onOpenChange);
+  const closeOnEscapeRef = useRef(closeOnEscape);
+  const closeOnBackdropClickRef = useRef(closeOnBackdropClick);
+  onOpenChangeRef.current = onOpenChange;
+  closeOnEscapeRef.current = closeOnEscape;
+  closeOnBackdropClickRef.current = closeOnBackdropClick;
 
   const updatePosition = useCallback(() => {
     const resolvedAnchor = unwrapAnchor(anchor);
@@ -153,15 +160,21 @@ export function Overlay({
     });
   }, [anchor, placement, offset, viewportPadding, flip, shift, matchAnchorWidth]);
 
-  // Overlay stack + Escape key handling
-  useEffect(() => {
-    if (!open) return;
-    pushOverlay(overlayId);
+  // Overlay stack + dynamic z-index + Escape key handling
+  // Runs in useLayoutEffect so nested dropdowns/popovers stack above modals before first paint.
+  // Callback props live in refs so parent re-renders never reorder an open overlay above its children.
+  useLayoutEffect(() => {
+    if (!open) {
+      setStackZIndex(undefined);
+      return;
+    }
+    const zIndex = pushOverlay(overlayId, effectiveLayer);
+    setStackZIndex(zIndex);
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && closeOnEscape && isTopOverlay(overlayId)) {
+      if (event.key === 'Escape' && closeOnEscapeRef.current && isTopOverlay(overlayId)) {
         event.stopPropagation();
-        onOpenChange?.(false);
+        onOpenChangeRef.current?.(false);
       }
     };
 
@@ -170,7 +183,37 @@ export function Overlay({
       document.removeEventListener('keydown', handleKeyDown);
       removeOverlay(overlayId);
     };
-  }, [open, overlayId, closeOnEscape, onOpenChange]);
+  }, [open, overlayId, effectiveLayer]);
+
+  // For backdrop="none" overlays (dropdowns, popovers, menus), dismiss on outside
+  // pointerdown WITHOUT rendering a click-blocking full-screen div so the user can
+  // focus/click another control in a single click.
+  useEffect(() => {
+    if (!open || effectiveBackdrop !== 'none' || !closeOnBackdropClick) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!closeOnBackdropClickRef.current || !isTopOverlay(overlayId)) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (contentRef.current?.contains(target)) return;
+
+      const resolvedAnchor = unwrapAnchor(anchor);
+      if (
+        resolvedAnchor &&
+        !isVirtualAnchorPoint(resolvedAnchor) &&
+        resolvedAnchor.contains(target)
+      ) {
+        return;
+      }
+
+      onOpenChangeRef.current?.(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown, true);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown, true);
+    };
+  }, [open, effectiveBackdrop, closeOnBackdropClick, overlayId, anchor]);
 
   // Ref-counted body scroll lock
   useEffect(() => {
@@ -224,10 +267,15 @@ export function Overlay({
 
   if (!open) return null;
 
-  const shouldRenderBackdrop = effectiveBackdrop !== 'none' || closeOnBackdropClick;
+  const shouldRenderBackdrop = effectiveBackdrop !== 'none';
 
   const node = (
-    <div className="bw-overlay-root" data-layer={effectiveLayer} data-open="true">
+    <div
+      className="bw-overlay-root"
+      data-layer={effectiveLayer}
+      data-open="true"
+      style={stackZIndex !== undefined ? { zIndex: stackZIndex } : undefined}
+    >
       {shouldRenderBackdrop && (
         <div
           className="bw-overlay-backdrop"
