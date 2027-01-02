@@ -86,6 +86,7 @@ let nextSelectId = 0;
         [attr.data-disabled]="isDisabled() ? 'true' : null"
         [attr.data-open]="open() ? 'true' : null"
         [attr.data-multiple]="multiple() ? 'true' : null"
+        [attr.data-auto-grow]="multiple() && autoGrow() ? 'true' : null"
         (click)="toggleOpen()"
         (focusout)="onFocusLeave($event)"
       >
@@ -283,6 +284,7 @@ export class BwSelectFieldComponent<T = string> implements ControlValueAccessor 
   readonly multiple = input(false);
   readonly values = model<T[]>([]);
   readonly maxVisibleChips = input<number | undefined>(undefined);
+  readonly autoGrow = input(false);
   readonly chipColor = input<ChipColor>('primary');
   readonly closeOnSelect = input<boolean | undefined>(undefined);
   readonly clearable = input(true);

@@ -119,6 +119,25 @@
     user-select: none;
   }
 
+  /* Legend placed directly on the top border line (classic native fieldset/legend break) */
+  .bw-fieldset[data-legend-position='border'] {
+    padding: 0.75rem 0.875rem 0.875rem;
+  }
+
+  .bw-fieldset[data-legend-position='border'] > .bw-fieldset__legend {
+    float: none;
+    width: auto;
+    max-width: calc(100% - 1rem);
+    padding-inline: 0.375rem;
+    margin-inline-start: -0.25rem;
+    margin-bottom: 0;
+    font-size: var(--bw-font-size-xs);
+    font-weight: var(--bw-font-weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bw-color-foreground-muted);
+  }
+
   .bw-fieldset__chevron {
     display: inline-flex;
     align-items: center;

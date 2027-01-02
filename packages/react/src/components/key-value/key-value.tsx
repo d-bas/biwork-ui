@@ -22,6 +22,8 @@ export interface KeyValueGroupProps extends ComponentPropsWithRef<'dl'> {
   size?: BiWorkSize;
   /** Draws horizontal dividers between items (great for 1-column horizontal lists). */
   dividers?: boolean;
+  /** Compact spacing without divider lines (ideal for horizontal form rows). */
+  compact?: boolean;
   /** Fixed key column width for `orientation="horizontal"` (default `"9rem"`). */
   keyWidth?: string;
 }
@@ -32,6 +34,7 @@ export function KeyValueGroup({
   variant = 'plain',
   size = 'md',
   dividers = false,
+  compact = false,
   keyWidth,
   className,
   style,
@@ -51,6 +54,7 @@ export function KeyValueGroup({
         data-variant={variant}
         data-size={size}
         data-dividers={dividers ? 'true' : undefined}
+        data-compact={compact ? 'true' : undefined}
         style={resolvedStyle}
       >
         {children}

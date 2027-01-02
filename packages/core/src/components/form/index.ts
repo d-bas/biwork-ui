@@ -3,6 +3,7 @@ import { cn } from '../../utils/index.js';
 export type FormLayout = 'vertical' | 'horizontal' | 'inline';
 export type FormSpacing = 'sm' | 'md' | 'lg';
 export type FieldsetVariant = 'plain' | 'bordered' | 'card' | 'subtle';
+export type FieldsetLegendPosition = 'inside' | 'border';
 export type FieldGroupOrientation = 'vertical' | 'horizontal' | 'grid';
 export type FieldTipTone = 'muted' | 'info' | 'success' | 'warning';
 

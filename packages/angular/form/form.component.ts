@@ -19,6 +19,7 @@ import {
   getFormClasses,
   type BiWorkSize,
   type FieldGroupOrientation,
+  type FieldsetLegendPosition,
   type FieldsetVariant,
   type FieldTipTone,
   type FormLayout,
@@ -86,6 +87,7 @@ export class BwFormComponent implements BwFormContext {
       [disabled]="isDisabled()"
       [class]="fieldsetClass()"
       [attr.data-variant]="variant()"
+      [attr.data-legend-position]="legendPosition() !== 'inside' ? legendPosition() : null"
     >
       @if (legend() || description()) {
         <legend
@@ -137,6 +139,7 @@ export class BwFieldsetComponent {
   readonly legend = input<string | undefined>(undefined);
   readonly description = input<string | undefined>(undefined);
   readonly variant = input<FieldsetVariant>('plain');
+  readonly legendPosition = input<FieldsetLegendPosition>('inside');
   readonly collapsible = input(false);
   readonly open = model(true);
   readonly disabled = input<boolean | undefined>(undefined);

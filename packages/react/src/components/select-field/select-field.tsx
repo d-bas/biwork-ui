@@ -60,6 +60,8 @@ export interface SelectFieldProps<T = string> {
   onValuesChange?: (values: T[], options: SelectOption<T>[]) => void;
   /** Maximum visible chips before showing a `+N` overflow chip. */
   maxVisibleChips?: number;
+  /** Allows the field height to grow vertically as selected chips wrap in multiple mode. */
+  autoGrow?: boolean;
   /** Color of chips in multiple mode (default `"primary"`). */
   chipColor?: ChipColor;
   /** Closes dropdown after picking an option (defaults to `!multiple`). */
@@ -116,6 +118,7 @@ export function SelectField<T = string>({
   defaultValues = [],
   onValuesChange,
   maxVisibleChips,
+  autoGrow = false,
   chipColor = 'primary',
   closeOnSelect,
   clearable = true,
@@ -410,6 +413,7 @@ export function SelectField<T = string>({
         data-disabled={disabled ? 'true' : undefined}
         data-open={open ? 'true' : undefined}
         data-multiple={multiple ? 'true' : undefined}
+        data-auto-grow={multiple && autoGrow ? 'true' : undefined}
         onClick={handleToggle}
         onBlur={handleFocusLeave}
       >

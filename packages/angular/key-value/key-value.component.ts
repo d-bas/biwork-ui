@@ -40,6 +40,7 @@ export const BW_KEY_VALUE_GROUP = new InjectionToken<BwKeyValueGroupContext>('BW
       [attr.data-variant]="variant()"
       [attr.data-size]="size()"
       [attr.data-dividers]="dividers() ? 'true' : null"
+      [attr.data-compact]="compact() ? 'true' : null"
       [style.--bw-kv-key-width]="keyWidth() || null"
     >
       <ng-content />
@@ -52,6 +53,7 @@ export class BwKeyValueGroupComponent implements BwKeyValueGroupContext {
   readonly variant = input<KeyValueGroupVariant>('plain');
   readonly size = input<BiWorkSize>('md');
   readonly dividers = input(false);
+  readonly compact = input(false);
   readonly keyWidth = input<string | undefined>(undefined);
   readonly className = input('');
 

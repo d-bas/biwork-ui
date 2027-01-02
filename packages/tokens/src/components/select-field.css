@@ -14,7 +14,6 @@
   }
 
   .bw-select-field__control[data-multiple='true'] {
-    height: auto;
     min-height: var(--bw-control-height-md);
     padding-block: 0.125rem;
   }
@@ -29,13 +28,37 @@
     padding-block: 0.1875rem;
   }
 
+  /* Allow multiselect control to expand vertically as chips wrap */
+  .bw-input-field[data-size] .bw-select-field__control[data-multiple='true'][data-auto-grow='true'] {
+    height: auto;
+    align-items: flex-start;
+    padding-block: 0.25rem;
+  }
+
+  .bw-input-field[data-size='sm'] .bw-select-field__control[data-multiple='true'][data-auto-grow='true'] {
+    padding-block: 0.1875rem;
+  }
+
+  .bw-input-field[data-size='lg'] .bw-select-field__control[data-multiple='true'][data-auto-grow='true'] {
+    padding-block: 0.3125rem;
+  }
+
+  .bw-select-field__control[data-multiple='true'][data-auto-grow='true'] .bw-select-field__actions {
+    padding-block-start: 0.0625rem;
+  }
+
   .bw-select-field__chips {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.1875rem;
+    gap: 0.25rem;
     flex: 1 1 auto;
     min-width: 0;
+  }
+
+  .bw-select-field__control[data-multiple='true']:not([data-auto-grow='true']) .bw-select-field__chips {
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
 
   .bw-select-field__trigger--multiple {

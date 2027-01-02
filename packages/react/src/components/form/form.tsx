@@ -16,6 +16,7 @@ import {
   getFormClasses,
   type BiWorkSize,
   type FieldGroupOrientation,
+  type FieldsetLegendPosition,
   type FieldsetVariant,
   type FieldTipTone,
   type FormLayout,
@@ -91,6 +92,7 @@ export interface FieldsetProps extends ComponentPropsWithRef<'fieldset'> {
   /** Trailing header actions/badges rendered at the end of the legend row. */
   end?: ReactNode;
   variant?: FieldsetVariant;
+  legendPosition?: FieldsetLegendPosition;
   collapsible?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
@@ -104,6 +106,7 @@ export function Fieldset({
   icon,
   end,
   variant = 'plain',
+  legendPosition = 'inside',
   collapsible = false,
   open,
   defaultOpen = true,
@@ -134,6 +137,7 @@ export function Fieldset({
       disabled={isDisabled}
       className={getFieldsetClasses(className)}
       data-variant={variant}
+      data-legend-position={legendPosition !== 'inside' ? legendPosition : undefined}
     >
       {hasHeader && (
         <legend
